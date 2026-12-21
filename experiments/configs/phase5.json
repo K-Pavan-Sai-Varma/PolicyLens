@@ -82,5 +82,26 @@
     0,
     "BGE",
     false
+  ],
+  "mid": [
+    "fixed",
+    224,
+    0,
+    "L6",
+    false
+  ],
+  "mid10": [
+    "fixed",
+    224,
+    10,
+    "L6",
+    false
+  ],
+  "bge256": [
+    "fixed",
+    256,
+    0,
+    "BGE",
+    false
   ]
 }
