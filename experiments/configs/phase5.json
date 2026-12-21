@@ -1,0 +1,86 @@
+{
+  "control": [
+    "fixed",
+    192,
+    0,
+    "L6",
+    false
+  ],
+  "smaller": [
+    "fixed",
+    128,
+    0,
+    "L6",
+    false
+  ],
+  "larger": [
+    "fixed",
+    256,
+    0,
+    "L6",
+    false
+  ],
+  "over10": [
+    "fixed",
+    192,
+    10,
+    "L6",
+    false
+  ],
+  "over20": [
+    "fixed",
+    192,
+    20,
+    "L6",
+    false
+  ],
+  "recursive": [
+    "recursive",
+    192,
+    0,
+    "L6",
+    false
+  ],
+  "sentence": [
+    "sentence",
+    192,
+    0,
+    "L6",
+    false
+  ],
+  "section": [
+    "section",
+    192,
+    0,
+    "L6",
+    false
+  ],
+  "semantic": [
+    "semantic",
+    192,
+    0,
+    "L6",
+    false
+  ],
+  "parent": [
+    "fixed",
+    192,
+    0,
+    "L6",
+    true
+  ],
+  "l12": [
+    "fixed",
+    128,
+    0,
+    "L12",
+    false
+  ],
+  "bge": [
+    "fixed",
+    128,
+    0,
+    "BGE",
+    false
+  ]
+}
