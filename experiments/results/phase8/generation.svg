@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="369" viewBox="0 0 1120 369" role="img" aria-label="Development generation   /   Unchanged prompt">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#142f45">
+<text x="26" y="36" font-size="24" font-weight="700">Development generation   /   Unchanged prompt</text>
+<text x="26" y="63" font-size="15" font-weight="400">Percentages use metric-specific denominators. Counts show successes. Inspect both denominators in the report.</text>
+<text x="26" y="101" font-size="15" font-weight="700">Case</text>
+<text x="26" y="137" font-size="16" font-weight="600">Strict</text>
+<text x="26" y="174" font-size="16" font-weight="600">Faithful</text>
+<text x="26" y="211" font-size="16" font-weight="600">Cite accuracy</text>
+<text x="26" y="248" font-size="16" font-weight="600">Cite coverage</text>
+<text x="26" y="285" font-size="16" font-weight="600">Abstention</text>
+<text x="26" y="322" font-size="16" font-weight="600">Clarification</text>
+<text x="165" y="101" font-size="15" font-weight="700">Phase 4 %</text>
+<rect x="165" y="123" width="144" height="15" fill="#e1e8ef"/>
+<rect x="165" y="123" width="86.40" height="15" fill="#097665"/>
+<text x="317" y="137" font-size="15" font-weight="400">60.0</text>
+<rect x="165" y="160" width="144" height="15" fill="#e1e8ef"/>
+<rect x="165" y="160" width="119.63" height="15" fill="#097665"/>
+<text x="317" y="174" font-size="15" font-weight="400">83.1</text>
+<rect x="165" y="197" width="144" height="15" fill="#e1e8ef"/>
+<rect x="165" y="197" width="135.27" height="15" fill="#097665"/>
+<text x="317" y="211" font-size="15" font-weight="400">93.9</text>
+<rect x="165" y="234" width="144" height="15" fill="#e1e8ef"/>
+<rect x="165" y="234" width="117.42" height="15" fill="#097665"/>
+<text x="317" y="248" font-size="15" font-weight="400">81.5</text>
+<rect x="165" y="271" width="144" height="15" fill="#e1e8ef"/>
+<rect x="165" y="271" width="96.00" height="15" fill="#097665"/>
+<text x="317" y="285" font-size="15" font-weight="400">66.7</text>
+<rect x="165" y="308" width="144" height="15" fill="#e1e8ef"/>
+<rect x="165" y="308" width="0.00" height="15" fill="#097665"/>
+<text x="317" y="322" font-size="15" font-weight="400">0.0</text>
+<text x="401" y="101" font-size="15" font-weight="700">Control %</text>
+<rect x="401" y="123" width="144" height="15" fill="#e1e8ef"/>
+<rect x="401" y="123" width="80.64" height="15" fill="#3874ac"/>
+<text x="553" y="137" font-size="15" font-weight="400">56.0</text>
+<rect x="401" y="160" width="144" height="15" fill="#e1e8ef"/>
+<rect x="401" y="160" width="126.00" height="15" fill="#3874ac"/>
+<text x="553" y="174" font-size="15" font-weight="400">87.5</text>
+<rect x="401" y="197" width="144" height="15" fill="#e1e8ef"/>
+<rect x="401" y="197" width="144.00" height="15" fill="#3874ac"/>
+<text x="553" y="211" font-size="15" font-weight="400">100.0</text>
+<rect x="401" y="234" width="144" height="15" fill="#e1e8ef"/>
+<rect x="401" y="234" width="122.00" height="15" fill="#3874ac"/>
+<text x="553" y="248" font-size="15" font-weight="400">84.7</text>
+<rect x="401" y="271" width="144" height="15" fill="#e1e8ef"/>
+<rect x="401" y="271" width="144.00" height="15" fill="#3874ac"/>
+<text x="553" y="285" font-size="15" font-weight="400">100.0</text>
+<rect x="401" y="308" width="144" height="15" fill="#e1e8ef"/>
+<rect x="401" y="308" width="0.00" height="15" fill="#3874ac"/>
+<text x="553" y="322" font-size="15" font-weight="400">0.0</text>
+<text x="637" y="101" font-size="15" font-weight="700">Phase 4 count</text>
+<rect x="637" y="123" width="144" height="15" fill="#e1e8ef"/>
+<rect x="637" y="123" width="40.00" height="15" fill="#87599f"/>
+<text x="789" y="137" font-size="15" font-weight="400">15</text>
+<rect x="637" y="160" width="144" height="15" fill="#e1e8ef"/>
+<rect x="637" y="160" width="144.00" height="15" fill="#87599f"/>
+<text x="789" y="174" font-size="15" font-weight="400">54</text>
+<rect x="637" y="197" width="144" height="15" fill="#e1e8ef"/>
+<rect x="637" y="197" width="82.67" height="15" fill="#87599f"/>
+<text x="789" y="211" font-size="15" font-weight="400">31</text>
+<rect x="637" y="234" width="144" height="15" fill="#e1e8ef"/>
+<rect x="637" y="234" width="141.33" height="15" fill="#87599f"/>
+<text x="789" y="248" font-size="15" font-weight="400">53</text>
+<rect x="637" y="271" width="144" height="15" fill="#e1e8ef"/>
+<rect x="637" y="271" width="5.33" height="15" fill="#87599f"/>
+<text x="789" y="285" font-size="15" font-weight="400">2</text>
+<rect x="637" y="308" width="144" height="15" fill="#e1e8ef"/>
+<rect x="637" y="308" width="0.00" height="15" fill="#87599f"/>
+<text x="789" y="322" font-size="15" font-weight="400">0</text>
+<text x="873" y="101" font-size="15" font-weight="700">Control count</text>
+<rect x="873" y="123" width="144" height="15" fill="#e1e8ef"/>
+<rect x="873" y="123" width="32.00" height="15" fill="#b65b29"/>
+<text x="1025" y="137" font-size="15" font-weight="400">14</text>
+<rect x="873" y="160" width="144" height="15" fill="#e1e8ef"/>
+<rect x="873" y="160" width="144.00" height="15" fill="#b65b29"/>
+<text x="1025" y="174" font-size="15" font-weight="400">63</text>
+<rect x="873" y="197" width="144" height="15" fill="#e1e8ef"/>
+<rect x="873" y="197" width="68.57" height="15" fill="#b65b29"/>
+<text x="1025" y="211" font-size="15" font-weight="400">30</text>
+<rect x="873" y="234" width="144" height="15" fill="#e1e8ef"/>
+<rect x="873" y="234" width="139.43" height="15" fill="#b65b29"/>
+<text x="1025" y="248" font-size="15" font-weight="400">61</text>
+<rect x="873" y="271" width="144" height="15" fill="#e1e8ef"/>
+<rect x="873" y="271" width="6.86" height="15" fill="#b65b29"/>
+<text x="1025" y="285" font-size="15" font-weight="400">3</text>
+<rect x="873" y="308" width="144" height="15" fill="#e1e8ef"/>
+<rect x="873" y="308" width="0.00" height="15" fill="#b65b29"/>
+<text x="1025" y="322" font-size="15" font-weight="400">0</text>
+</g></svg>
