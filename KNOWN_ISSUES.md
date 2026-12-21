@@ -13,3 +13,5 @@
 - Phase 6 latency uses paired full-corpus searches over only 44 chunks. Fusion and K experiments do not measure database scaling. No development prompt triggered exclusive metadata scope. Version history is embedded in policy text. The scope parser is experimental and disabled in the selected configuration. Label overlap does not capture every potentially useful passage.
 
 - Phase 7 observed higher warm latency for full collection sorting in 92/120 pairs. The full historical difference remains unexplained. CPU time has coarse Windows resolution. Cumulative process peaks combine libraries, both models and the index. Pair checks use a temporary hook on a sequential worker. Concurrent use of one scorer was not evaluated. No independent generalization claim follows from 30 development questions.
+
+- Phase 8 live control remains blocked. Free status and active model access were confirmed after local credential rotation. Project-only usage may lag and cannot bound organization-wide daily consumption. No new answer metrics are available. Offline security results cover only 12 known inputs and do not establish resistance of the generation model.

@@ -1,11 +1,11 @@
 # Approval checklist
 
-Stop at each gate for owner review. Milestone 3 approved. Phase 5 integrity review approved. Phase 7 measured. Await explicit Milestone 4 approval before Phase 8.
+Stop at each gate for owner review. Milestone 3 approved. Phase 5 integrity review approved. Phase 7 measured. Milestone 4 approved. Phase 8 in progress. No Phase 9 authorization.
 
 - [x] M1 · Phase 0 · Review environment, requirements, designs, risks, security and measurement plans.
 - [x] M2 · Phases 1–2 · Validate ten fictional PDFs, editable sources, cross-references, frozen 30/20 split and separate security suite.
 - [x] M3 · Phases 3–4 · Pass extraction checks and reproduce indexed dense baseline with measured quality and cost.
-- [ ] M4 · Phases 5–7 · Review controlled chunking, encoder, retrieval and reranking comparisons with latency and memory.
+- [x] M4 · Phases 5–7 · Review controlled chunking, encoder, retrieval and reranking comparisons with latency and memory.
 - [ ] M5 · Phases 8–10 · Review frozen held-out results, failure analysis, safe citations, backend tests and verified CI.
 - [ ] M6 · Phase 11 · Validate chat, clarification, errors and source navigation after explicit frontend approval.
 - [ ] M7 · Phase 12 · Verify free deployment, limits and smoke tests or report hosting blocker.

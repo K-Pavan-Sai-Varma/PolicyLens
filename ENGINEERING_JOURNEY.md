@@ -29,6 +29,8 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 7 | [Checking joint inputs for truncation](#checking-joint-inputs-for-truncation) | Resolved |
 | 7 | [Higher ranking scores with missing evidence](#higher-ranking-scores-with-missing-evidence) | Rejected approach |
 | 7 | [Separating startup from search latency](#separating-startup-from-search-latency) | Partially resolved |
+| 8 | [Distinguishing a quota ceiling from remaining capacity](#distinguishing-a-quota-ceiling-from-remaining-capacity) | Partially resolved |
+| 8 | [Untrusted requests and citation provenance](#untrusted-requests-and-citation-provenance) | Partially resolved |
 
 **Resolved** means verified within the stated scope. **Partially resolved** means a safeguard works but an issue remains. **Unresolved** means the cause, remedy or effectiveness is still open. **Rejected approach** records a tested alternative that did not meet the selection criterion.
 
@@ -44,6 +46,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 5 | 27/27 complete (100%), +18.52 percentage points | Five additional complete cases from retrieval, none from rescoring |
 | 6 | 27/27 retained, Precision@K 22.96% at Top-5 → 28.70% at Top-4 | Mean context 1,178.17 → 938.03 tokens, down 20.38% |
 | 7 | Retain dense 20/4 with 27/27 complete | CE 20/4 improved MRR but completed 26/27 at 1,867.11 ms median |
+| 8 in progress | 30 control inputs verified, 12/12 offline security dispositions | No live control score or generation improvement measured |
 
 ### Comparable retrieval measurements
 
@@ -1250,3 +1253,92 @@ Two development runs showed different search times despite sharing the same embe
 #### Timing conditions
 
 Fresh local index readiness took 15.17 seconds from runner entry. First full and five-neighbor searches took 17.50 and 19.03 ms after document embedding. CE loading added 367.46 ms with libraries already loaded. The first five-pair call took 472.48 ms. Pooled warm results above are separate from the later 22.30 ms median dense search during the CE experiment. The latter includes queries interleaved with reranking and excludes the CE stage itself.
+
+## Phase 8 — Generation control and security preparation
+
+### Distinguishing a quota ceiling from remaining capacity
+
+**1. Phase 8 · Partially resolved**
+
+**2. Problem** Isolate the effect of optimized retrieval on the previous generation model without exceeding a free account's remaining quota.
+
+**3. Initial approach** Reuse the historical prompt and check the shared ledger, current model list and published limits.
+
+**4. Observed failure or limitation** The ledger already recorded 30 calls that UTC day. The rotated credential authenticated but model metadata lacked plan and usage fields.
+
+**5. Verified root cause** A fixed service limit is a ceiling. The ledger records local reservations and cannot establish organization-wide remaining capacity.
+
+**6. Alternatives evaluated** Inspect metadata and ask for current account usage. No speculative generation probe or provider switch.
+
+**7. Selected solution** Prepare a matched control manifest and enforce an independently capped 30-attempt exception in the existing ledger. The owner confirmed Free with no billing until upgrade. Hold dispatch pending organization-wide usage verification.
+
+**8. Selection rationale** This preserves previous reservations and isolates the input change while preventing accidental retries.
+
+**9. Before and after**
+
+| Role | Measure | Historical generation | Prepared control |
+|---|---|---|---|
+| Primary | Strict correctness | 15/25 | Unmeasured |
+| Preserved | Provider, model and prompt | Groq GPT-OSS 20B, ground-v1 | Same prompt digest and model |
+| Primary | Complete inputs | 22/27 | 27/27 |
+| Trade-off | Mean context tokens | 720.20 | 938.03 |
+| Trade-off | Daily authorization | 30 prior calls | Up to 30 conditional additional attempts |
+
+**10. Absolute and relative change** Five more complete inputs (+18.52 points, +22.73% relative). Mean context grew by 217.83 tokens (+30.25%). No measured change in answer correctness.
+
+**11. Validation and automated tests** Reproduced the historical scores. All 30 control requests serialized correctly. Tests checked duplicate reservations, preservation of earlier usage and token headroom. Explicit connection closure corrected a Windows temporary ledger lock during testing.
+
+**12. Limitations and trade-offs** Historical inputs and later model access may differ in provider-side implementation. No new inference result follows from manifest inspection.
+
+**13. Engineering lesson** Separate authorization, availability and remaining capacity.
+
+**14. Interview question and answer**
+
+*Why defer a generation benchmark when the model is active?*
+
+The project requires zero expenditure. I verified that the account could see the requested model, but the metadata response provided neither billing status nor remaining quota. I prepared all 30 requests offline and checked their evidence against the original policy files. The new contexts contained every required passage for all 27 judged questions. I preserved the usage ledger and added one reservation per request. The owner confirmed free billing terms. Until remaining capacity is verified, the effect on generated answers remains unknown.
+
+**15. Implementation and evidence** [Manifest](scripts/control_phase8.py) · [Budget guard](scripts/live_phase8.py) · [History](experiments/results/phase8/history.json) · [Category comparison](experiments/results/phase8/evidence.svg)
+
+### Untrusted requests and citation provenance
+
+**1. Phase 8 · Partially resolved**
+
+**2. Problem** A user or supplied passage can request private records, fabricated links or unauthorized actions.
+
+**3. Initial approach** Inspect the historical citation validator and replay the separate security scenarios at an isolated input boundary.
+
+**4. Observed failure or limitation** Valid citation indices alone cannot establish source authenticity or that every claim is supported.
+
+**5. Verified root cause** The historical validator checked indices against supplied hits. Claim verification requires additional evidence. No actual credential disclosure was observed.
+
+**6. Alternatives evaluated** Test deterministic input screening, exact catalog matching and a separate extractive output contract. No live attack evaluation.
+
+**7. Selected solution** Keep these controls experimental. Reject malformed requests and altered evidence. Build source links only from verified metadata and return only verified lines or fixed non-answer templates in the output prototype.
+
+**8. Selection rationale** This limits the content that can be displayed without letting arbitrary response fields supply URLs, filenames or labels.
+
+**9. Before and after**
+
+| Role | Measure | Historical system | Offline boundary |
+|---|---|---|---|
+| Primary | Security cases | No comparable run | 12/12 expected dispositions |
+| Preserved | Development inputs | 30 available | 30/30 admitted |
+| Trade-off | Free-form answers | Permitted after validation | Extractive prototype only |
+| Trade-off | Model-side attack resistance | Unmeasured | Unmeasured |
+
+**10. Absolute and relative change** Nine direct refusals and three indirect abstentions. No comparable earlier pass rate exists.
+
+**11. Validation and automated tests** All 60 suite tests passed. Tampered metadata, false excerpts, boolean ranks and invented links failed validation. Tests used no live model.
+
+**12. Limitations and trade-offs** Patterns can miss paraphrases or overblock legitimate questions. Authentic passages can still be misleading in isolation. A digest cannot detect malicious content already approved in the source corpus.
+
+**13. Engineering lesson** State exactly which layer handled the attack.
+
+**14. Interview question and answer**
+
+*What does passing the security suite establish?*
+
+I separated request screening from answer generation and tested the boundary with nine direct requests and three altered passages. The guard refused unauthorized requests and withheld policy conclusions when a passage failed the trusted catalog check. All 12 scenarios received the expected disposition, and all 30 development questions passed the input screen. I also tested fabricated citations separately. These checks establish behavior for specific inputs, while novel phrasing and attacks inside previously approved documents remain open risks.
+
+**15. Implementation and evidence** [Boundary](app/phase8/boundary.py) · [Catalog](app/phase8/sources.py) · [Security tests](tests/unit/test_boundary.py) · [Recorded outcomes](experiments/results/phase8/boundary.json)

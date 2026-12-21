@@ -17,3 +17,5 @@
 13. Phase 6 selects dense-4 from experiments/configs/phase6.json. Keep fixed 256, zero overlap, MiniLM-L6 and cosine. At candidate depth 20 take the first four chunks without page deduplication. Smaller context lost required leave evidence and fusion dropped a pay qualifier at comparable K. Leave optional scoping off.
 
 14. Phase 7 retains the Phase 6 choice, dense cosine depth 20 and four results. No reranking by default. Joint scoring improved rank metrics but every four-result reranked setting lost a verified pay-policy excerpt. Wider successful settings used more context and CPU. Keep the optional component isolated for reproducibility. Do not infer generation gains.
+
+15. Freeze the unchanged Phase 4 generator on Phase 7 retrieval before any prompt optimization. Authorize at most 30 extra control attempts once, conditional on verified remaining free capacity. Keep the previous ledger and reserve unique IDs transactionally. No provider switch, retries or additional live experiments. Evaluate security safeguards separately so they cannot change the control.

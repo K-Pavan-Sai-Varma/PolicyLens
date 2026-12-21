@@ -146,3 +146,7 @@ python -m unittest discover -s tests/integration
 ```
 
 The runner rebuilds an ignored local index and replaces Phase 7 run.json. To replay saved measurements without new inference, skip preparation and the runner. The report regenerates comparison.json and both SVGs. See [measurements](EXPERIMENT_LOG.md#ex-007--cpu-cross-encoder-ablation) and the [optional reranker](app/phase7/rerank.py). Pass no scorer to preserve dense ordering. The development selection remains dense 20/4. Earlier experiments and the frozen application are unchanged.
+
+## Phase 8 offline review
+
+With the activated Windows environment, verified extraction and frozen results, run `python -m scripts.control_phase8`, `python -m scripts.history_phase8` and `python -m scripts.security_phase8`. These regenerate only Phase 8 offline artifacts. The first captures serialization using mocked transport. The others reproduce the historical review chart and deterministic boundary checks. Do not run live generation without current organization-wide free quota confirmation. Never share credentials. No alternative model or optimized prompt is enabled.
