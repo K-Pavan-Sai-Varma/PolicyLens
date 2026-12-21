@@ -1121,6 +1121,8 @@ Maintain DECISIONS.md for important technical decisions.
 
 Maintain EXPERIMENT_LOG.md for experiment history.
 
+Maintain ENGINEERING_JOURNEY.md incrementally throughout development. Whenever a significant engineering problem, fix or observation arises, update the relevant phase with evidence, implementation links, measured outcomes and denominators where applicable, limitations and an interview-ready lesson. Distinguish verified fixes, partial mitigations and unresolved observations. Record unknown causes explicitly. Preserve earlier measurements, link later evidence and never disclose secrets or held-out examples. This living document does not change the concise chat summary required by section 39.
+
 Maintain KNOWN_ISSUES.md for identified limitations.
 
 At the beginning of every new development session:
