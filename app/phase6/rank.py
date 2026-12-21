@@ -45,15 +45,15 @@ def dense(question, encoder, collection):
                     zip(result["ids"][0], result["distances"][0], strict=True)})
 
 
-def fuse(lists, depth, constant):
-    if depth <= 0 or constant <= 0:
+def fuse(lists, depth, constant, dense_weight=1):
+    if depth <= 0 or constant <= 0 or not 0 < dense_weight < math.inf:
         raise ValueError("Invalid RRF settings")
     scores = defaultdict(float)
-    for ranking in lists:
+    for index, ranking in enumerate(lists):
         seen = set()
         for rank, (key, _) in enumerate(ranking[:depth], 1):
             if key not in seen:
-                scores[key] += 1/(constant+rank)
+                scores[key] += (dense_weight if index == 0 else 1)/(constant+rank)
                 seen.add(key)
     return ordered(scores)
 
@@ -74,7 +74,7 @@ def scope(question):
     return {k:v for k,v in fields.items() if v}
 
 
-def select(question, items, rankings, method, depth, k, constant=60, metadata=False):
+def select(question, items, rankings, method, depth, k, constant=60, metadata=False, dense_weight=1):
     if not 0 < k <= depth:
         raise ValueError("Depth must cover context")
     filters = scope(question) if metadata else {}
@@ -84,7 +84,7 @@ def select(question, items, rankings, method, depth, k, constant=60, metadata=Fa
         return [(key,score) for key,score in ranking
                 if all(items[key]["metadata"].get(f)==v for f,v in filters.items())]
     if method == "hybrid":
-        result = fuse([scoped(rankings[m]) for m in ("dense","bm25")], depth, constant)
+        result = fuse([scoped(rankings[m]) for m in ("dense","bm25")], depth, constant, dense_weight)
     elif method in ("dense","bm25"):
         result = scoped(rankings[method])[:depth]
     else:

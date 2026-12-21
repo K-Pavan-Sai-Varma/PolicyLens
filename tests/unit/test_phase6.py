@@ -16,6 +16,7 @@ class Retrieval(unittest.TestCase):
         self.assertEqual(fuse([one,two],1,10), [("a",1/11),("b",1/11)])
         self.assertEqual(fuse([one,two],2,10)[0], ("b",1/12+1/11))
         self.assertEqual(fuse([one+one],4,10), fuse([one],2,10))
+        self.assertEqual(fuse([one,two],1,10,2), [("a",2/11),("b",1/11)])
         with self.assertRaises(ValueError):
             select("", {}, {}, "dense",3,5)
 

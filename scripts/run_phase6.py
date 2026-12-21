@@ -8,7 +8,7 @@ import tracemalloc
 from collections import defaultdict
 
 from app.phase6.rank import BM25, dense, scope, select
-from app.phase5.scoring import locate, evidence_flags, require
+from app.phase5.scoring import locate, page_text, evidence_flags, require
 from scripts.run_phase5 import (Cpu, ROOT, OUT, build, pages, development, metrics,
                                 DEV_HASH, CONFIG, distribution, peak_bytes, digest, MODELS)
 
@@ -136,7 +136,8 @@ def replay():
     rows = development()
     results = {}
     for name,params in cases():
-        method, depth, k, constant, metadata, sparse_id = params
+        method, depth, k, constant, metadata, sparse_id = params[:6]
+        weight = params[6] if len(params) == 7 else 1
         records = []
         groups = defaultdict(list)
         for row in rows:
@@ -148,7 +149,7 @@ def replay():
                     rankings[label] = [(keys[i],s) for i,s in pairs]
                     elapsed += ms
             ranked, overhead = timed(lambda: select(row["question"],items,rankings,method,
-                                                    depth,k,constant,metadata))
+                                                    depth,k,constant,metadata,weight))
             hits = [items[key]["metadata"] for key,_ in ranked]
             gold,ranking,flags,touched = score(row,hits,source)
             q = dict(id=row["id"],category=row["category"],ranked=[keys.index(x) for x,_ in ranked],

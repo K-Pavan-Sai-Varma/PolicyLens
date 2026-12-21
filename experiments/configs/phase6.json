@@ -56,5 +56,41 @@
       60
     ]
   ],
-  "metadata": true
+  "metadata": true,
+  "followups": {
+    "weight2": [
+      "hybrid",
+      20,
+      5,
+      60,
+      false,
+      0,
+      2
+    ],
+    "weight2-4": [
+      "hybrid",
+      20,
+      4,
+      60,
+      false,
+      0,
+      2
+    ],
+    "fusion-b2": [
+      "hybrid",
+      20,
+      5,
+      60,
+      false,
+      2
+    ],
+    "fusion-b2-4": [
+      "hybrid",
+      20,
+      4,
+      60,
+      false,
+      2
+    ]
+  }
 }
