@@ -1,0 +1,28 @@
+{
+  "depths": [
+    5,
+    10,
+    20
+  ],
+  "final": [
+    3,
+    4,
+    5,
+    8
+  ],
+  "paired_rounds": 4,
+  "threads": 2,
+  "batch": 8,
+  "chunk": [
+    "fixed",
+    256,
+    0,
+    "L6"
+  ],
+  "metric": "cosine",
+  "tie": "ascending chunk hash",
+  "control": [
+    20,
+    4
+  ]
+}
