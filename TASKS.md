@@ -13,4 +13,4 @@ Stop at each gate for owner review. Only Phase 0 is authorized.
 
 For each change inspect status and diff, run applicable checks, review secrets, stage explicit paths, review staged diff and commit conventionally. Push only approved work to a verified remote.
 
-- [ ] After every phase, plan, experiment or significant task, publish the full report in Git and chat, pause for independent review and wait for owner instructions. Reissue after corrections.
+Follow AGENTS.md section 39 for a single 100–150 word chat paragraph whenever work ends or pauses. Wait for owner approval before advancing beyond authorized phases.

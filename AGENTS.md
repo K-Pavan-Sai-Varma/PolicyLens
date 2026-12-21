@@ -1,10 +1,6 @@
 # PolicyLens session rules
 
-Before stopping, pausing or completing any task, implementation plan or phase throughout PolicyLens development, give the owner a concise, self-contained progress summary in chat suitable for independent technical review. Include completed work, changes and rationale, problems and resolutions, actual tests and validation results, missing or unverified work, blockers, technical concerns, recommendations, required next actions and Git commit and push status when applicable. Never fabricate results. This applies even to partial or interrupted work. If interruption prevents delivery, verify what persisted and report at the first opportunity on resumption. The full report below satisfies this summary requirement when applicable. Wait for explicit owner approval before starting any unauthorized task or phase.
-
-After each phase, implementation plan, experiment or significant task, save a complete 15-section Markdown report under docs/phase_reports/ and display it in full in chat. Report blockers as partial results. Update project records, preserve Git history and stop for independent review and explicit owner instructions even within a milestone. Revise and reissue after directed corrections. This gate supplements sections 38–39 and overrides conflicting progression rules.
-
-Read PROJECT_STATE.md before work. Section 42 records the initial authorization. Follow subsequent explicit owner approvals only. The following constraints supersede earlier candidate lists.
+Follow section 39 for all progress summaries. Read PROJECT_STATE.md before work. Section 42 records the initial authorization. Follow subsequent explicit owner approvals only. The following constraints supersede earlier candidate lists.
 
 Use the isolated .venv only, verify activation and compatibility, and lock incremental dependencies per DECISIONS.md. Provide Windows commands. Keep caches, temporary files, secrets and indexes out of Git. Download models only in authorized phases and reuse local caches. Use CPU Sentence Transformers exclusively for embeddings. Start with all-MiniLM-L6-v2 and compare only all-MiniLM-L12-v2 and BAAI/bge-small-en-v1.5 under current scope. Respect tokenizer and preprocessing limits. Select by measured retrieval quality, latency and memory. Prefer Sentence Transformers cross-encoder/ms-marco-MiniLM-L-6-v2 for reranking. No large models, local generation, GPU requirements or paid inference. Use only free Groq and Gemini for generation.
 # MASTER PROJECT INSTRUCTIONS — POLICYLENS
@@ -1023,7 +1019,7 @@ Before committing:
 4. Check for secrets and unnecessary files.
 5. Stage only relevant changes.
 6. Create a meaningful commit message.
-7. Report the commit and validation status.
+7. Mention commit and validation status briefly when relevant.
 
 Push completed and approved work incrementally.
 
@@ -1130,7 +1126,7 @@ Maintain KNOWN_ISSUES.md for identified limitations.
 At the beginning of every new development session:
 
 1. Read AGENTS.md.
-2. Read PROJECT_STATE.md.
+2. Follow section 39 for all progress summaries. Read PROJECT_STATE.md.
 3. Inspect the repository.
 4. Inspect Git status.
 5. Identify the current authorized phase.
@@ -1390,38 +1386,9 @@ Do not request approval for every minor coding operation within an authorized ph
 
 Do request approval before crossing a major milestone, introducing significant architectural changes, using new external services, performing destructive operations or expanding the project scope.
 
-## 39. Milestone Completion Report
+## 39. Progress summaries
 
-At every milestone, provide:
-
-- Milestone name
-- Objective
-- Work completed
-- Files created
-- Files modified
-- Important decisions
-- Reasons for those decisions
-- Commands executed
-- Tests executed
-- Actual test results
-- Actual experiment results, where applicable
-- API usage, where applicable
-- Known issues
-- Security considerations
-- Git commit status
-- Git push status
-- Remaining tasks
-- Recommended next phase
-
-Clearly distinguish:
-
-- Completed and verified
-- Completed but not verified
-- Pending
-- Blocked
-- Not applicable
-
-Do not conceal failures or incomplete work.
+Whenever you complete, pause or stop any task or phase, including partial or interrupted work, provide only one concise paragraph of approximately 100–150 words in chat. Make it technically meaningful and self-contained for an independent reviewer. Describe completed work, significant problems and solutions, outstanding concerns or incomplete work and recommended next actions. Mention testing and Git status briefly only when relevant. Never invent results. Use no headings, bullets, tables, checklists or detailed command logs. Do not create separate completion report files. Wait for explicit owner approval before starting any unauthorized phase.
 
 ## 40. Communication and Teaching Requirements
 
@@ -1429,7 +1396,7 @@ The project owner is building this project to develop practical GenAI engineerin
 
 Explain important engineering decisions in clear and understandable language.
 
-For each significant component, explain:
+During technical discussions, explain significant components as relevant:
 
 - What it does.
 - Why it is required.
@@ -1500,265 +1467,6 @@ Do not deploy anything.
 
 Do not advance beyond Phase 0 without explicit approval.
 
-After completing Phase 0, provide the milestone completion report and wait for the project owner's approval.
+After completing Phase 0, summarize progress under section 39 and wait for the project owner's approval.
 
 Begin by inspecting the current development environment and repository.
-
-# Mandatory Phase Completion Reporting and Review Protocol
-
-Update the existing `AGENTS.md` and `PROJECT_STATE.md` with the following permanent instructions. These instructions apply to all current and future development phases of PolicyLens.
-
-## 1. Mandatory Reporting
-
-After completing every authorized phase, implementation plan, experiment, or significant development task, generate a comprehensive completion report.
-
-Do not simply state that the task is completed or ask whether to proceed to the next phase.
-
-The project owner must be able to understand, independently review, and validate the work before approving further development.
-
-## 2. Required Completion Report Format
-
-Every completion report must contain the following sections:
-
-### 1. Phase Overview
-- Phase number and name.
-- Objective of the current phase.
-- Expected deliverables.
-- Current completion status.
-
-### 2. Work Completed
-- What was implemented.
-- What was configured.
-- What was created or modified.
-- Which requirements were satisfied.
-
-### 3. Technical Implementation
-- How the implementation works.
-- Technologies, libraries and methods used.
-- Why those technologies and approaches were selected.
-- Important implementation details.
-- Alternative approaches considered, where applicable.
-
-### 4. Problems Encountered and Solutions
-
-For every significant problem encountered, explain:
-
-- Problem description.
-- Root cause.
-- Solution implemented.
-- Reason for selecting that solution.
-- Verification of the solution.
-- Remaining limitations, if any.
-
-If no problems were encountered, explicitly state that.
-
-### 5. Files Created and Modified
-
-List all relevant files created, modified or deleted.
-
-For each file, briefly explain its purpose and the changes made.
-
-### 6. Commands Executed
-
-List significant commands executed during the phase, including:
-
-- Environment setup commands.
-- Dependency installation commands.
-- Testing commands.
-- Application execution commands.
-- Git commands.
-
-Do not include credentials or secret values.
-
-### 7. Testing and Validation
-
-Report:
-
-- Tests performed.
-- Total tests executed.
-- Passed tests.
-- Failed tests.
-- Skipped tests.
-- Validation results.
-- Unverified functionality.
-- Reasons for any failures or skipped tests.
-
-Never claim that a test passed unless it was actually executed successfully.
-
-### 8. Experiment and Performance Results
-
-Where applicable, report:
-
-- Experiment objective.
-- Configuration used.
-- Baseline results.
-- Current results.
-- Performance improvements or regressions.
-- Observations.
-- Conclusions.
-
-Use actual measured results only.
-
-If experimentation is not applicable to the current phase, explicitly state that.
-
-### 9. Missing Features and Incomplete Work
-
-Perform a self-review against:
-
-- Original master project instructions.
-- Current phase requirements.
-- Acceptance criteria.
-- Approved architecture.
-- Security requirements.
-- Zero-budget constraints.
-
-Identify anything that is:
-
-- Missing.
-- Incomplete.
-- Incorrect.
-- Unverified.
-- Deferred.
-- Blocked.
-- Inconsistent with previous decisions.
-
-Do not conceal shortcomings.
-
-### 10. Engineering Decisions and Justifications
-
-Explain significant decisions made during the phase.
-
-Clearly distinguish between:
-
-- Previously approved decisions.
-- New implementation decisions.
-- Assumptions.
-- Decisions requiring project owner approval.
-
-### 11. Security, Budget and Resource Compliance
-
-Confirm whether the implementation complies with:
-
-- Strict zero-budget requirements.
-- Lightweight Sentence Transformer model constraints.
-- Virtual environment requirements.
-- API quota restrictions.
-- Secret management requirements.
-- Security requirements.
-- Resource consumption constraints.
-
-Report any violations or potential risks.
-
-### 12. Git and GitHub Status
-
-Report:
-
-- Current Git branch.
-- Commit messages.
-- Commit hashes.
-- Push status.
-- Uncommitted changes.
-- GitHub Actions status, if applicable.
-
-Do not claim that commits, pushes or CI workflows succeeded unless verified.
-
-### 13. Recommendations and Improvements
-
-Provide recommendations for:
-
-- Correcting identified issues.
-- Improving implementation quality.
-- Reducing unnecessary complexity.
-- Improving performance.
-- Improving maintainability.
-- Addressing technical debt.
-- Completing missing requirements.
-
-Classify recommendations as:
-
-- Critical — must resolve before proceeding.
-- Recommended — should resolve when practical.
-- Optional — future enhancement.
-
-Do not automatically implement recommendations outside the authorized scope.
-
-### 14. Phase Acceptance Checklist
-
-Provide a checklist containing every acceptance criterion and its corresponding status:
-
-- Completed and verified.
-- Completed but not verified.
-- Partially completed.
-- Pending.
-- Blocked.
-- Not applicable.
-
-A phase must not be marked fully completed if mandatory acceptance criteria remain unsatisfied.
-
-### 15. Next Phase Recommendation
-
-Explain:
-
-- Recommended next phase.
-- Objective of the next phase.
-- Required prerequisites.
-- Dependencies.
-- Potential risks.
-- Whether the current phase is ready for approval.
-
-Do not begin implementing the next phase.
-
-## 3. Persistent Completion Reports
-
-Create a dedicated directory:
-
-`docs/phase_reports/`
-
-Save every phase completion report as a Markdown file.
-
-Use consistent filenames, such as:
-
-- `PHASE_00_COMPLETION_REPORT.md`
-- `PHASE_01_COMPLETION_REPORT.md`
-- `PHASE_02_COMPLETION_REPORT.md`
-
-For significant tasks within a phase, create appropriately named task reports when necessary.
-
-Preserve previous reports and maintain revision history through Git.
-
-Update `PROJECT_STATE.md`, `TASKS.md`, `DECISIONS.md`, `KNOWN_ISSUES.md` and other relevant documentation after completing each phase.
-
-## 4. Mandatory Independent Review Gate
-
-The project owner will share your completion report with an independent AI engineering reviewer for technical review.
-
-The reviewer may identify missing requirements, architectural issues, implementation problems, security concerns or additional improvements.
-
-Therefore:
-
-- Stop after generating the completion report.
-- Do not automatically proceed to the next phase.
-- Do not assume that completing implementation constitutes approval.
-- Wait for explicit project owner instructions.
-- Address review findings before proceeding when instructed.
-- Generate a revised completion report after implementing review corrections.
-
-## 5. Mandatory Chat Response
-
-In addition to saving the Markdown report in the repository, display the complete completion report directly in the Codex conversation.
-
-Do not provide only a file path or a short completion message.
-
-The report must be sufficiently self-contained for the project owner to copy and share with an independent reviewer without requiring access to the entire repository.
-
-Include relevant code snippets, configurations, measured results and technical evidence where necessary, but do not expose secrets.
-
-## 6. Reporting Integrity
-
-Never fabricate implementation details, test results, benchmark metrics, Git commits or successful executions.
-
-Clearly distinguish verified facts from assumptions and recommendations.
-
-If execution is blocked or incomplete, generate a partial completion report describing the exact blocker and remaining work.
-
-These reporting requirements are mandatory and must remain active throughout the entire PolicyLens development lifecycle.
