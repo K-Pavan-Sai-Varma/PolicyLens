@@ -62,3 +62,35 @@ class BaselineTests(unittest.TestCase):
         with patch.object(self.gen, "authorize", return_value="mock"), patch.object(
                 self.gen, "request", side_effect=TimeoutError("private")):
             self.assertNotIn("private", str(self.gen.answer("q", self.hits)))
+    def test_provider_shape_and_usage(self):
+        import httpx
+        import json
+        request = httpx.Request("POST", "https://example.invalid")
+        response = httpx.Response(200, request=request, json={
+            "choices": [{"message": {"content": json.dumps(self.reply)}}],
+            "usage": {"prompt_tokens": 95, "completion_tokens": 20}})
+        with patch.object(self.gen, "authorize", return_value="mock"), patch(
+                "app.baseline.generation.httpx.post", return_value=response) as send:
+            result = self.gen.answer("question", self.hits)
+            self.assertEqual((result["input_tokens"], result["output_tokens"]), (95,20))
+            self.assertFalse(send.call_args.kwargs["follow_redirects"])
+            self.assertNotIn("mock", str(send.call_args.kwargs["json"]))
+
+    def test_rate_limit_no_fallback(self):
+        import httpx
+        response = httpx.Response(429, request=httpx.Request("POST", "https://example.invalid"))
+        with patch.object(self.gen, "authorize", return_value="mock"), patch(
+                "app.baseline.generation.httpx.post", return_value=response) as send:
+            result = self.gen.answer("q", self.hits)
+            self.assertEqual((send.call_count,result["error"],result["provider"]),(1,"rate_limit","groq"))
+
+    def test_fallback_requires_authorization(self):
+        with patch.dict(os.environ, {"GEMINI_API_KEY":"mock", "GEMINI_FREE_CONFIRMED_UTC":today(),
+                                     "GEMINI_CALL_BUDGET":"1"}, clear=True), patch(
+                "app.baseline.generation.dotenv_values", return_value={}):
+            self.assertIsNone(Generator("test","gemini",self.gen.directory).authorize())
+
+    def test_model_abstention(self):
+        result = validate(dict(status="insufficient",answer="unverified assertion",citations=[]),self.hits)
+        self.assertNotIn("unverified", result["answer"])
+        self.assertEqual(result["citations"], [])

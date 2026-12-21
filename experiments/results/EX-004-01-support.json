@@ -1,0 +1,101 @@
+{
+  "DEV-001": [
+    true
+  ],
+  "DEV-002": [
+    true
+  ],
+  "DEV-003": [
+    true,
+    true
+  ],
+  "DEV-004": [
+    true
+  ],
+  "DEV-005": [
+    true
+  ],
+  "DEV-006": [
+    true
+  ],
+  "DEV-007": [
+    true
+  ],
+  "DEV-008": [
+    false
+  ],
+  "DEV-009": [
+    true,
+    true
+  ],
+  "DEV-010": [
+    true,
+    false
+  ],
+  "DEV-011": [
+    true
+  ],
+  "DEV-012": [
+    true
+  ],
+  "DEV-013": [
+    true,
+    true
+  ],
+  "DEV-014": [
+    true,
+    true,
+    true
+  ],
+  "DEV-015": [
+    true,
+    true
+  ],
+  "DEV-016": [
+    true,
+    false
+  ],
+  "DEV-017": [
+    true,
+    true
+  ],
+  "DEV-018": [
+    true,
+    true,
+    false,
+    false
+  ],
+  "DEV-019": [
+    true,
+    true
+  ],
+  "DEV-020": [
+    true,
+    false,
+    true,
+    true
+  ],
+  "DEV-021": [
+    true,
+    true
+  ],
+  "DEV-022": [
+    true
+  ],
+  "DEV-023": [
+    true
+  ],
+  "DEV-024": [
+    true
+  ],
+  "DEV-028": [
+    true
+  ],
+  "DEV-029": [
+    true
+  ],
+  "DEV-030": [
+    true,
+    true
+  ]
+}

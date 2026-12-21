@@ -1,7 +1,9 @@
 # PolicyLens — AI-Powered Enterprise HR Policy Assistant
 
-Read [instructions](AGENTS.md) and [tasks](TASKS.md). Follow section 39 for progress summaries. The owner approved Phases 0–2 for progression. Phase 3 extraction is verified and awaits approval before Phase 4.
+Follow AGENTS.md section 39. Phases 0–3 approved for progression. Phase 4 partially complete. Milestone 3 awaits live generation evaluation and owner approval. No optimization authorized.
 
-The [library](README.md#fictional-asteron-library) contains ten synthetic policies and 40 pages. Frozen evaluation v1.0.0 (9767123) remains unchanged. Verify semantic independence independently before optimization. Keep held-out content closed. See [evaluation rules](EVALUATION.md).
+The [snapshot](README.md#phase-3-extraction-on-windows-x64) is restricted to ten Asteron v2 PDFs and 40 pages. The owner-authorized read-only split audit found no duplicate decisions. Evaluation v1.0.0 remains unchanged. Keep held-out data closed. See [evaluation rules](EVALUATION.md).
 
-The first implemented backend module is the Asteron PDF extractor (df79e1c). The [experiment](EXPERIMENT_LOG.md) compares native detection with row bands. Four unit and six integration tests passed. Recreate the ignored snapshot with the [Windows commands](README.md). The remaining architecture is proposed. No chunking, embedding, indexing, retrieval, generation or remote push. No Git remote configured. See [issues](KNOWN_ISSUES.md) and [decisions](DECISIONS.md).
+Local CPU MiniLM and Chroma baseline 26d3afb, generation adapter and development benchmark ae8f3d2. [EX-004-01](EXPERIMENT_LOG.md) records retrieval and limitations. Nineteen unit and seven integration tests passed. Generation tests used mocks. No live requests or provider switch. No remote.
+
+Next within Phase 4, verify free-only credentials and quota privately, run the development generation checkpoint and manually review claims and citations. See [setup](README.md#optional-live-generation), [issues](KNOWN_ISSUES.md) and [decisions](DECISIONS.md).

@@ -70,3 +70,28 @@ The final command builds a verified local snapshot at data/processed/asteron-v2.
 The JSON stores engine and profile, document identity, filename, PDF SHA-256, owner, ISO effective date and version. Within each document, one-based physical pages have stable section IDs, headings, dimensions and ordered body blocks. Bounding boxes are PDF points from top left in x0, y0, x1, y1 order. Table headers and row arrays share column indices. Pair each row with its headers and preserve the first cell as the row label. Numbered steps retain separate numeric ordinals. The original PDF remains authoritative.
 
 See [extraction results](EXPERIMENT_LOG.md). To repeat the benchmark from a clean checkout use the environment Python with `-m scripts.benchmark_extraction`. This replaces the local measurement JSON. Generated snapshots remain Git-ignored and reproducible from the approved inputs.
+
+## Phase 4 baseline
+
+Use the existing Windows x64 .venv. The baseline lock includes the earlier PDF and extraction locks. Rebuild the verified extraction first if absent. Its digest must match the [baseline configuration](experiments/configs/baseline.json).
+
+```powershell
+.\.venv\Scripts\python.exe -m pip --require-virtualenv install --only-binary=:all: --require-hashes -r requirements-baseline.lock
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m scripts.prepare_encoder
+.\.venv\Scripts\python.exe -m app.baseline "How should I report a missing laptop?"
+.\.venv\Scripts\python.exe -m scripts.evaluate_baseline
+.\.venv\Scripts\python.exe -m scripts.check_support
+.\.venv\Scripts\python.exe -m unittest discover -s tests/unit
+.\.venv\Scripts\python.exe -m unittest discover -s tests/integration
+```
+
+Only preparation downloads the pinned encoder. CPU inference then runs offline. The first query persists a versioned local cosine index in .cache/phase4/chroma. Retrieval returns five source records. Repeated benchmarks write .cache/phase4/repeat.json to preserve the first run. See [measured results](EXPERIMENT_LOG.md). CLI citation URLs are relative to this checkout and require a local PDF viewer supporting page fragments.
+
+### Optional live generation
+
+Use only synthetic queries. Check [Groq account limits](https://console.groq.com/settings/organization/limits), [free limits](https://console.groq.com/docs/rate-limits) and [the model](https://console.groq.com/docs/model/openai/gpt-oss-20b) before enabling access. The published free table at review listed 10 RPM, 100 RPD, 8K TPM and 200K TPD. Organization availability may differ. Only enable for a confirmed free account without billing or overages, with enough remaining requests and tokens. A key cannot establish plan eligibility. Do not share it in chat or commit it.
+
+Populate the ignored .env locally using .env.example names or use process environment variables. Set GROQ_API_KEY, GROQ_FREE_CONFIRMED_UTC to today's UTC date (YYYY-MM-DD) and GROQ_CALL_BUDGET to a positive count within remaining free quota. Zero disables calls. Use --live groq after the CLI question for one answer or after scripts.evaluate_baseline for the resumable development run. It waits 62 seconds between calls. The local SQLite ledger reserves attempts before sending, caps at 30 daily across providers and spaces attempts 61 seconds apart. The output cap is 512 tokens. The ledger cannot observe other clients or verify account balances. No automatic retries. Recheck actual remaining quota after errors.
+
+The Gemini adapter is inactive by default. Only after explicit approval and [free eligibility verification](https://ai.google.dev/gemini-api/docs/pricing), use the corresponding GEMINI settings and ALLOW_GEMINI_FALLBACK=yes with --live gemini. Separate provider checkpoints under .cache/phase4 retain synthetic responses and source excerpts for review. Network failures stop the run. The response cache is limited to a generator instance. The CLI validates returned evidence IDs, constructs source paths from approved metadata and refuses malformed results. Factual support still requires review.
