@@ -107,7 +107,7 @@ Follow these engineering principles:
 7. Backend validation before frontend development.
 8. Automated testing before deployment.
 9. Actual measured results before resume claims.
-10. Incremental Git commits throughout development.
+10. Incremental Git commits and verified GitHub pushes throughout development.
 
 Do not introduce unnecessary technologies or architectural complexity.
 
@@ -983,11 +983,7 @@ Do not claim CI/CD completion until the actual workflows have been executed and 
 
 ## 31. Git and GitHub Workflow
 
-Use incremental Git development throughout the project.
-
-Do not wait until the entire project is completed before creating commits.
-
-Create meaningful commits whenever a logically related task is completed and validated.
+Throughout authorized work, commit and push each coherent, validated group of eligible additions, edits and deletions as soon as it is ready. Do not wait for a phase or milestone to finish. This workflow does not authorize starting another phase.
 
 Follow conventional commit messages.
 
@@ -1011,27 +1007,17 @@ Examples:
 - ci: configure automated testing workflow
 - docs: publish final benchmark results
 
-Before committing:
+For every change group:
 
-1. Inspect git status.
-2. Review the relevant diff.
-3. Execute appropriate tests.
-4. Check for secrets and unnecessary files.
-5. Stage only relevant changes.
-6. Create a meaningful commit message.
-7. Mention commit and validation status briefly when relevant.
+1. Inspect Git status, including untracked files, and review the relevant diffs and new file contents. Separate unrelated owner changes.
+2. Check for secrets, private data and unnecessary artifacts. Never stage, commit or push ignored or sensitive files, credentials, local environments, model weights, caches or generated indexes. Never override ignore rules.
+3. Run relevant validation, resolve failures and stage only intended paths. Review the staged diff, check whitespace and rescan for secrets before committing.
+4. Create a meaningful conventional commit describing the actual change. Never manufacture contributions, empty commits or artificial splits.
+5. Verify the GitHub fetch and push URLs, repository identity, visibility, permissions and destination branch. Check the entire outgoing history for unintended disclosures, including held-out data. Never publish protected evaluation material to a public remote.
+6. Push each eligible commit promptly to the verified branch with an ordinary non-forced push. Never force-push. Do not rewrite history or delete branches without explicit owner approval.
+7. Verify the remote branch hash matches the intended local commit. Inspect status and outstanding commits before pausing or stopping. Leave no intended changes uncommitted or unpushed unless explicitly blocked.
 
-Push completed and approved work incrementally.
-
-Do not create artificial commits merely to increase contribution counts.
-
-Do not push secrets, model weights, virtual environments, unnecessary caches or private credentials.
-
-Never force-push, rewrite history or delete branches without explicit approval.
-
-Do not push to an unverified remote repository.
-
-If GitHub authentication or permissions are unavailable, provide the exact commands for the project owner to execute.
+If verification, validation, authentication, permissions, remote divergence or a disclosure risk blocks a step, preserve the work, complete other safe steps and report the exact blocker, pending work and required next action. Never claim synchronization without checking the remote. Resume pending pushes when the blocker is resolved. Follow section 39 for the chat summary.
 
 ## 32. Proposed Repository Structure
 
@@ -1362,7 +1348,7 @@ Follow this ordered development lifecycle.
 - Prepare technical project explanations.
 - Prepare interview questions and answers.
 
-CI, testing, documentation and Git commits must continue throughout all applicable phases.
+CI, testing, documentation, Git commits and verified GitHub pushes must continue throughout all applicable phases.
 
 ## 38. Milestone Approval Gates
 
@@ -1390,7 +1376,7 @@ Do request approval before crossing a major milestone, introducing significant a
 
 ## 39. Progress summaries
 
-Whenever you complete, pause or stop any task or phase, including partial or interrupted work, provide only one concise paragraph of approximately 100–150 words in chat. Make it technically meaningful and self-contained for an independent reviewer. Describe completed work, significant problems and solutions, outstanding concerns or incomplete work and recommended next actions. Mention testing and Git status briefly only when relevant. Never invent results. Use no headings, bullets, tables, checklists or detailed command logs. Do not create separate completion report files. Wait for explicit owner approval before starting any unauthorized phase.
+Whenever you complete, pause or stop any task or phase, including partial or interrupted work, provide only one concise paragraph of approximately 100–150 words in chat. Make it technically meaningful and self-contained for an independent reviewer. Describe completed work, significant problems and solutions, outstanding concerns or incomplete work and recommended next actions. Briefly state commit and push status, including any blocker. Mention testing when relevant. Never invent results. Use no headings, bullets, tables, checklists or detailed command logs. Do not create separate completion report files. Wait for explicit owner approval before starting any unauthorized phase.
 
 ## 40. Communication and Teaching Requirements
 
