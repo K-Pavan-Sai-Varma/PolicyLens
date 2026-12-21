@@ -1,0 +1,17 @@
+{
+  "id": "EX-004-01",
+  "snapshot_sha256": "3c91285fdd16cca71fdb6a786ed0eaa6bc8c6bae233c3e8e58481e818404344c",
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "chunker": "fixed-v1",
+  "max_tokens": 192,
+  "overlap": 0,
+  "top_k": 5,
+  "metric": "cosine",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "ground-v1",
+  "max_output": 512,
+  "daily_calls": 30,
+  "temperature": 0
+}
