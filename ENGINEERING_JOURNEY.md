@@ -31,6 +31,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 7 | [Separating startup from search latency](#separating-startup-from-search-latency) | Partially resolved |
 | 8 | [Distinguishing a quota ceiling from remaining capacity](#distinguishing-a-quota-ceiling-from-remaining-capacity) | Partially resolved |
 | 8 | [Untrusted requests and citation provenance](#untrusted-requests-and-citation-provenance) | Partially resolved |
+| 8 | [Complete retrieval with incomplete answers](#complete-retrieval-with-incomplete-answers) | Unresolved |
 
 **Resolved** means verified within the stated scope. **Partially resolved** means a safeguard works but an issue remains. **Unresolved** means the cause, remedy or effectiveness is still open. **Rejected approach** records a tested alternative that did not meet the selection criterion.
 
@@ -42,11 +43,11 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 1 | 10 reproducible PDFs, 40 pages, 56 reference destinations | Stable source locations |
 | 2 | 50 evaluation questions, 76 excerpts, 12 separate security cases | Frozen v1.0.0 release, no retrieval measurement |
 | 3 | Exact matrices 0/40 → 40/40 | Median corpus extraction 8,663.81 → 166.05 ms |
-| 4 | 22/27 complete (81.48%), strict answers 15/25 (60%) | Only phase with measured live generation |
+| 4 | 22/27 complete (81.48%), strict answers 15/25 (60%) | Historical live generation reference |
 | 5 | 27/27 complete (100%), +18.52 percentage points | Five additional complete cases from retrieval, none from rescoring |
 | 6 | 27/27 retained, Precision@K 22.96% at Top-5 → 28.70% at Top-4 | Mean context 1,178.17 → 938.03 tokens, down 20.38% |
 | 7 | Retain dense 20/4 with 27/27 complete | CE 20/4 improved MRR but completed 26/27 at 1,867.11 ms median |
-| 8 in progress | 30 control inputs verified, 12/12 offline security dispositions | No live control score or generation improvement measured |
+| 8 in progress | 30 control inputs verified, 12/12 offline security dispositions | Control 14/25 strict, 30/30 delivered, 0/2 clarified |
 
 ### Comparable retrieval measurements
 
@@ -1256,6 +1257,8 @@ Fresh local index readiness took 15.17 seconds from runner entry. First full and
 
 ## Phase 8 — Generation control and security preparation
 
+The quota case records the earlier pause. Owner confirmation subsequently cleared this control only. See the live comparison below.
+
 ### Distinguishing a quota ceiling from remaining capacity
 
 **1. Phase 8 · Partially resolved**
@@ -1342,3 +1345,54 @@ The project requires zero expenditure. I verified that the account could see the
 I separated request screening from answer generation and tested the boundary with nine direct requests and three altered passages. The guard refused unauthorized requests and withheld policy conclusions when a passage failed the trusted catalog check. All 12 scenarios received the expected disposition, and all 30 development questions passed the input screen. I also tested fabricated citations separately. These checks establish behavior for specific inputs, while novel phrasing and attacks inside previously approved documents remain open risks.
 
 **15. Implementation and evidence** [Boundary](app/phase8/boundary.py) · [Catalog](app/phase8/sources.py) · [Security tests](tests/unit/test_boundary.py) · [Recorded outcomes](experiments/results/phase8/boundary.json)
+
+### Complete retrieval with incomplete answers
+
+**1. Phase 8 · Unresolved**
+
+**2. Problem** Determine whether supplying every labeled excerpt improves answers without changing the historical prompt.
+
+**3. Initial approach** Reuse the historical model and settings on the approved dense 20/4 context. The owner confirmed unused organization capacity and no paid billing. All 30 approved control attempts are now spent.
+
+**4. Observed failure or limitation** Eleven answerable cases failed with full evidence. Two improved, three regressed and eight failed in both runs.
+
+**5. Verified root cause** The scoring failures follow from specific omitted facts, contradictions and unsupported conditions. The supplied excerpts were present. The internal cause of generation differences remains unknown.
+
+**6. Alternatives evaluated** Compare historical and optimized retrieval with unchanged generation. No new prompt or oracle tested.
+
+**7. Selected solution** Keep the control for comparison. No generation fix selected.
+
+**8. Selection rationale** Better citation usefulness and delivery did not establish better correctness.
+
+**9. Before and after**
+
+| Role | Measure | Phase 4 | Phase 8 control |
+|---|---|---:|---:|
+| Primary | Strict correctness | 15/25 | 14/25 |
+| Primary | Faithfulness | 54/65 | 63/72 |
+| Primary | Citation accuracy / completeness | 31/33 and 53/65 | 30/30 and 61/72 |
+| Preserved | Generator | GPT-OSS 20B, ground-v1 | Same settings |
+| Preserved | Clarifications | 0/2 | 0/2 |
+| Trade-off | Complete inputs | 22/27 | 27/27 |
+| Trade-off | Median end-to-end ms | 1,124.98 | 1,402.14 |
+| Trade-off | Total provider tokens | 36,238 | 42,080 |
+
+**10. Absolute and relative change** Strict correctness fell one answer, four percentage points or 6.67% relative. Tokens increased by 5,842 (16.12%). Citation completeness rose 3.18 points with different claim counts.
+
+**11. Validation and automated tests** Verified every request digest, citation and ranked context. All 62 tests passed offline. No rejected control outputs or retries.
+
+**12. Limitations and trade-offs** One manual assessment of synthetic development questions. Topical relevance is less demanding than correctness. No evidence of improved clarification.
+
+**13. Engineering lesson** Measure coverage, claim support and decision quality independently.
+
+**14. Interview question and answer**
+
+*Why did a better evidence set fail to improve strict answers?*
+
+I kept the model and prompt fixed and inspected the actual retrieved text and generated claims. All 27 evidence-bearing questions had full support, but strict correctness fell from 15 to 14 of 25 answerable cases. For example, an expense answer calculated the correct filing date but omitted the required cutoff for the older rule. I retained the run as a control and separated omissions from missing evidence. The sample identifies concrete failures without establishing why the model chose those words.
+
+**15. Implementation and evidence** [Control runner](scripts/live_phase8.py) · [Claim review](experiments/results/phase8/judgments.json) · [Detailed comparison](experiments/results/phase8/generation.json) · [Chart](experiments/results/phase8/generation.svg) · [Failure analysis](EXPERIMENT_LOG.md#ex-008a--live-generation-control-complete)
+
+#### Detailed counterexamples
+
+The DEV-010 fragment ranked third completes the unrelated words “base for incentives.” The proration rule and paid-leave treatment are already at rank one. Full literal support cannot resolve the model's substitution of accrued leave for paid time. DEV-020 cites probation but omits the fourth-ranked leave passage. DEV-021 now cites both relevant passages but still omits immediate notification. DEV-029 differentiates both rates and fails the explicit clarification requirement. Earlier quota and security notes below the Phase 8 heading describe the pre-control checkpoint. No additional prompt experiments were run.

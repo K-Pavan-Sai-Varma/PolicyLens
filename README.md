@@ -150,3 +150,5 @@ The runner rebuilds an ignored local index and replaces Phase 7 run.json. To rep
 ## Phase 8 offline review
 
 With the activated Windows environment, verified extraction and frozen results, run `python -m scripts.control_phase8`, `python -m scripts.history_phase8` and `python -m scripts.security_phase8`. These regenerate only Phase 8 offline artifacts. The first captures serialization using mocked transport. The others reproduce the historical review chart and deterministic boundary checks. Do not run live generation without current organization-wide free quota confirmation. Never share credentials. No alternative model or optimized prompt is enabled.
+
+The [completed Phase 8 control](experiments/results/phase8/generation.json) uses the private local checkpoint and [reviewed labels](experiments/results/phase8/judgments.json). With that checkpoint, reproduce the comparison offline using `python -B -m scripts.score_phase8`. This writes generation.json and generation.svg only. The control allowance is spent. No live calls are required to inspect the saved results.

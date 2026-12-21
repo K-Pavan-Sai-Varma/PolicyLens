@@ -19,3 +19,5 @@
 14. Phase 7 retains the Phase 6 choice, dense cosine depth 20 and four results. No reranking by default. Joint scoring improved rank metrics but every four-result reranked setting lost a verified pay-policy excerpt. Wider successful settings used more context and CPU. Keep the optional component isolated for reproducibility. Do not infer generation gains.
 
 15. Freeze the unchanged Phase 4 generator on Phase 7 retrieval before any prompt optimization. Authorize at most 30 extra control attempts once, conditional on verified remaining free capacity. Keep the previous ledger and reserve unique IDs transactionally. No provider switch, retries or additional live experiments. Evaluate security safeguards separately so they cannot change the control.
+
+16. Treat the completed 30-call Phase 8 run as an unchanged generation control. No prompt selected. Preserve all evidence and the spent exception. Any further live comparison requires new approval and quota verification.

@@ -14,4 +14,6 @@
 
 - Phase 7 observed higher warm latency for full collection sorting in 92/120 pairs. The full historical difference remains unexplained. CPU time has coarse Windows resolution. Cumulative process peaks combine libraries, both models and the index. Pair checks use a temporary hook on a sequential worker. Concurrent use of one scorer was not evaluated. No independent generalization claim follows from 30 development questions.
 
-- Phase 8 live control remains blocked. Free status and active model access were confirmed after local credential rotation. Project-only usage may lag and cannot bound organization-wide daily consumption. No new answer metrics are available. Offline security results cover only 12 known inputs and do not establish resistance of the generation model.
+- The control access issue reported at b5715f7 was resolved after owner confirmation. Free status and active model access were confirmed after local credential rotation. Project-only usage may lag and cannot bound organization-wide daily consumption. Offline security results cover only 12 known inputs and do not establish resistance of the generation model.
+
+The owner confirmed sufficient unused free quota for that control only. Strict failures remain for 11/25 answers despite full labeled evidence. No new live budget remains. Both clarification cases still fail.
