@@ -144,3 +144,56 @@ Windows 10 build 19045, Intel64 family 6 model 142. All rank metrics at five. Ra
 All 80 original chunk identities and 150 ordered results matched after removing only additional provenance fields. Scoring recovered one of six additional excerpts (16.67% of the apparent excerpt gain), no complete cases and no rank gains. Forward offset handling changed neither compared ranking. The cap change contributed five excerpts (83.33%), all five additional complete cases (+18.52 percentage points), +.024691 MRR and +.010119 nDCG. Mean context over all 30 grew by 457.97 encoder tokens (+63.59%). Median query times were 26.29 and 27.62 ms in this replay.
 
 Rebuilt all 15 chunk sets and checked their IDs. The full suite independently rescored saved rankings and coverage. Only larger attained 27 raw complete. Recursive and sentence had higher MRR but 24 and 23 complete. Parent required expansion. Semantic and mid10 offered lower context at 26. The other 13 searches were audited from saved results, not timed again. All 41 tests across eight modules passed with protected file reads and network connections blocked. No unseen or generation inference follows.
+
+## EX-006 — Retrieval under a fixed evidence budget
+
+**Decision.** Select dense-4. Among the measured settings with all 45 excerpts it used the least mean context, 938.03 versus 1,178.17 tokens at dense-5 (20.38% less). P95 fell from 1,242 to 997. Both recovered 31/31 required pages, 27/27 complete questions and all 32 quote-bearing chunks. MRR .9321 and nDCG .9418 were unchanged. Precision rose mechanically from 31/135 to 31/108. This is a context reduction, not a change in rank quality. No timing advantage is claimed.
+
+[Configurations](experiments/configs/phase6.json) · [Measured source rankings](experiments/results/phase6/search.json) · [Per-query and category results](experiments/results/phase6/comparison.json) · [Ranking chart](experiments/results/phase6/ranking.svg) · [Context and latency chart](experiments/results/phase6/context.svg)
+
+**Controls.** Use the frozen development v1.0.0 and validated v2 corpus. No access to held-out questions. Query text alone enters search. All 44 chunk IDs match larger. CPU all-MiniLM-L6-v2, fixed 256 total tokens, no overlap, section headings, atomic labelled rows, normalized cosine, two Torch threads and Chroma with one HNSW thread. All 150 dense Top-5 positions reproduced. The Phase 5 interval scorer checks every quote across returned offsets, including internal list markers. Score 27 prompts with evidence including two ambiguous, exclude three unsupported from relevance metrics. All 30 count for context and latency. Each results file records its code commit. Search includes corpus, model, development and Windows lock fingerprints. The initial scoring replay lacked a page_text import. Corrected it and reused the saved measurements.
+
+**Design.** A shorter context may preserve evidence. Test final K of 3, 4, 5, 8, 10 and 20 independently for each method. Include four because the frozen ranks put the second DEV-020 page fourth. Rank the tiny corpus in full for deterministic score ties by ascending chunk hash. Depth limits each input list before fusion, not Chroma search effort. Default depth 20. Dense and sparse take a prefix. Hybrid sums 1/(constant + one-based rank) per unique chunk per list, with absent contributions zero. Default constant 60. No page deduplication. BM25 uses unique case-folded word terms, positive log IDF, no stemming or stopword removal, k1 1.2 and b .75. Only matching chunks score. No threshold calibration or abstention claims from three unsupported examples.
+
+At K=5 vary only k1 (.6, 2) or b (0, .4, 1). None exceeded 24 complete. Sparse2 (k1 2) had the best sparse nDCG there. Vary only fusion constant (10, 30) or depth (5, 10) against hybrid-5. Smaller constants and depth 10 lost DEV-008 and 010. Depth 5 restored 010 but still lost 008. Follow up at K=5 then 4 with dense weight 2 or the strongest sparse parameters separately. Fusion-b2 refers to BM25 parameter list index 2, not a b value of 2. Its higher ranking scores still sacrifice a required excerpt. The extra component is unjustified here.
+
+**Metadata.** Only an explicit exclusive prefix can constrain document, section, version or exact effective date. Mentions of another policy or comparison language disable scoping. An unmatched explicit scope yields no candidates. Apply before depth selection after full scoring. No development question supplied that prefix. Scope reproduced dense-5, so there is no measured benefit. The ten documents share v2.0 and 2026-01-01. Historical clauses occur within current pages. An employee event date cannot safely select a document release. Synthetic unit checks cover matching, conflicts and empty results. Leave this narrow parser off by default.
+
+**Costs.** Windows CPU, single run. Model loading 18.20 s, splitting .628 s, document embedding 6.094 s, Chroma creation/add .573 s and 1,159,332 live bytes. Sparse index construction 44.07 ms under allocation tracing, 434,121 retained and 449,618 peak traced bytes. Dense build process peak 571.54 MiB and combined run peak 572.46 MiB. Sparse allocation is not standalone RSS. Search latency is paired. Measure each full search once per query and parameter set, add replay selection time, sum sequential legs for hybrid. Includes dense encoding. Excludes scoring, serialization and generation. K variants reuse measurements, so tiny timing differences have no practical meaning. Context sums encoder token lengths with headings and specials. P95 is nearest rank.
+
+**Reading the table.** H/R/P are macro page hit, recall and precision. A repeated page consumes a position without earning another gain. Support counts chunks intersecting non-whitespace quote text. Quotes and complete have denominators 45 and 27. Context is mean/median/p95, milliseconds median/p95. Last column lists incomplete DEV suffixes.
+
+| Case | H | R | P | MRR | nDCG | Support | Quotes | Complete | Context | ms | Misses |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| dense-3 | 1.0000 | 0.9815 | 0.3704 | 0.9321 | 0.9320 | 31 | 43 | 26 | 709.93/715.5/748 | 36.707/47.806 | 020 |
+| bm25-3 | 0.9259 | 0.9074 | 0.3333 | 0.8704 | 0.8706 | 27 | 37 | 23 | 709.67/714.5/756 | 0.38/0.649 | 008, 010, 018, 020 |
+| hybrid-3 | 0.9630 | 0.9630 | 0.3704 | 0.9259 | 0.9350 | 30 | 43 | 25 | 721.07/720.5/768 | 37.236/50.235 | 008, 010 |
+| dense-4 | 1.0000 | 1.0000 | 0.2870 | 0.9321 | 0.9418 | 32 | 45 | 27 | 938.03/954.5/997 | 36.706/47.806 | - |
+| bm25-4 | 0.9259 | 0.9259 | 0.2593 | 0.8704 | 0.8804 | 28 | 39 | 24 | 953.97/954.0/997 | 0.38/0.649 | 008, 010, 018 |
+| hybrid-4 | 1.0000 | 1.0000 | 0.2870 | 0.9352 | 0.9509 | 31 | 44 | 26 | 962.43/960.0/1008 | 37.239/50.233 | 010 |
+| dense-5 | 1.0000 | 1.0000 | 0.2296 | 0.9321 | 0.9418 | 32 | 45 | 27 | 1178.17/1187.5/1242 | 36.706/47.805 | - |
+| bm25-5 | 0.9630 | 0.9444 | 0.2148 | 0.8778 | 0.8892 | 29 | 40 | 24 | 1192.27/1190.0/1250 | 0.38/0.649 | 008, 010, 018 |
+| hybrid-5 | 1.0000 | 1.0000 | 0.2296 | 0.9352 | 0.9509 | 31 | 44 | 26 | 1203.57/1200.0/1255 | 37.239/50.233 | 010 |
+| dense-8 | 1.0000 | 1.0000 | 0.1435 | 0.9321 | 0.9418 | 32 | 45 | 27 | 1856.37/1896.0/1955 | 36.705/47.804 | - |
+| bm25-8 | 0.9630 | 0.9630 | 0.1389 | 0.8778 | 0.8963 | 30 | 43 | 25 | 1909.8/1914.0/1975 | 0.378/0.647 | 008, 010 |
+| hybrid-8 | 1.0000 | 1.0000 | 0.1435 | 0.9352 | 0.9509 | 31 | 44 | 26 | 1913.17/1919.5/1981 | 37.204/50.205 | 010 |
+| dense-10 | 1.0000 | 1.0000 | 0.1148 | 0.9321 | 0.9418 | 32 | 45 | 27 | 2321.43/2366.0/2441 | 36.704/47.804 | - |
+| bm25-10 | 0.9630 | 0.9630 | 0.1111 | 0.8778 | 0.8963 | 30 | 43 | 25 | 2388.27/2388.0/2459 | 0.379/0.648 | 008, 010 |
+| hybrid-10 | 1.0000 | 1.0000 | 0.1148 | 0.9352 | 0.9509 | 31 | 44 | 26 | 2387.7/2393.5/2451 | 37.218/50.212 | 010 |
+| dense-20 | 1.0000 | 1.0000 | 0.0574 | 0.9321 | 0.9418 | 32 | 45 | 27 | 4542.87/4569.5/4810 | 36.705/47.805 | - |
+| bm25-20 | 1.0000 | 1.0000 | 0.0574 | 0.8802 | 0.9056 | 31 | 44 | 26 | 4737.5/4767.5/4799 | 0.38/0.649 | 010 |
+| hybrid-20 | 1.0000 | 1.0000 | 0.0574 | 0.9352 | 0.9509 | 32 | 45 | 27 | 4646.73/4716.5/4802 | 37.225/50.224 | - |
+| sparse1 | 0.9630 | 0.9444 | 0.2148 | 0.7914 | 0.8319 | 29 | 40 | 24 | 1200.83/1190.5/1252 | 0.34/0.559 | 008, 010, 018 |
+| sparse2 | 0.9630 | 0.9444 | 0.2148 | 0.8778 | 0.8907 | 29 | 40 | 24 | 1191.37/1190.0/1245 | 0.364/0.538 | 008, 010, 018 |
+| sparse3 | 0.9630 | 0.9444 | 0.2148 | 0.8593 | 0.8755 | 29 | 40 | 24 | 1200.33/1192.5/1250 | 0.346/0.567 | 008, 010, 018 |
+| sparse4 | 0.9630 | 0.9444 | 0.2148 | 0.8593 | 0.8755 | 29 | 40 | 24 | 1199.67/1192.5/1250 | 0.316/0.543 | 008, 010, 018 |
+| sparse5 | 0.9630 | 0.9444 | 0.2148 | 0.8778 | 0.8892 | 29 | 40 | 24 | 1192.27/1190.0/1250 | 0.341/0.557 | 008, 010, 018 |
+| fusion20-10 | 0.9630 | 0.9630 | 0.2222 | 0.9259 | 0.9350 | 30 | 43 | 25 | 1203.57/1199.5/1255 | 37.226/50.226 | 008, 010 |
+| fusion20-30 | 0.9630 | 0.9630 | 0.2222 | 0.9259 | 0.9350 | 30 | 43 | 25 | 1202.93/1199.5/1255 | 37.219/50.209 | 008, 010 |
+| fusion10-60 | 0.9630 | 0.9630 | 0.2222 | 0.9259 | 0.9350 | 30 | 43 | 25 | 1203.87/1198.5/1255 | 37.194/50.19 | 008, 010 |
+| fusion5-60 | 0.9630 | 0.9630 | 0.2222 | 0.9259 | 0.9350 | 31 | 44 | 26 | 1190.73/1190.0/1253 | 37.18/50.178 | 008 |
+| scope | 1.0000 | 1.0000 | 0.2296 | 0.9321 | 0.9418 | 32 | 45 | 27 | 1178.17/1187.5/1242 | 36.707/47.807 | - |
+| weight2 | 1.0000 | 1.0000 | 0.2296 | 0.9383 | 0.9535 | 31 | 44 | 26 | 1202.63/1197.5/1253 | 37.205/50.201 | 010 |
+| weight2-4 | 1.0000 | 1.0000 | 0.2870 | 0.9383 | 0.9535 | 31 | 44 | 26 | 962.47/960.0/1005 | 37.201/50.199 | 010 |
+| fusion-b2 | 1.0000 | 1.0000 | 0.2296 | 0.9537 | 0.9646 | 31 | 44 | 26 | 1202.2/1198.0/1255 | 37.166/48.288 | 010 |
+| fusion-b2-4 | 1.0000 | 1.0000 | 0.2870 | 0.9537 | 0.9646 | 31 | 44 | 26 | 962.43/960.0/1008 | 37.167/48.29 | 010 |

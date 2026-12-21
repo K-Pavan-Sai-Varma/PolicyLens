@@ -120,3 +120,14 @@ python -m unittest tests.unit.test_baseline tests.unit.test_live_review tests.un
 ```
 
 Repeats go to .cache/phase5/repeat. Omitting --repeat writes the named benchmark artifact. The tests audit committed observations. See [experiment log](EXPERIMENT_LOG.md) for denominators, timings and trade-offs. Each plan entry gives method, total token cap, target overlap percent, encoder and parent expansion flag. [Model definitions](scripts/prepare_phase5.py) pin preprocessing and weights. To retrace a result, look up the ranked ID in chunks, then match its section ID to the snapshot and slice the canonical page body at the saved half-open character offsets. The source document contains the filename, original digest, version and effective date. The section identifies a single physical page in this corpus.
+
+## Phase 6 retrieval benchmark
+
+From the same activated Windows environment, use the Phase 5 validated snapshot and cached MiniLM-L6. No new packages or credentials. To regenerate rankings and timings use `python -m scripts.run_phase6`. To reuse committed search measurements instead use `python -m scripts.run_phase6 --replay`. Both replace comparison.json and measure selection overhead again. Run `python -m scripts.chart_phase6` to regenerate both SVGs. For the complete suite run both commands below.
+
+```powershell
+python -m unittest discover -s tests/unit
+python -m unittest discover -s tests/integration
+```
+
+[Results](EXPERIMENT_LOG.md#ex-006--retrieval-under-a-fixed-evidence-budget) use the same ordered key and metadata arrays in search.json. Ranked integers are zero-based positions in those arrays. Each search stores index/score pairs followed by elapsed milliseconds. Parameters in comparison.json give method, candidate depth per source, final K, RRF constant, scope enabled, zero-based BM25 parameter index and optional dense weight (default one). Dense-4 is the development choice. The frozen application still runs its original baseline.

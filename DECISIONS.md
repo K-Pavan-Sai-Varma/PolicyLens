@@ -13,3 +13,5 @@
 11. Phase 4 uses the requested fixed 192-token budget including heading and special tokens, no overlap, within the actual 256-token MiniLM ceiling. Rows stay atomic with repeated headers. Page boundaries preserve citations. Explicit normalized vectors disable database embedding. Persistent cosine Top-5 is the only retrieval path. Provider changes require explicit selection and separate results.
 
 12. Phase 5 selects the larger case in experiments/configs/phase5.json for review. Fixed 256-token chunks with zero overlap and MiniLM-L6 at cosine Top-5 maximize complete raw development coverage across the measured cases. Keep the 192-token Phase 4 baseline independent. Reassess context cost before any generation changes.
+
+13. Phase 6 selects dense-4 from experiments/configs/phase6.json. Keep fixed 256, zero overlap, MiniLM-L6 and cosine. At candidate depth 20 take the first four chunks without page deduplication. Smaller context lost required leave evidence and fusion dropped a pay qualifier at comparable K. Leave optional scoping off.
