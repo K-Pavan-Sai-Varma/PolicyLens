@@ -1,5 +1,7 @@
 # PolicyLens session rules
 
+Before stopping, pausing or completing any task, implementation plan or phase throughout PolicyLens development, give the owner a concise, self-contained progress summary in chat suitable for independent technical review. Include completed work, changes and rationale, problems and resolutions, actual tests and validation results, missing or unverified work, blockers, technical concerns, recommendations, required next actions and Git commit and push status when applicable. Never fabricate results. This applies even to partial or interrupted work. If interruption prevents delivery, verify what persisted and report at the first opportunity on resumption. The full report below satisfies this summary requirement when applicable. Wait for explicit owner approval before starting any unauthorized task or phase.
+
 After each phase, implementation plan, experiment or significant task, save a complete 15-section Markdown report under docs/phase_reports/ and display it in full in chat. Report blockers as partial results. Update project records, preserve Git history and stop for independent review and explicit owner instructions even within a milestone. Revise and reissue after directed corrections. This gate supplements sections 38–39 and overrides conflicting progression rules.
 
 Read PROJECT_STATE.md before work. Section 42 records the initial authorization. Follow subsequent explicit owner approvals only. The following constraints supersede earlier candidate lists.
