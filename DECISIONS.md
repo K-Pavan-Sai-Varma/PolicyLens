@@ -8,3 +8,4 @@
 6. **Proposed structure.** Local ChromaDB and direct Python interfaces simplify baseline measurement. Add orchestration libraries only for a demonstrated need. No frontend selection before backend approval.
 7. **Owner requirement.** Follow AGENTS.md section 39 for a single 100–150 word chat paragraph whenever work ends or pauses. Wait for owner approval before advancing beyond authorized phases.
 8. Phase 1 uses ReportLab invariant output and explicit Markdown page boundaries for stable references. pypdf validates generated text. Windows x64 wheel hashes are pinned in requirements-pdf.lock. Git treats PDFs as binary to preserve their byte offsets.
+9. Freeze evaluation v1.0.0 separately from data/policies. Assign evidence pages and decision intents to one split only. Default audit reads development records only. Use original PDF quotations and one-based pages so future chunk IDs cannot change the reference answers.

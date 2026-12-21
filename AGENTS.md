@@ -1470,3 +1470,5 @@ Do not advance beyond Phase 0 without explicit approval.
 After completing Phase 0, summarize progress under section 39 and wait for the project owner's approval.
 
 Begin by inspecting the current development environment and repository.
+
+For all future retrieval work, allow only approved PDFs in data/policies as policy inputs. Never index data/evaluation, tests or source Markdown. Use only development.json for tuning. Do not open held_out.json during development, including through broad searches or Git diffs. Reserve it for explicitly authorized release audits or frozen final evaluation. See EVALUATION.md.

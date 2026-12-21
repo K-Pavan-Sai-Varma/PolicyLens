@@ -50,3 +50,5 @@ All policies are synthetic, version 2.0, effective 01 January 2026. Each numbere
 ```
 
 Edit the sources, never the PDFs. Preserve blank-line blocks, plain ASCII text and the existing template per section (numbered heading, introductory paragraph, table heading, three-column table, procedure heading, three numbered steps and a quoted note). Use AGT-02 p.5 style references. The builder checks page counts, dimensions of text blocks, reference ranges and text fidelity. Run --check alone to compare existing PDF bytes without overwriting them. Review rendered layouts and the meaning of cross-references after edits.
+
+See [evaluation data and access rules](EVALUATION.md) for the frozen Phase 2 release and offline validation commands.

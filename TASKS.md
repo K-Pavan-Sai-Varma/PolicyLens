@@ -1,6 +1,6 @@
 # Approval checklist
 
-Stop at each gate for owner review. Phase 0 approved. Phase 1 awaits review before Phase 2.
+Stop at each gate for owner review. Phases 0 and 1 approved. Phase 2 ready for Milestone 2 review. Phase 3 is unauthorized.
 
 - [x] M1 · Phase 0 · Review environment, requirements, designs, risks, security and measurement plans.
 - [ ] M2 · Phases 1–2 · Validate ten fictional PDFs, editable sources, cross-references, frozen 30/20 split and separate security suite.

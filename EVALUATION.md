@@ -20,3 +20,20 @@ Freeze manifest and split checksums. Restrict tuning to development. If test dat
 3. Preserve recursive dense baseline. Change one variable per comparison. Screen feasible token sizes (256/512/1024 only within actual limits), overlap (0/10/20%), splitting, encoder, sparse retrieval, fusion, filters and reranking. Compare depths 5/10/20 and contexts 3/5/8 where useful. Prefer higher development recall with MRR as tie-breaker within predeclared resource limits. Record regressions.
 4. Review required facts covered, correct answers, supported claims / factual claims, valid and supporting citations / citations, cited claims / claims requiring support, clarification and refusal correctness. Report counts and denominators, mark empty denominators inapplicable. Diagnose 5–10 development failures if quota permits by substituting verified context in the same generator. Trace source through extraction, ranking, assembly and answer validation.
 5. Freeze baseline and selected settings before held-out evaluation. Record hardware, versions, prompt, seed where supported, warmup, repetitions, cold load, build time, index bytes, peak memory, stage and overall median/p95 latency, tokens and requests. Save configuration, hypothesis, commit, question-level JSON/CSV, incomplete rows, observations and conclusions. Small synthetic samples limit generalization.
+
+## Frozen release v1.0.0
+
+The version directory is data/evaluation/v1.0.0. Only [development.json](data/evaluation/v1.0.0/development.json) may inform optimization. Keep held_out.json closed until a specifically authorized release audit or the frozen final run. Do not pass expected answers, IDs, evidence, facts, categories or split information into retrieval or generation. The only policy inputs are the ten approved PDFs in data/policies. Never recursively index data/. Security fixtures in security.json are untrusted test inputs, including three simulated document injections. Run those separately with mocks when an application exists.
+
+Each evaluation record uses a stable split-prefixed ID and a unique decision intent. The answer key separates required facts from reference phrasing. Evidence stores policy ID, version, one-based physical page, numbered section, verbatim excerpt with whitespace normalized and table header when applicable. Use the relevant row and header together. Clarification cases include evidence for the missing distinction. Abstentions have no gold passages because absence cannot be proved by a single excerpt. Corpus review found no entitlement for those requests. Do not translate missing evidence into a denial. The two historical cases distinguish superseded provisions by effective date. No unresolved conflict was identified. A non-null review_note blocks validation until owner resolution.
+
+### Offline checks from PowerShell
+
+```powershell
+.\.venv\Scripts\python.exe scripts/verify_evaluation.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests/unit -v
+```
+
+These commands require only the Phase 1 environment. The first checks development data and the PDF hashes. The second uses local validation fixtures. For an authorized release audit only, append --audit-release to the first command. That checks all splits, the exact category matrix, evidence page separation, IDs, decision labels and duplicate prompts. Review semantic overlap manually as well. Word-set Jaccard similarity of 0.65 or higher triggers review. Distinct pages reduce direct evidence reuse but related policy concepts and cross-references can still occur.
+
+The two Draft 2020-12 JSON schemas cover evaluation and security records. The local validator implements the keywords used here. sha256.json pins both schemas, all three data files and the ten source PDFs by repository-relative path. Compare against the committed release, not a locally regenerated manifest. Create a new version for corrections, retaining immutable prior data and documenting owner review. No held-out tuning is allowed. If exposed during optimization, disclose it and replace the test set before independent claims.
