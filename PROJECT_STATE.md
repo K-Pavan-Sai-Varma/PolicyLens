@@ -1,7 +1,9 @@
 # PolicyLens — AI-Powered Enterprise HR Policy Assistant
 
-Read AGENTS.md and TASKS.md. Phase 4 baseline measurement is complete pending Milestone 3 review. No Phase 5 authorization.
+Read AGENTS.md and TASKS.md. Milestone 3 approved. Phase 5 development comparison complete pending owner review. Phase 6 is unauthorized.
 
-The approved Asteron corpus, v1.0.0 evaluation files, baseline configuration and original Top-5 results are unchanged. Keep held-out data closed. Independent review remains a prerequisite for optimization. The [baseline](EXPERIMENT_LOG.md) uses 80 MiniLM vectors from the validated 40-page snapshot. All 30 development rankings matched the frozen run.
+The approved Asteron corpus, v1.0.0 evaluation files, baseline configuration and original Top-5 results are unchanged. Keep held-out data closed. The owner approved development comparisons. No new independent split review is claimed. The [baseline](EXPERIMENT_LOG.md) uses 80 MiniLM vectors from the validated 40-page snapshot. All 30 development rankings matched the frozen run.
 
-Live Groq generation used ac2eefd and the existing baseline prompt. All 30 requests were attempted and 28 responses delivered. Validation rejected two. Strict correctness was 15/25. See [review criteria](EVALUATION.md) and [limitations](KNOWN_ISSUES.md). The 25 unit and seven integration tests passed. No extra inference required. Await owner review.
+Live Groq generation used ac2eefd and the existing baseline prompt. All 30 requests were attempted and 28 responses delivered. Validation rejected two. Strict correctness was 15/25. See [review criteria](EVALUATION.md) and [limitations](KNOWN_ISSUES.md). The 25 unit and seven integration tests passed. No extra inference required. Generation remains frozen.
+
+[Phase 5](EXPERIMENT_LOG.md#ex-005-follow-ups-and-selection) compared 15 cases using only the 30 development records. Select larger (fixed 256, no overlap, MiniLM-L6, cosine Top-5) for review. Complete raw support reached 27/27 from 22/27 with higher context cost. The baseline remains the existing application default. No provider calls. The 25 targeted Phase 5 and regression tests passed.

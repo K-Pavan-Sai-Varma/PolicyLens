@@ -1,10 +1,10 @@
 # Approval checklist
 
-Stop at each gate for owner review. Phases 0–3 approved for progression. Phase 4 measured. Await Milestone 3 owner review before any Phase 5 work.
+Stop at each gate for owner review. Milestone 3 approved. Phase 5 measured. Await explicit approval before Phase 6.
 
 - [x] M1 · Phase 0 · Review environment, requirements, designs, risks, security and measurement plans.
 - [x] M2 · Phases 1–2 · Validate ten fictional PDFs, editable sources, cross-references, frozen 30/20 split and separate security suite.
-- [ ] M3 · Phases 3–4 · Pass extraction checks and reproduce indexed dense baseline with measured quality and cost.
+- [x] M3 · Phases 3–4 · Pass extraction checks and reproduce indexed dense baseline with measured quality and cost.
 - [ ] M4 · Phases 5–7 · Review controlled chunking, encoder, retrieval and reranking comparisons with latency and memory.
 - [ ] M5 · Phases 8–10 · Review frozen held-out results, failure analysis, safe citations, backend tests and verified CI.
 - [ ] M6 · Phase 11 · Validate chat, clarification, errors and source navigation after explicit frontend approval.
@@ -14,5 +14,5 @@ Stop at each gate for owner review. Phases 0–3 approved for progression. Phase
 For each change inspect status and diff, run applicable checks, review secrets, stage explicit paths, review staged diff and commit conventionally. Push only approved work to a verified remote.
 
 Follow AGENTS.md section 39 for a single 100–150 word chat paragraph whenever work ends or pauses. Wait for owner approval before advancing beyond authorized phases.
-- [ ] Before optimization, independently verify semantic independence of the frozen splits and record reviewer disposition without disclosing test questions.
+- [ ] Record independent semantic review disposition. The prior split audit is limited. Milestone 3 approval authorized development-only experiments. No new review of protected records occurred.
 - [x] Phase 4 only: confirm free quota, run generation, review outputs and preserve actual generation measurements.
