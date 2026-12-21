@@ -53,6 +53,17 @@ def today():
     return datetime.now(timezone.utc).date().isoformat()
 
 
+def confirmed(value):
+    if value == today():
+        return True
+    try:
+        stamp = datetime.fromisoformat(value)
+    except (TypeError, ValueError):
+        return False
+    return (stamp.tzinfo is not None and
+            stamp.astimezone(timezone.utc).date().isoformat() == today())
+
+
 class Generator:
     def __init__(self, index_key, provider="groq", directory=ROOT / ".cache/phase4"):
         if provider not in ("groq", "gemini"):
@@ -67,7 +78,7 @@ class Generator:
         env = {**dotenv_values(ROOT / ".env", interpolate=False), **os.environ}
         prefix = self.provider.upper()
         key = env.get(prefix + "_API_KEY")
-        if not key or env.get(prefix + "_FREE_CONFIRMED_UTC") != today():
+        if not key or not confirmed(env.get(prefix + "_FREE_CONFIRMED_UTC")):
             return None
         if self.provider == "gemini" and env.get("ALLOW_GEMINI_FALLBACK") != "yes":
             return None
@@ -101,6 +112,8 @@ class Generator:
                                             max_completion_tokens=CONFIG["max_output"],
                                             reasoning_effort="low", temperature=CONFIG["temperature"]),
                                   **settings)
+            self.quota = {k: v for k, v in response.headers.items()
+                          if k.startswith("x-ratelimit-") or k == "retry-after"}
             result = response.raise_for_status().json()
             usage = result["usage"]
             return (json.loads(result["choices"][0]["message"]["content"]),
