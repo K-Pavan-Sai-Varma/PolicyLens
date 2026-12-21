@@ -8,15 +8,15 @@ Hypothesis: shaded row backgrounds plus aligned text origins can recover multili
 
 | Metric | Native | Row bands |
 |---|---:|---:|
-| Normalized body text available in PDF stream | 40/40 | 40/40 |
-| Metadata and numbered section | 40/40 | 40/40 |
+| Normalized body text available in PDF stream | 40/40 (100%) | 40/40 (100%) |
+| Metadata and numbered section | 40/40 (100%) | 40/40 (100%) |
 | Individual prose blocks, headings, steps and notes | 280/280 | 280/280 |
-| Exact header and data cells at correct coordinates | 0/480 | 480/480 |
-| Correct row label, column header and associated value | 0/240 | 240/240 |
-| Exact table matrices | 0/40 | 40/40 |
-| Note falsely identified as a table | 40/40 | 0/40 |
-| Full reconstructed body in source order | 0/40 | 40/40 |
-| Exact typed ordered block sequence | 0/40 | 40/40 |
+| Exact header and data cells at correct coordinates | 0/480 (0%) | 480/480 (100%) |
+| Correct row label, column header and associated value | 0/240 (0%) | 240/240 (100%) |
+| Exact table matrices | 0/40 (0%) | 40/40 (100%) |
+| Note falsely identified as a table | 40/40 (100%) | 0/40 (0%) |
+| Full reconstructed body in source order | 0/40 (0%) | 40/40 (100%) |
+| Exact typed ordered block sequence | 0/40 (0%) | 40/40 (100%) |
 | Median elapsed time, entire corpus | 8663.81 ms | 166.05 ms |
 | Largest peak process working set | 47.86 MiB | 44.89 MiB |
 
@@ -47,14 +47,14 @@ Runner ac2eefd used the frozen ae8f3d2 retrieval run, ground-v1, temperature 0, 
 
 | Measure | Observed result |
 |---|---|
-| Delivered responses | 28/30. Two invalid responses were unavailable |
+| Delivered responses | 28/30 (93.33%). Two invalid responses were unavailable |
 | Strict answer correctness | 15/25 (60.00%) |
 | Supported claims across retrieved context | 54/65 (83.08%) |
 | Citations supporting at least one claim | 31/33 (93.94%) |
 | Claims covered by a cited source | 53/65 (81.54%) |
 | Correct abstention on unsupported questions | 2/3 (66.67%) |
-| False abstention on answerable questions | 0/25. One answerable question was unavailable |
-| Targeted clarification | 0/2 |
+| False abstention on answerable questions | 0/25 (0%). One answerable question was unavailable |
+| Targeted clarification | 0/2 (0%) |
 | Response status matched expected behavior | 26/30 (86.67%) |
 | Delivered provider latency, median / p95 | 1,059 / 1,483 ms |
 | Delivered end-to-end latency, median / p95 | 1,125 / 1,562 ms |
@@ -137,9 +137,9 @@ Windows 10 build 19045, Intel64 family 6 model 142. All rank metrics at five. Ra
 
 | Run | Hit@5 | Recall@5 | Precision@5 | MRR | nDCG@5 | Complete | Quotes | Mean tokens |
 |---|---|---|---|---|---|---|---|---|
-| Historical EX-004-01 | 1 | 1 | .229630 | .907407 | .931654 | 22/27 | 39/45 | 720.20 reconstructed |
-| Corrected 192 | 1 | 1 | .229630 | .907407 | .931654 | 22/27 | 40/45 | 720.20 |
-| Selected 256 | 1 | 1 | .229630 | .932099 | .941773 | 27/27 | 45/45 | 1178.17 |
+| Historical EX-004-01 | 1 | 1 | .229630 | .907407 | .931654 | 22/27 (81.48%) | 39/45 (86.67%) | 720.20 reconstructed |
+| Corrected 192 | 1 | 1 | .229630 | .907407 | .931654 | 22/27 (81.48%) | 40/45 (88.89%) | 720.20 |
+| Selected 256 | 1 | 1 | .229630 | .932099 | .941773 | 27/27 (100%) | 45/45 (100%) | 1178.17 |
 
 All 80 original chunk identities and 150 ordered results matched after removing only additional provenance fields. Scoring recovered one of six additional excerpts (16.67% of the apparent excerpt gain), no complete cases and no rank gains. Forward offset handling changed neither compared ranking. The cap change contributed five excerpts (83.33%), all five additional complete cases (+18.52 percentage points), +.024691 MRR and +.010119 nDCG. Mean context over all 30 grew by 457.97 encoder tokens (+63.59%). Median query times were 26.29 and 27.62 ms in this replay.
 
@@ -265,12 +265,12 @@ The full path took longer in 92/120 pairs. Median paired difference +1.22 ms, me
 
 | Measure | Phase 4 historical | Phase 8 control preparation |
 |---|---|---|
-| Complete evidence | 22/27 | 27/27 |
-| Verified excerpts | 39/45 original, 40/45 corrected | 45/45 |
+| Primary complete evidence | 22/27 (81.48%) | 27/27 (100%) |
+| Verified excerpts | 39/45 (86.67%) original, 40/45 (88.89%) corrected | 45/45 (100%) |
 | Mean context | 720.20 | 938.03 |
-| Strict / clarification / abstention | 15/25, 0/2, 2/3 | Unmeasured |
-| Faithfulness / citation accuracy / completeness | 54/65, 31/33, 53/65 | Unmeasured |
-| Structured responses delivered | 28/30 | Unmeasured |
+| Strict / clarification / abstention | 15/25 (60%), 0/2 (0%), 2/3 (66.67%) | Unmeasured |
+| Faithfulness / citation accuracy / completeness | 54/65 (83.08%), 31/33 (93.94%), 53/65 (81.54%) | Unmeasured |
+| Structured responses delivered | 28/30 (93.33%) | Unmeasured |
 | Median generation / end-to-end | 1,059.26 / 1,124.98 ms over 28 | Unmeasured |
 | Input / completion tokens | 33,648 / 2,590 | Estimates only |
 | Answer relevancy | No separate original score | Unmeasured |
@@ -295,16 +295,17 @@ The owner confirmed Free status, no billing without upgrade and no generation us
 
 | Metric | Phase 4 | Top-4 control |
 |---|---:|---:|
+| Primary complete evidence | 22/27 (81.48%) | 27/27 (100%) |
 | Strict answer correctness | 15/25 (60%) | 14/25 (56%) |
 | Faithfulness | 54/65 (83.08%) | 63/72 (87.50%) |
 | Citation accuracy | 31/33 (93.94%) | 30/30 (100%) |
 | Citation completeness | 53/65 (81.54%) | 61/72 (84.72%) |
-| Appropriate abstention | 2/3 | 3/3 |
-| False abstentions | 0/25 | 0/25 |
-| Targeted clarification | 0/2 | 0/2 |
-| Valid delivered responses | 28/30 | 30/30 |
-| Expected status | 26/30 | 28/30 |
-| Topical relevance including appropriate abstentions | Unscored | 30/30 |
+| Appropriate abstention | 2/3 (66.67%) | 3/3 (100%) |
+| False abstentions | 0/25 (0%) | 0/25 (0%) |
+| Targeted clarification | 0/2 (0%) | 0/2 (0%) |
+| Valid delivered responses | 28/30 (93.33%) | 30/30 (100%) |
+| Expected status | 26/30 (86.67%) | 28/30 (93.33%) |
+| Topical relevance including appropriate abstentions | Unscored | 30/30 (100%) |
 | Generation median / p95 ms | 1,059.26 / 1,482.98 | 1,300.07 / 2,885.22 |
 | End-to-end median / p95 ms | 1,124.98 / 1,561.55 | 1,402.14 / 3,008.62 |
 | Input / output tokens | 33,648 / 2,590 | 39,446 / 2,634 |
@@ -325,16 +326,17 @@ Owner reconfirmed Free, no overages and no competing organization activity. Agai
 
 | Measure | Control | B |
 |---|---:|---:|
-| Strict | 14/25 | 15/25 |
+| Primary complete evidence | 27/27 (100%) | 27/27 (100%) |
+| Strict | 14/25 (56%) | 15/25 (60%) |
 | Faithful | 63/72 (87.50%) | 64/73 (87.67%) |
-| Relevant | 30/30 | 28/28 |
-| Useful citations | 30/30 | 31/31 |
+| Relevant | 30/30 (100%) | 28/28 (100%) |
+| Useful citations | 30/30 (100%) | 31/31 (100%) |
 | Claims with supporting citation | 61/72 (84.72%) | 63/73 (86.30%) |
-| Abstentions | 3/3 | 2/3 |
-| False abstentions | 0/25 | 0/25 |
-| Clarifications | 0/2 | 0/2 |
-| Correct behavior | 28/30 | 27/30 |
-| Valid responses | 30/30 | 28/30 |
+| Abstentions | 3/3 (100%) | 2/3 (66.67%) |
+| False abstentions | 0/25 (0%) | 0/25 (0%) |
+| Clarifications | 0/2 (0%) | 0/2 (0%) |
+| Correct behavior | 28/30 (93.33%) | 27/30 (90%) |
+| Valid responses | 30/30 (100%) | 28/30 (93.33%) |
 | Generation median / p95 ms | 1,300.07 / 2,885.22 | 1,046.81 / 1,308.27 |
 | End-to-end median / p95 ms | 1,402.14 / 3,008.62 | 1,115.47 / 1,384.84 |
 | Input / output tokens | 39,446 / 2,634 | 44,366 / 3,241 |

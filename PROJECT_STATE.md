@@ -17,3 +17,5 @@ Historical checkpoint b5715f7 paused before live control generation. The owner c
 Phase 8 control completed under owner-confirmed Free allowance. All 30 attempts spent. Strict correctness 14/25 versus 15/25 historically. All 62 tests passed. See EX-008A in EXPERIMENT_LOG.md. No further generation or Phase 9 authorized. This checkpoint preceded the prompt B approval.
 
 EX-008B completed after separate approval. Prompt B reached 15/25 but failed the safety review. Retain dfbd8d5 as control. 66 tests passed. All 30 additional attempts spent, 47,607 tokens, ₹0. Await owner review. No further generation or Phase 9 approved.
+
+Owner approved the rejection. EX-008C offline review complete at zero cost. Both arms had 17/30 (56.67%) correct outcomes across behaviors. All 70 tests passed. No new generation or Phase 9 authorization. Proposed next step is an isolated offline clarification gate.

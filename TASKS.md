@@ -18,3 +18,5 @@ Follow AGENTS.md section 39 for a single 100–150 word chat paragraph whenever 
 - [x] Phase 4 only: confirm free quota, run generation, review outputs and preserve actual generation measurements.
 
 - [x] Compare prompt B once on development. Reject adoption and close the 30-attempt allowance.
+
+- [x] Trace frozen Phase 8 outcomes offline. Further safeguards remain proposals subject to approval.

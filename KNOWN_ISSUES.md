@@ -19,3 +19,5 @@
 The owner confirmed sufficient unused free quota for that control only. Strict failures remain for 11/25 answers despite full labeled evidence. No new live budget remains. Both clarification cases still fail.
 
 EX-008B introduced conflicting client handling instructions and lost a correct abstention. Two invalid responses have no verified specific cause. Clarification remains 0/2. Review the paired evidence before considering another experiment.
+
+Post-decode failures lose the specific reason. A valid citation can accompany unsafe advice. The test-only routing example assumes trusted scope and selectors, with no verified natural-language mapping. No live improvement established.

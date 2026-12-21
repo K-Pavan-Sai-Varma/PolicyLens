@@ -23,3 +23,5 @@
 16. Treat the completed 30-call Phase 8 run as an unchanged generation control. No prompt selected. Preserve all evidence and the spent exception. Any further live comparison requires new approval and quota verification.
 
 17. Reject EX-008B. A net gain of one strict answer does not justify unsafe client handling advice and two unavailable outputs. Keep dfbd8d5 unchanged. The additional allowance is spent.
+
+18. Keep unavailable distinct from insufficient. Reject claims of a specific validator cause without a reason code. Require separate safety, validity, abstention and primary evidence gates before selecting any future change. See EX-008C.

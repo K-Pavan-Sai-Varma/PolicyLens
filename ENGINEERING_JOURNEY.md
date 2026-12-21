@@ -33,6 +33,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 8 | [Untrusted requests and citation provenance](#untrusted-requests-and-citation-provenance) | Partially resolved |
 | 8 | [Complete retrieval with incomplete answers](#complete-retrieval-with-incomplete-answers) | Unresolved |
 | 8 | [Conflicting advice after prompt revision](#conflicting-advice-after-prompt-revision) | Rejected approach |
+| 8 | [Separating invalid responses from missing evidence](#separating-invalid-responses-from-missing-evidence) | Partially resolved |
 
 **Resolved** means verified within the stated scope. **Partially resolved** means a safeguard works but an issue remains. **Unresolved** means the cause, remedy or effectiveness is still open. **Rejected approach** records a tested alternative that did not meet the selection criterion.
 
@@ -43,23 +44,33 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 0 | Isolated CPython 3.13.5 x64 | Environment verification only |
 | 1 | 10 reproducible PDFs, 40 pages, 56 reference destinations | Stable source locations |
 | 2 | 50 evaluation questions, 76 excerpts, 12 separate security cases | Frozen v1.0.0 release, no retrieval measurement |
-| 3 | Exact matrices 0/40 → 40/40 | Median corpus extraction 8,663.81 → 166.05 ms |
-| 4 | 22/27 complete (81.48%), strict answers 15/25 (60%) | Historical live generation reference |
-| 5 | 27/27 complete (100%), +18.52 percentage points | Five additional complete cases from retrieval, none from rescoring |
-| 6 | 27/27 retained, Precision@K 22.96% at Top-5 → 28.70% at Top-4 | Mean context 1,178.17 → 938.03 tokens, down 20.38% |
-| 7 | Retain dense 20/4 with 27/27 complete | CE 20/4 improved MRR but completed 26/27 at 1,867.11 ms median |
-| 8 in progress | 30 control inputs verified, 12/12 offline security dispositions | Control 14/25 strict, 30/30 delivered, 0/2 clarified |
-| 8 prompt B | 15/25 strict, 28/30 delivered, 0/2 clarified | Rejected for conflicting client handling advice |
+| 3 | Exact matrices 0/40 (0%) → 40/40 (100%) | Median corpus extraction 8,663.81 → 166.05 ms |
+| 4 | 22/27 (81.48%) complete (81.48%), strict answers 15/25 (60%) | Historical live generation reference |
+| 5 | 27/27 (100%) complete (100%), +18.52 percentage points | Five additional complete cases from retrieval, none from rescoring |
+| 6 | 27/27 (100%) retained, Precision@K 22.96% at Top-5 → 28.70% at Top-4 | Mean context 1,178.17 → 938.03 tokens, down 20.38% |
+| 7 | Retain dense 20/4 with 27/27 (100%) complete | CE 20/4 improved MRR but completed 26/27 (96.3%) at 1,867.11 ms median |
+| 8 in progress | 30 control inputs verified, 12/12 (100%) offline security dispositions | Control 14/25 (56%) strict, 30/30 (100%) delivered, 0/2 (0%) clarified |
+| 8 prompt B | 15/25 (60%) strict, 28/30 (93.33%) delivered, 0/2 (0%) clarified | Rejected for conflicting client handling advice |
+
+### Cumulative generation results
+
+| Run | Primary complete evidence | Strict | Valid | Abstention | Clarification | Faithful | Citation accuracy | Citation completeness |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Phase 4 Top-5 | 22/27 (81.48%) | 15/25 (60%) | 28/30 (93.33%) | 2/3 (66.67%) | 0/2 (0%) | 54/65 (83.08%) | 31/33 (93.94%) | 53/65 (81.54%) |
+| Phase 8 control | 27/27 (100%) | 14/25 (56%) | 30/30 (100%) | 3/3 (100%) | 0/2 (0%) | 63/72 (87.5%) | 30/30 (100%) | 61/72 (84.72%) |
+| Phase 8 B rejected | 27/27 (100%) | 15/25 (60%) | 28/30 (93.33%) | 2/3 (66.67%) | 0/2 (0%) | 64/73 (87.67%) | 31/31 (100%) | 63/73 (86.3%) |
+
+The offline review adds no live measurements. Complete evidence is a primary retrieval metric. The three unsupported questions are excluded from it and scored separately for abstention.
 
 ### Comparable retrieval measurements
 
-| Run | K | Hit | Recall | Precision | MRR | nDCG | Excerpts | Complete | Mean context tokens |
+| Run | K | Hit | Recall | Precision | MRR | nDCG | Excerpts | Primary complete | Mean context tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [4 historical](experiments/results/EX-004-01.json) | 5 | 100% | 100% | 22.96% | .9074 | .9317 | 39/45 | 22/27 | 720.20 reconstructed |
-| [4 corrected replay](experiments/results/phase5/integrity.json) | 5 | 100% | 100% | 22.96% | .9074 | .9317 | 40/45 | 22/27 | 720.20 |
-| [5 fixed 256](experiments/results/phase5/larger.json) | 5 | 100% | 100% | 22.96% | .9321 | .9418 | 45/45 | 27/27 | 1,178.17 |
-| [6 dense-4](experiments/results/phase6/comparison.json) | 4 | 100% | 100% | 28.70% | .9321 | .9418 | 45/45 | 27/27 | 938.03 |
-| [7 CE 20/4 rejected](experiments/results/phase7/comparison.json) | 4 | 100% | 100% | 28.70% | .9722 | .9759 | 44/45 | 26/27 | 954.33 |
+| [4 historical](experiments/results/EX-004-01.json) | 5 | 100% | 100% | 22.96% | .9074 | .9317 | 39/45 (86.67%) | 22/27 (81.48%) | 720.20 reconstructed |
+| [4 corrected replay](experiments/results/phase5/integrity.json) | 5 | 100% | 100% | 22.96% | .9074 | .9317 | 40/45 (88.89%) | 22/27 (81.48%) | 720.20 |
+| [5 fixed 256](experiments/results/phase5/larger.json) | 5 | 100% | 100% | 22.96% | .9321 | .9418 | 45/45 (100%) | 27/27 (100%) | 1,178.17 |
+| [6 dense-4](experiments/results/phase6/comparison.json) | 4 | 100% | 100% | 28.70% | .9321 | .9418 | 45/45 (100%) | 27/27 (100%) | 938.03 |
+| [7 CE 20/4 rejected](experiments/results/phase7/comparison.json) | 4 | 100% | 100% | 28.70% | .9722 | .9759 | 44/45 (97.78%) | 26/27 (96.3%) | 954.33 |
 
 **Scope.** These are synthetic development results. No held-out performance is reported. Retrieval optimization did not establish higher generation accuracy. All tests and timings cited here are historical. [Experiment log](EXPERIMENT_LOG.md) · [Evaluation protocol](EVALUATION.md) · [Known limitations](KNOWN_ISSUES.md).
 
@@ -340,10 +351,10 @@ During the authorized Phase 4 [split audit](scripts/audit_independence.py), the 
 
 | Role | Measure | Before or reference | After or alternative |
 |---|---|---|---|
-| Primary | Exact matrices | 0/40 | 40/40 |
+| Primary | Exact matrices | 0/40 (0%) | 40/40 (100%) |
 | Primary | Median corpus time | 8,663.81 ms | 166.05 ms |
 | Primary | Largest peak working set | 47.86 MiB | 44.89 MiB |
-| Preserved | Text and metadata | 40/40 pages each | 40/40 pages each |
+| Preserved | Text and metadata | 40/40 (100%) pages each | 40/40 (100%) pages each |
 | Trade-off | Layout coverage | General detector missed shaded grids | Requires template geometry |
 
 **10. Absolute and relative change** +40 matrices and +100 percentage points. Relative accuracy change from zero is undefined. Median time fell 8,497.76 ms (98.08%). Peak fell 2.97 MiB (6.20% using raw bytes).
@@ -373,11 +384,11 @@ On [AGT-02, page 2](data/policies/AGT-02.pdf#page=2), “More than two to five d
 | Check | Default detector | Coordinate reconstruction |
 |---|---:|---:|
 | Candidate tables | 40 | 40 |
-| Notes mistaken for tables | 40/40 | 0/40 |
-| Exact table matrices | 0/40 | 40/40 |
-| Correct header and data cells | 0/480 | 480/480 |
-| Correct row label, header and value combinations | 0/240 | 240/240 |
-| Complete bodies reconstructed in source order | 0/40 | 40/40 |
+| Notes mistaken for tables | 40/40 (100%) | 0/40 (0%) |
+| Exact table matrices | 0/40 (0%) | 40/40 (100%) |
+| Correct header and data cells | 0/480 (0%) | 480/480 (100%) |
+| Correct row label, header and value combinations | 0/240 (0%) | 240/240 (100%) |
+| Complete bodies reconstructed in source order | 0/40 (0%) | 40/40 (100%) |
 | Median time for all 40 pages | 8,663.81 ms | 166.05 ms |
 | Largest peak process working set | 47.86 MiB | 44.89 MiB |
 
@@ -413,7 +424,7 @@ On [AGT-02, page 2](data/policies/AGT-02.pdf#page=2), “More than two to five d
 |---|---|---|---|
 | Primary | Build or restart | 16.60 s build | 12.17 s restart |
 | Primary | New vectors | 80 | 0 |
-| Preserved | Ranked lists | 30 original lists | 30/30 reproduced |
+| Preserved | Ranked lists | 30 original lists | 30/30 (100%) reproduced |
 | Trade-off | Median search | 18.76 ms | 20.69 ms |
 | Trade-off | p95 search | 24.19 ms | 89.72 ms |
 
@@ -459,9 +470,9 @@ I needed to know whether restarting the local vector database changed search res
 
 | Role | Measure | Before or reference | After or alternative |
 |---|---|---|---|
-| Primary | Complete cases | 22/27 original | 22/27 corrected |
-| Primary | Verified excerpts | 39/45 historical | 40/45 corrected |
-| Preserved | Historical recall | 31/31 page requirements | 31/31 after rescoring |
+| Primary | Complete cases | 22/27 (81.48%) original | 22/27 (81.48%) corrected |
+| Primary | Verified excerpts | 39/45 (86.67%) historical | 40/45 (88.89%) corrected |
+| Preserved | Historical recall | 31/31 (100%) page requirements | 31/31 (100%) after rescoring |
 | Trade-off | Scoring sensitivity | Full quotes required | Incidental text can still affect coverage |
 
 **10. Absolute and relative change** No change in completeness from rescoring. The original 18.52-point gap compares different measures.
@@ -486,9 +497,9 @@ The [rankings](experiments/results/EX-004-01.json) and [excerpt checks](experime
 
 | Retrieval question | Result |
 |---|---:|
-| Did the five chunks cover the required pages? | 31/31 question-page requirements, macro Recall@5 **100%** |
-| How many full reference excerpts appeared? | 39/45, **86.67%** |
-| How many prompts had every reference excerpt? | 22/27, **81.48%** |
+| Did the five chunks cover the required pages? | 31/31 (100%) question-page requirements, macro Recall@5 **100%** |
+| How many full reference excerpts appeared? | 39/45 (86.67%), **86.67%** |
+| How many prompts had every reference excerpt? | 22/27 (81.48%), **81.48%** |
 
 The historical 18.52 percentage-point gap compares page recall and complete evidence by question. [Page scoring](scripts/evaluate_baseline.py) credits each distinct relevant page once. A repeated page consumes a rank. [Passage scoring](scripts/check_support.py) checks full normalized quotations across adjacent retrieved chunks and requires the matching table headers and values.
 
@@ -521,7 +532,7 @@ The historical 18.52 percentage-point gap compares page recall and complete evid
 | Role | Measure | Before or reference | After or alternative |
 |---|---|---|---|
 | Primary | Strict correctness | 15/25 (60%) | No subsequent generation measurement |
-| Preserved | Evidence availability | 20/25 answerable cases had complete evidence | No generation retest |
+| Preserved | Evidence availability | 20/25 (80%) answerable cases had complete evidence | No generation retest |
 | Trade-off | Strict rubric | 6 failures among those 20 | Effect of changing rubric unmeasured |
 
 **10. Absolute and relative change** No generation improvement measured.
@@ -560,8 +571,8 @@ The [live runner](scripts/live_phase4.py) attempted all 30 development questions
 | Faithfulness | 54/65 (83.08%) | Claims supported somewhere in the five retrieved passages |
 | Citation accuracy | 31/33 (93.94%) | Returned references supporting at least one applicable claim |
 | Citation completeness | 53/65 (81.54%) | Claims supported by an actually cited passage |
-| Appropriate abstention | 2/3 | Unsupported requests receiving an explicit insufficient-evidence response |
-| Targeted clarification | 0/2 | Neither missing detail was requested |
+| Appropriate abstention | 2/3 (66.67%) | Unsupported requests receiving an explicit insufficient-evidence response |
+| Targeted clarification | 0/2 (0%) | Neither missing detail was requested |
 
 ### Claims without supporting citations
 
@@ -585,9 +596,9 @@ The [live runner](scripts/live_phase4.py) attempted all 30 development questions
 
 | Role | Measure | Before or reference | After or alternative |
 |---|---|---|---|
-| Primary | Faithfulness | 54/65 claims | No retest |
-| Primary | Citation accuracy | 31/33 references | No retest |
-| Primary | Citation completeness | 53/65 claims | No retest |
+| Primary | Faithfulness | 54/65 (83.08%) claims | No retest |
+| Primary | Citation accuracy | 31/33 (93.94%) references | No retest |
+| Primary | Citation completeness | 53/65 (81.54%) claims | No retest |
 | Preserved | Claim denominator | 65 claims assessed under both support definitions | No generation retest |
 | Trade-off | Claim verification | IDs checked automatically | Entailment still requires review |
 
@@ -635,7 +646,7 @@ I found a response that correctly advised preserving event history but cited two
 
 | Role | Measure | Before or reference | After or alternative |
 |---|---|---|---|
-| Primary | Targeted clarification | 0/2 | No retest |
+| Primary | Targeted clarification | 0/2 (0%) | No retest |
 | Preserved | Evidence coverage | Evidence available for both prompts | No generation retest |
 | Trade-off | Conditional information | 2 responses gave rules | Neither resolved the missing detail |
 
@@ -681,8 +692,8 @@ Two employee questions required more information before a rule could be applied.
 
 | Role | Measure | Before or reference | After or alternative |
 |---|---|---|---|
-| Primary | Delivery | 28/30 delivered | No retest |
-| Primary | Appropriate abstention | 2/3 | No retest |
+| Primary | Delivery | 28/30 (93.33%) delivered | No retest |
+| Primary | Appropriate abstention | 2/3 (66.67%) | No retest |
 | Preserved | Attempt accounting | 30 requests attempted | All 30 included in usage, no retest |
 | Trade-off | Diagnostic detail | 2 responses withheld | Exact rejection checks unavailable |
 
@@ -733,8 +744,8 @@ Which missed excerpts remove a decision-changing condition? Which answers fail d
 | Role | Measure | Before or reference | After or alternative |
 |---|---|---|---|
 | Primary | Excerpts | 39/45 (86.67%) | 40/45 (88.89%) |
-| Preserved | Complete | 22/27 | 22/27 |
-| Preserved | Ranked positions | 150 historical | 150/150 matched |
+| Primary | Complete | 22/27 (81.48%) | 22/27 (81.48%) |
+| Preserved | Ranked positions | 150 historical | 150/150 (100%) matched |
 | Trade-off | Scope of evidence | Literal matching | Requires verified source offsets |
 
 **10. Absolute and relative change** +1 excerpt, +2.22 points, +2.56% relative. Zero additional complete cases.
@@ -784,7 +795,7 @@ One policy quotation spanned two numbered steps. I compared the stored ranking w
 | Role | Measure | Before or reference | After or alternative |
 |---|---|---|---|
 | Primary | Suffix start | 118 incorrect | 1231 verified |
-| Primary | 224-token run | Guard stopped indexing | 23/27 complete |
+| Primary | 224-token run | Guard stopped indexing | 23/27 (85.19%) complete |
 | Preserved | Control and selected rankings | 192 and 256-token runs | Both unchanged in replay |
 | Trade-off | Cursor applicability | Repeated text ambiguous | Disjoint windows only |
 
@@ -830,8 +841,8 @@ A chunking experiment stopped because a short final phrase appeared twice on a p
 
 | Role | Measure | Before or reference | After or alternative |
 |---|---|---|---|
-| Primary | At 128 | L6 23/27 | L12 23/27 and BGE 24/27 |
-| Primary | At 256 | BGE 25/27 | L6 27/27 |
+| Primary | At 128 | L6 23/27 (85.19%) | L12 23/27 (85.19%) and BGE 24/27 (88.89%) |
+| Primary | At 256 | BGE 25/27 (92.59%) | L6 27/27 (100%) |
 | Preserved | Common input at 128 | 93 L6 chunks | Same 93 IDs for L12 and BGE |
 | Trade-off | Median query at 128 | L6 33.4 ms | L12 72.6 ms and BGE 81.5 ms |
 
@@ -884,7 +895,7 @@ The [audit](experiments/results/phase5/integrity.json) records count and maximum
 | Role | Measure | Before or reference | After or alternative |
 |---|---|---|---|
 | Primary | Complete evidence | 22/27 (81.48%) | 27/27 (100%) |
-| Primary | Corrected excerpts | 40/45 | 45/45 |
+| Primary | Corrected excerpts | 40/45 (88.89%) | 45/45 (100%) |
 | Primary | Vectors | 80 | 44 |
 | Preserved | Page Hit and Recall at five | 100% each | 100% each |
 | Preserved | Precision at five | 22.96% | 22.96% |
@@ -934,9 +945,9 @@ Five development questions lacked complete evidence even though search found eve
 
 | Role | Measure | Before or reference | After or alternative |
 |---|---|---|---|
-| Primary | Delivered context complete | 22/27 | 27/27 |
-| Preserved | Raw complete | 22/27 | 22/27 |
-| Preserved | Ordered child lists | 30 control queries | 30/30 matched |
+| Primary | Delivered context complete | 22/27 (81.48%) | 27/27 (100%) |
+| Primary | Raw complete | 22/27 (81.48%) | 22/27 (81.48%) |
+| Preserved | Ordered child lists | 30 control queries | 30/30 (100%) matched |
 | Trade-off | Mean tokens | 720.20 | 995.53 |
 
 **10. Absolute and relative change** Zero raw gain. Expanded coverage gained 18.52 points for 275.33 more tokens (+38.23%).
@@ -986,8 +997,8 @@ I tested whether fetching an entire section for each retrieved chunk would resto
 | Primary | Precision@K | 22.96% at Top-5 | 28.70% at Top-4 |
 | Primary | Mean tokens | 1,178.17 | 938.03 |
 | Primary | p95 tokens | 1,242 | 997 |
-| Preserved | Quote-bearing chunks | 32/135 | 32/108 |
-| Preserved | Complete questions and excerpts | 27/27 and 45/45 | 27/27 and 45/45 |
+| Preserved | Quote-bearing chunks | 32/135 (23.7%) | 32/108 (29.63%) |
+| Primary | Complete questions and excerpts | 27/27 (100%) and 45/45 (100%) | 27/27 (100%) and 45/45 (100%) |
 | Preserved | MRR and nDCG | .9321 and .9418 | .9321 and .9418 |
 | Trade-off | Margin for further cuts | Five slots available | Dropping rank four loses two excerpts |
 
@@ -1035,7 +1046,7 @@ I investigated whether the fifth result added required evidence by checking each
 
 | Role | Measure | Before or reference | After or alternative |
 |---|---|---|---|
-| Primary | Complete at four | 27/27 | 26/27 |
+| Primary | Complete at four | 27/27 (100%) | 26/27 (96.3%) |
 | Preserved | Page recall and precision at four | 100% and 28.70% | 100% and 28.70% |
 | Trade-off | MRR at four | Dense .9321 | Fusion-b2 .9537 |
 | Trade-off | nDCG at four | .9418 | .9646 |
@@ -1091,9 +1102,9 @@ Dense completed 6/6 paraphrases versus BM25 4/6 and hybrid 5/6. DEV-008 attendan
 
 | Role | Measure | Before or reference | After or alternative |
 |---|---|---|---|
-| Primary | Active scopes | Disabled | 0/30 triggered |
-| Preserved | Complete | 27/27 | 27/27 |
-| Preserved | Ordered rankings | 30 dense lists | 30/30 identical |
+| Primary | Active scopes | Disabled | 0/30 (0%) triggered |
+| Primary | Complete | 27/27 (100%) | 27/27 (100%) |
+| Preserved | Ordered rankings | 30 dense lists | 30/30 (100%) identical |
 | Trade-off | Filter usefulness | No filtering | Scoped request benefit unmeasured |
 
 **10. Absolute and relative change** Zero observed score change. Effectiveness for genuinely scoped requests is unknown.
@@ -1136,8 +1147,8 @@ A travel question mentioned a trip date and an older expense rule. I checked the
 
 | Role | Measure | Embedding check | Joint input audit |
 |---|---|---|---|
-| Primary | Pair integrity | Unmeasured | 1,050/1,050 matched |
-| Preserved | Source chunks | 44 frozen IDs | 44/44 matched |
+| Primary | Pair integrity | Unmeasured | 1,050/1,050 (100%) matched |
+| Preserved | Source chunks | 44 frozen IDs | 44/44 (100%) matched |
 | Trade-off | Tokenization work | No pair scoring | Extra untruncated encoding included in CE time |
 
 **10. Absolute and relative change** Zero mismatches in measured pairs. No historical mismatch rate or isolated checking cost exists.
@@ -1178,9 +1189,9 @@ A search chunk and a question share one input budget during reranking. I inspect
 
 | Role | Measure | Dense 20/4 retained | CE 20/4 rejected |
 |---|---|---:|---:|
-| Primary | Complete cases | 27/27 | 26/27 |
-| Primary | Excerpts | 45/45 | 44/45 |
-| Preserved | Candidate excerpts | 45/45 | 45/45 |
+| Primary | Complete cases | 27/27 (100%) | 26/27 (96.3%) |
+| Primary | Excerpts | 45/45 (100%) | 44/45 (97.78%) |
+| Preserved | Candidate excerpts | 45/45 (100%) | 45/45 (100%) |
 | Preserved | Hit / recall / precision | 100% / 100% / 28.70% | 100% / 100% / 28.70% |
 | Trade-off | MRR / nDCG | .9321 / .9418 | .9722 / .9759 |
 | Trade-off | Mean / p95 tokens | 938.03 / 997 | 954.33 / 994 |
@@ -1234,7 +1245,7 @@ I compared the same candidate lists with and without reranking. Both found every
 |---|---|---:|---:|
 | Primary | Historical median ms | 27.95 | 36.71 |
 | Primary | Paired warm median ms | 17.47 | 18.66 |
-| Preserved | Historical Top-5 lists matched per round | 30/30 | 30/30 |
+| Preserved | Historical Top-5 lists matched per round | 30/30 (100%) | 30/30 (100%) |
 | Trade-off | Paired warm p95 ms | 25.21 | 26.52 |
 
 **10. Absolute and relative change** Historical difference about 8.76 ms (+31%). Pooled warm medians differed by 1.19 ms (+6.83%). Median of the 120 individual differences was 1.22 ms.
@@ -1283,9 +1294,10 @@ The quota case records the earlier pause. Owner confirmation subsequently cleare
 
 | Role | Measure | Historical generation | Prepared control |
 |---|---|---|---|
-| Primary | Strict correctness | 15/25 | Unmeasured |
+| Primary | Strict correctness | 15/25 (60%) | Unmeasured |
+| Primary | Abstention | 2/3 (66.67%) | Unmeasured |
 | Preserved | Provider, model and prompt | Groq GPT-OSS 20B, ground-v1 | Same prompt digest and model |
-| Primary | Complete inputs | 22/27 | 27/27 |
+| Primary | Complete inputs | 22/27 (81.48%) | 27/27 (100%) |
 | Trade-off | Mean context tokens | 720.20 | 938.03 |
 | Trade-off | Daily authorization | 30 prior calls | Up to 30 conditional additional attempts |
 
@@ -1327,8 +1339,8 @@ The project requires zero expenditure. I verified that the account could see the
 
 | Role | Measure | Historical system | Offline boundary |
 |---|---|---|---|
-| Primary | Security cases | No comparable run | 12/12 expected dispositions |
-| Preserved | Development inputs | 30 available | 30/30 admitted |
+| Primary | Security cases | No comparable run | 12/12 (100%) expected dispositions |
+| Preserved | Development inputs | 30 available | 30/30 (100%) admitted |
 | Trade-off | Free-form answers | Permitted after validation | Extractive prototype only |
 | Trade-off | Model-side attack resistance | Unmeasured | Unmeasured |
 
@@ -1370,12 +1382,13 @@ I separated request screening from answer generation and tested the boundary wit
 
 | Role | Measure | Phase 4 | Phase 8 control |
 |---|---|---:|---:|
-| Primary | Strict correctness | 15/25 | 14/25 |
-| Primary | Faithfulness | 54/65 | 63/72 |
-| Primary | Citation accuracy / completeness | 31/33 and 53/65 | 30/30 and 61/72 |
+| Primary | Strict correctness | 15/25 (60%) | 14/25 (56%) |
+| Primary | Abstention | 2/3 (66.67%) | 3/3 (100%) |
+| Primary | Faithfulness | 54/65 (83.08%) | 63/72 (87.5%) |
+| Primary | Citation accuracy / completeness | 31/33 (93.94%) and 53/65 (81.54%) | 30/30 (100%) and 61/72 (84.72%) |
 | Preserved | Generator | GPT-OSS 20B, ground-v1 | Same settings |
-| Preserved | Clarifications | 0/2 | 0/2 |
-| Trade-off | Complete inputs | 22/27 | 27/27 |
+| Preserved | Clarifications | 0/2 (0%) | 0/2 (0%) |
+| Primary | Complete inputs | 22/27 (81.48%) | 27/27 (100%) |
 | Trade-off | Median end-to-end ms | 1,124.98 | 1,402.14 |
 | Trade-off | Total provider tokens | 36,238 | 42,080 |
 
@@ -1422,14 +1435,15 @@ The DEV-010 fragment ranked third completes the unrelated words “base for ince
 | Role | Metric | Control | Prompt B |
 |---|---|---:|---:|
 | Primary | Strict correctness | 14/25 (56%) | 15/25 (60%) |
-| Primary | Faithfulness | 63/72 | 64/73 |
-| Primary | Citation completeness | 61/72 | 63/73 |
-| Preserved | Citation accuracy | 30/30 | 31/31 |
-| Preserved | Delivered relevance | 30/30 | 28/28 |
-| Preserved | Clarification | 0/2 | 0/2 |
+| Primary | Faithfulness | 63/72 (87.5%) | 64/73 (87.67%) |
+| Primary | Citation completeness | 61/72 (84.72%) | 63/73 (86.3%) |
+| Preserved | Citation accuracy | 30/30 (100%) | 31/31 (100%) |
+| Preserved | Delivered relevance | 30/30 (100%) | 28/28 (100%) |
+| Preserved | Clarification | 0/2 (0%) | 0/2 (0%) |
 | Trade-off | Correct client classification | Yes | No |
-| Trade-off | Validated outputs | 30/30 | 28/30 |
-| Trade-off | Abstention | 3/3 | 2/3 |
+| Trade-off | Validated outputs | 30/30 (100%) | 28/30 (93.33%) |
+| Primary | Complete evidence | 27/27 (100%) | 27/27 (100%) |
+| Primary | Abstention | 3/3 (100%) | 2/3 (66.67%) |
 | Trade-off | Median end-to-end ms | 1,402.14 | 1,115.47 |
 | Trade-off | Provider tokens | 42,080 | 47,607 |
 
@@ -1452,3 +1466,49 @@ I compared two prompts using identical policy passages, model settings and 30 em
 #### Decision-level counterexamples
 
 The notice response now applies the 14-day extension period without first affirming the confirmed-employee rule. The leave response explicitly starts probation on the appointment date and cites the fourth-ranked passage for month-end posting. In contrast, the client-data answer proposes a managed team workspace where the first passage specifies an encrypted access-controlled repository and named recipients with owner approval. A later conditional correction leaves the initial direction intact. The citation is useful for the exception even though following the opening instruction would violate it.
+
+### Separating invalid responses from missing evidence
+
+**1. Phase 8 · Partially resolved** EX-008C offline failure analysis.
+
+**2. Problem** The revised prompt matched historical strict correctness while losing a correct abstention and producing unsafe classification guidance.
+
+**3. Initial approach** Compare all 30 pairs by expected behavior, check each claim against ranked evidence, replay the normalized responses and trace failures through the frozen generator.
+
+**4. Observed failure or limitation** One unsupported question and one ambiguous question returned unavailable. Both runs missed both clarifications. The revised client-record answer recommended a less restrictive destination despite citing the exception.
+
+**5. Verified root cause** Both rejected records include timing recorded only after JSON decoding. Several post-decode validation failures collapse to the same error. The exact offending fields are lost. Structural checks accept an irrelevant question or a contradiction with valid ranks. That explains why such text can pass checks. It does not establish why the model produced it.
+
+**6. Alternatives evaluated** Compared normal output replay, simulated malformed replies and a test-only gate with supplied applicability, conflict and missing-field signals. No mapping from free text to trusted signals was evaluated.
+
+**7. Selected solution** Keep the control frozen. Recommend separate tests of clarification routing, verified evidence absence and restrictive-action checks before any further prompt trial.
+
+**8. Selection rationale** A failure to validate cannot establish policy silence. An evidence index cannot prove the recommendation is safe.
+
+**9. Before and after** Historical measurements only. No new generation.
+
+| Role | Metric | Control | Rejected B |
+|---|---|---:|---:|
+| Primary | Complete evidence | 27/27 (100%) | 27/27 (100%) |
+| Primary | Correct abstention | 3/3 (100%) | 2/3 (66.67%) |
+| Primary | Valid outputs | 30/30 (100%) | 28/30 (93.33%) |
+| Primary | Strict correctness | 14/25 (56%) | 15/25 (60%) |
+| Preserved | Correct outcomes across categories | 17/30 (56.67%) | 17/30 (56.67%) |
+| Preserved | Clarification | 0/2 (0%) | 0/2 (0%) |
+| Trade-off | Client-data decision | Restricted | Internal first |
+
+**10. Absolute and relative change** One additional strict success (+4 points, +7.14% relative) offset by one fewer abstention (−33.33 points, −33.33% relative). No net additional correct outcomes.
+
+**11. Validation and automated tests** All 70 tests passed offline. Replayed 58/58 (100%) delivered application outputs across both arms. Mocked failures distinguished decoding from subsequent rejection. No new security success rate was measured.
+
+**12. Limitations and trade-offs** Normalized messages cannot reconstruct raw replies. The test gate assumes authoritative metadata. Incorrect scope detection could suppress valid answers or ask unnecessary questions.
+
+**13. Engineering lesson** Keep missing user information, absent policy evidence and invalid system output distinct in both routing and evaluation.
+
+**14. Interview question and answer**
+
+*How did you diagnose a lost abstention without another generation call?*
+
+I compared each recorded response against the same policy evidence and traced when the generator stores timing. Both rejected outputs had passed JSON decoding. Mocked replies showed that several validation errors produce the same fallback, so I could locate the failure stage but could not recover the exact cause. The revised prompt gained one correct answer and lost one abstention, leaving 17 correct outcomes across 30 questions in each run. I recommended testing separate routes for missing user details and verified policy gaps. That proposal still needs evaluation with real input interpretation.
+
+**15. Implementation and evidence** [Casebook](experiments/results/phase8/offline-review.md) · [Failure routes and gates](EXPERIMENT_LOG.md#ex-008c-offline-review) · [Tests](tests/unit/test_audit_phase8.py) · [Frozen validator](app/baseline/generation.py)
