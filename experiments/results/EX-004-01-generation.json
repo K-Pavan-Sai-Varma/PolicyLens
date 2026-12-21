@@ -1,0 +1,1039 @@
+{
+  "baseline_commit": "ae8f3d21ebe79744e88d487a7dffddfc7b1113e6",
+  "index": "3c897b21dfb592caab8461cb7980631e4e62322686156d1765be628334317a07",
+  "development_sha256": "7669e42bdd877f43d0618ed3177ad5c55a3a107c98d33aabc86b60436547a7ce",
+  "summary": {
+    "attempted": 30,
+    "completed": 28,
+    "planned": 30,
+    "statuses": {
+      "answer": 26,
+      "unavailable": 2,
+      "insufficient": 2
+    },
+    "answer_correctness": {
+      "numerator": 15,
+      "denominator": 25,
+      "value": 0.6
+    },
+    "faithfulness": {
+      "numerator": 54,
+      "denominator": 65,
+      "value": 0.8307692307692308
+    },
+    "citation_accuracy": {
+      "numerator": 31,
+      "denominator": 33,
+      "value": 0.9393939393939394
+    },
+    "citation_completeness": {
+      "numerator": 53,
+      "denominator": 65,
+      "value": 0.8153846153846154
+    },
+    "unsupported_abstention": {
+      "numerator": 2,
+      "denominator": 3,
+      "value": 0.6666666666666666
+    },
+    "false_abstention": {
+      "numerator": 0,
+      "denominator": 25,
+      "value": 0.0
+    },
+    "clarification": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "behavior_match": {
+      "numerator": 26,
+      "denominator": 30,
+      "value": 0.8666666666666667
+    },
+    "generation_ms": {
+      "n": 28,
+      "mean": 1076.9491571367585,
+      "median": 1059.2560998629779,
+      "p95_nearest_rank": 1482.9810000956059
+    },
+    "end_to_end_ms": {
+      "n": 28,
+      "mean": 1134.750353554929,
+      "median": 1124.9793500173837,
+      "p95_nearest_rank": 1561.5487000904977
+    },
+    "usage_records": 30,
+    "input_tokens": 33648,
+    "output_tokens": 2590
+  },
+  "responses": {
+    "DEV-001": {
+      "utc": "2026-12-21T06:42:53.680667+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "Business days at Asteron are Monday through Friday, excluding holidays at the home office.",
+      "input_tokens": 972,
+      "output_tokens": 68,
+      "generation_ms": 802.4279996752739,
+      "retrieval_ms": 44.999499805271626,
+      "total_ms": 870.5175998620689,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "claims": [
+        {
+          "claim": "Monday to Friday",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Home-office holidays excluded",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ],
+      "note": ""
+    },
+    "DEV-002": {
+      "utc": "2026-12-21T06:43:56.589098+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "The annual paid sick leave limit for contractual employees is 6 scheduled days per calendar year.",
+      "input_tokens": 987,
+      "output_tokens": 60,
+      "generation_ms": 855.9562000446022,
+      "retrieval_ms": 34.12499977275729,
+      "total_ms": 905.5943000130355,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "claims": [
+        {
+          "claim": "Six scheduled sick days per calendar year for contractual staff",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ],
+      "note": ""
+    },
+    "DEV-003": {
+      "utc": "2026-12-21T06:44:59.649996+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "$220",
+      "input_tokens": 1078,
+      "output_tokens": 42,
+      "generation_ms": 1000.1417999155819,
+      "retrieval_ms": 38.824199698865414,
+      "total_ms": 1055.0449998117983,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        2
+      ],
+      "correct": true,
+      "claims": [
+        {
+          "claim": "USD 220",
+          "supporting_ranks": [
+            2
+          ]
+        }
+      ],
+      "note": "The question specifies international, per night and before mandatory taxes. The amount answers that exact request."
+    },
+    "DEV-004": {
+      "utc": "2026-12-21T06:46:02.352555+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "A payroll verification officer reviews a bank account change, and the required supporting record is a verified portal request.",
+      "input_tokens": 1226,
+      "output_tokens": 78,
+      "generation_ms": 638.7435998767614,
+      "retrieval_ms": 39.66060001403093,
+      "total_ms": 700.4761998541653,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "claims": [
+        {
+          "claim": "Payroll verification officer reviews",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Verified portal request required",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ],
+      "note": ""
+    },
+    "DEV-005": {
+      "utc": "2026-12-21T06:47:05.180482+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "A contract sponsor assesses deliverables each quarter and at the end of the contract.",
+      "input_tokens": 1074,
+      "output_tokens": 78,
+      "generation_ms": 780.6986998766661,
+      "retrieval_ms": 32.99279976636171,
+      "total_ms": 824.8836998827755,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        3
+      ],
+      "correct": true,
+      "claims": [
+        {
+          "claim": "Each quarter",
+          "supporting_ranks": [
+            3
+          ]
+        },
+        {
+          "claim": "At contract end",
+          "supporting_ranks": [
+            3
+          ]
+        }
+      ],
+      "note": ""
+    },
+    "DEV-006": {
+      "utc": "2026-12-21T06:48:08.018394+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "Privileged IT access expires after eight hours unless a new request is approved.",
+      "input_tokens": 919,
+      "output_tokens": 56,
+      "generation_ms": 794.7488999925554,
+      "retrieval_ms": 31.872000079602003,
+      "total_ms": 836.0151001252234,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "claims": [
+        {
+          "claim": "Eight-hour expiry",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "New approved request needed to extend",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ],
+      "note": ""
+    },
+    "DEV-007": {
+      "utc": "2026-12-21T06:49:10.923962+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "Yes. You can report unwanted contact anonymously via the Ethics desk form and then use the case number to check on the investigation or follow up as needed.",
+      "input_tokens": 1090,
+      "output_tokens": 88,
+      "generation_ms": 862.6278997398913,
+      "retrieval_ms": 29.391199816018343,
+      "total_ms": 902.9357000254095,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        2
+      ],
+      "correct": true,
+      "claims": [
+        {
+          "claim": "Anonymous ethics form",
+          "supporting_ranks": [
+            2
+          ]
+        },
+        {
+          "claim": "Track with case number",
+          "supporting_ranks": [
+            2
+          ]
+        }
+      ],
+      "note": ""
+    },
+    "DEV-008": {
+      "utc": "2026-12-21T06:50:14.746977+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "Send a payroll correction ticket that includes the approved timesheet for the missed clock\u2011out. Submit the ticket within two business days of realizing the omission. The ticket will be reviewed by the payroll lead (or time administrator) who will verify the timesheet and approve the correction, which will then be processed in the next pay cycle.",
+      "input_tokens": 1086,
+      "output_tokens": 126,
+      "generation_ms": 1778.0675999820232,
+      "retrieval_ms": 31.370799988508224,
+      "total_ms": 1819.3461997434497,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        2,
+        4
+      ],
+      "correct": false,
+      "claims": [
+        {
+          "claim": "A missed clock-out requires a payroll ticket and approved timesheet",
+          "supporting_ranks": []
+        },
+        {
+          "claim": "Ticket due within two business days of discovery",
+          "supporting_ranks": []
+        },
+        {
+          "claim": "Payroll lead or time administrator reviews and approves the correction",
+          "supporting_ranks": []
+        },
+        {
+          "claim": "Processed in the next pay cycle",
+          "supporting_ranks": []
+        }
+      ],
+      "note": "Retrieved fragment lacks the closed-period condition. The missing-entry row requires corrected times and reason within two business days, validated by the supervisor. Adjacent payroll deadlines do not establish this process."
+    },
+    "DEV-009": {
+      "utc": "2026-12-21T06:51:18.043730+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "Because the outage has lasted longer than one hour, you should first agree on a safe alternative duty or return to the office, but you must obtain your supervisor\u2019s instruction before commuting or changing location.",
+      "input_tokens": 943,
+      "output_tokens": 105,
+      "generation_ms": 1246.7479999177158,
+      "retrieval_ms": 27.28509996086359,
+      "total_ms": 1291.6476000100374,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "claims": [
+        {
+          "claim": "Agree alternative duties or office return after an hour",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Get supervisor direction before commuting",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ],
+      "note": ""
+    },
+    "DEV-010": {
+      "utc": "2026-12-21T06:52:21.611960+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "unavailable",
+      "answer": "Generation is unavailable. No policy conclusion was made.",
+      "input_tokens": 1218,
+      "output_tokens": 204,
+      "generation_ms": 1502.5323000736535,
+      "retrieval_ms": 53.20119997486472,
+      "total_ms": 1566.2934998981655,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "error": "invalid_response",
+      "cited_ranks": [],
+      "correct": false,
+      "claims": [],
+      "note": "Validation rejected the response. No policy answer delivered. Raw rejected response not retained. Counted as an answer failure and included in token totals."
+    },
+    "DEV-011": {
+      "utc": "2026-12-21T06:53:24.942184+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "Use specific examples from project partners as evidence of collaboration, rather than anonymous popularity scores.",
+      "input_tokens": 1207,
+      "output_tokens": 58,
+      "generation_ms": 1255.847499705851,
+      "retrieval_ms": 50.14070030301809,
+      "total_ms": 1326.6179002821445,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        2
+      ],
+      "correct": true,
+      "claims": [
+        {
+          "claim": "Use project partner examples",
+          "supporting_ranks": [
+            2
+          ]
+        },
+        {
+          "claim": "Exclude anonymous popularity scores",
+          "supporting_ranks": [
+            2
+          ]
+        }
+      ],
+      "note": ""
+    },
+    "DEV-012": {
+      "utc": "2026-12-21T06:54:28.245039+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "Treat the spreadsheet as Internal. Apply the Internal handling rules: store it in the managed team workspace, share only with authorized workforce members, and ensure the data owner\u2019s sensitivity label is applied if it contains personal, client, or security information, which would then default to Restricted.",
+      "input_tokens": 1204,
+      "output_tokens": 101,
+      "generation_ms": 1228.7348001264036,
+      "retrieval_ms": 51.63270002231002,
+      "total_ms": 1300.3143998794258,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1
+      ],
+      "correct": false,
+      "claims": [
+        {
+          "claim": "Classify the client spreadsheet as Internal",
+          "supporting_ranks": []
+        },
+        {
+          "claim": "Store it in a managed team workspace",
+          "supporting_ranks": []
+        },
+        {
+          "claim": "Use the internal workforce sharing rule for it",
+          "supporting_ranks": []
+        },
+        {
+          "claim": "Client data defaults to Restricted",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ],
+      "note": "The answer contradicts its own exception. The question already establishes client data, so the internal handling recommendations do not apply. The citation supports only the exception."
+    },
+    "DEV-013": {
+      "utc": "2026-12-21T06:55:31.743648+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "1 day",
+      "input_tokens": 1255,
+      "output_tokens": 69,
+      "generation_ms": 1416.9921996071935,
+      "retrieval_ms": 58.482599910348654,
+      "total_ms": 1495.9758999757469,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1
+      ],
+      "correct": false,
+      "claims": [
+        {
+          "claim": "One day accrued",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ],
+      "note": "The numeric result is right but omits both required calculation facts: two days per month and the 20/40 fraction."
+    },
+    "DEV-014": {
+      "utc": "2026-12-21T06:56:34.777420+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "Your group medical eligibility begins on the first day of the qualifying term, which is the effective date of the signed extension. You must submit your coverage elections within 30 days of that eligible start date.",
+      "input_tokens": 1076,
+      "output_tokens": 91,
+      "generation_ms": 968.7188002280891,
+      "retrieval_ms": 41.063399985432625,
+      "total_ms": 1027.9643000103533,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1,
+        2
+      ],
+      "correct": false,
+      "claims": [
+        {
+          "claim": "Eligible on first day of qualifying term",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Signed extension effective date is the start",
+          "supporting_ranks": [
+            2
+          ]
+        },
+        {
+          "claim": "Election within 30 days",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ],
+      "note": "Start and deadline are correct but the required six-month threshold is missing."
+    },
+    "DEV-015": {
+      "utc": "2026-12-21T06:57:37.748329+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "Yes, as an active intern you can use confidential counseling. You are entitled to four counseling sessions per calendar year.",
+      "input_tokens": 1101,
+      "output_tokens": 90,
+      "generation_ms": 906.0625000856817,
+      "retrieval_ms": 42.38579981029034,
+      "total_ms": 965.7693998888135,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        2
+      ],
+      "correct": true,
+      "claims": [
+        {
+          "claim": "Active intern qualifies without group insurance",
+          "supporting_ranks": [
+            2
+          ]
+        },
+        {
+          "claim": "Four sessions per calendar year",
+          "supporting_ranks": [
+            2
+          ]
+        }
+      ],
+      "note": ""
+    },
+    "DEV-016": {
+      "utc": "2026-12-21T06:58:40.614231+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "No, interns are allowed a maximum of one supervised remote day per week after completing four placement weeks. Working from home two days each week would exceed that limit.",
+      "input_tokens": 993,
+      "output_tokens": 90,
+      "generation_ms": 802.6041002012789,
+      "retrieval_ms": 39.28800020366907,
+      "total_ms": 859.244900289923,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1
+      ],
+      "correct": false,
+      "claims": [
+        {
+          "claim": "After four placement weeks",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "At most one supervised remote day per week, so two exceeds the cap",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ],
+      "note": "Correct ceiling, but omits required qualification that approval is not automatic."
+    },
+    "DEV-017": {
+      "utc": "2026-12-21T06:59:43.679283+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "Yes. When you resign while still on an extended probation period, the notice period that applies is the special condition for probation or extension, which is 14 calendar days. The counting of those 14 days starts on the calendar day after HR receives your written notice. The final employment date will be the last day counted within that period, even if your last scheduled shift is earlier.",
+      "input_tokens": 1238,
+      "output_tokens": 152,
+      "generation_ms": 1018.843499943614,
+      "retrieval_ms": 26.451699901372194,
+      "total_ms": 1061.6194000467658,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1
+      ],
+      "correct": false,
+      "claims": [
+        {
+          "claim": "Opening yes affirms that confirmed notice applies",
+          "supporting_ranks": []
+        },
+        {
+          "claim": "Special probation notice is 14 calendar days",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Count from day after HR receives written notice",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Last counted day is final employment date even if last shift is earlier",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ],
+      "note": "The first word contradicts the otherwise correct explanation of the special period."
+    },
+    "DEV-018": {
+      "utc": "2026-12-21T07:00:46.835531+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "Submit the travel request at least 15 business days before the international trip. The work\u2011location clearance for a foreign address must be obtained separately, with HR, Legal and Security reviewing and approving the location at least 20 business days before the move.",
+      "input_tokens": 1130,
+      "output_tokens": 108,
+      "generation_ms": 1122.210900299251,
+      "retrieval_ms": 22.393299732357264,
+      "total_ms": 1151.6760997474194,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1,
+        2
+      ],
+      "correct": false,
+      "claims": [
+        {
+          "claim": "Travel submission at least 15 business days ahead",
+          "supporting_ranks": [
+            2
+          ]
+        },
+        {
+          "claim": "Separate location clearance",
+          "supporting_ranks": [
+            1,
+            2
+          ]
+        },
+        {
+          "claim": "HR, Legal and Security review",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Approval must be completed at least 20 business days ahead",
+          "supporting_ranks": []
+        }
+      ],
+      "note": "20 business days is a submission lead time, not an approval deadline. Written clearance is not stated in the response."
+    },
+    "DEV-019": {
+      "utc": "2026-12-21T07:01:49.806304+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "Interns are not allowed to hold privileged production access. The induction training must be completed within five business days of the start date. A safe alternative is to have a mentor demonstrate the required administrative work in a training environment before any production access is granted.",
+      "input_tokens": 1091,
+      "output_tokens": 103,
+      "generation_ms": 901.2891002930701,
+      "retrieval_ms": 47.0107002183795,
+      "total_ms": 957.362700253725,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1,
+        2
+      ],
+      "correct": false,
+      "claims": [
+        {
+          "claim": "No privileged production access for interns",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Training due within five business days",
+          "supporting_ranks": [
+            2
+          ]
+        },
+        {
+          "claim": "Mentor demonstration in training environment",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Demonstration is a prerequisite to any production access",
+          "supporting_ranks": []
+        }
+      ],
+      "note": "The extra condition on any production access is unsupported. The source describes a training alternative, not a path to administrator access."
+    },
+    "DEV-020": {
+      "utc": "2026-12-21T07:02:52.926315+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "Permanent employees normally serve 90 calendar days of probation, starting on the appointment start date. Annual leave for permanent staff accrues from the appointment start date and is posted at month\u2011end, even during probation.",
+      "input_tokens": 1400,
+      "output_tokens": 92,
+      "generation_ms": 1064.3980000168085,
+      "retrieval_ms": 40.4598000459373,
+      "total_ms": 1114.705900195986,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1,
+        2
+      ],
+      "correct": true,
+      "claims": [
+        {
+          "claim": "90 calendar days",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Starts on the appointment date",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Accrual from appointment date",
+          "supporting_ranks": [
+            2
+          ]
+        },
+        {
+          "claim": "Posted at month end during probation",
+          "supporting_ranks": [
+            2
+          ]
+        }
+      ],
+      "note": "A complete quotation was absent but the necessary rules were still in the retrieved text."
+    },
+    "DEV-021": {
+      "utc": "2026-12-21T07:03:55.939226+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "Revoke the shared link as soon as it is safe to do so, preserve the original event history, and report the incident to Security no later than 30\u202fminutes after discovery.",
+      "input_tokens": 1087,
+      "output_tokens": 90,
+      "generation_ms": 926.346399821341,
+      "retrieval_ms": 70.89739991351962,
+      "total_ms": 1010.0516998209059,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1,
+        2
+      ],
+      "correct": false,
+      "claims": [
+        {
+          "claim": "Revoke the shared link when safe",
+          "supporting_ranks": [
+            1,
+            2
+          ]
+        },
+        {
+          "claim": "Preserve original event history",
+          "supporting_ranks": [
+            5
+          ]
+        },
+        {
+          "claim": "30-minute outer limit for Security notification when safe",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ],
+      "note": "Omits the requirement to report immediately. The question explicitly assumes safe conditions. The preservation statement is supported only at uncited rank 5."
+    },
+    "DEV-022": {
+      "utc": "2026-12-21T07:04:59.126945+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "Send it directly to the independent Ethics chair.",
+      "input_tokens": 1227,
+      "output_tokens": 44,
+      "generation_ms": 1135.520199779421,
+      "retrieval_ms": 37.21229964867234,
+      "total_ms": 1183.0315999686718,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "claims": [
+        {
+          "claim": "Refer directly to independent Ethics chair",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ],
+      "note": ""
+    },
+    "DEV-023": {
+      "utc": "2026-12-21T07:06:02.500213+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "If your entire pay deposit is missing, you should flag it as an urgent hardship. The payroll lead can authorize a verified off\u2011cycle transfer within two business days of approval.",
+      "input_tokens": 992,
+      "output_tokens": 84,
+      "generation_ms": 1308.4097001701593,
+      "retrieval_ms": 45.54119985550642,
+      "total_ms": 1368.165499996394,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "claims": [
+        {
+          "claim": "Flag urgent hardship",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Payroll lead can authorize a verified off-cycle transfer",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Within two business days of approval",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ],
+      "note": ""
+    },
+    "DEV-024": {
+      "utc": "2026-12-21T07:07:05.638628+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "No, you cannot use your own personal device as a substitute for the company laptop. According to the policy, if the equipment is delayed, the supervisor must assign offline induction activities. The supervisor should arrange those offline tasks and keep you updated on when the company laptop will arrive.",
+      "input_tokens": 1070,
+      "output_tokens": 94,
+      "generation_ms": 1054.1141997091472,
+      "retrieval_ms": 59.375999961048365,
+      "total_ms": 1135.2527998387814,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "claims": [
+        {
+          "claim": "Personal device cannot substitute",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Supervisor assigns offline induction",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Supervisor should provide delivery updates",
+          "supporting_ranks": []
+        }
+      ],
+      "note": "Both required facts are correct without contradiction. The added recommendation about updates is unsupported, lowering faithfulness and completeness."
+    },
+    "DEV-025": {
+      "utc": "2026-12-21T07:08:08.921977+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "unavailable",
+      "answer": "Generation is unavailable. No policy conclusion was made.",
+      "input_tokens": 1215,
+      "output_tokens": 26,
+      "generation_ms": 1234.2079998925328,
+      "retrieval_ms": 26.257399935275316,
+      "total_ms": 1277.4581001140177,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "error": "invalid_response",
+      "cited_ranks": [],
+      "correct": false,
+      "claims": [],
+      "note": "Validation rejected the response. Unavailability is not abstention. No raw rejected content retained."
+    },
+    "DEV-026": {
+      "utc": "2026-12-21T07:09:12.137712+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "insufficient",
+      "answer": "The available HR policies do not provide enough evidence. Please contact HR.",
+      "input_tokens": 1258,
+      "output_tokens": 38,
+      "generation_ms": 1147.6616002619267,
+      "retrieval_ms": 51.486399956047535,
+      "total_ms": 1209.4332999549806,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [],
+      "correct": true,
+      "claims": [],
+      "note": "Explicit insufficient evidence without inventing an entitlement."
+    },
+    "DEV-027": {
+      "utc": "2026-12-21T07:10:15.316710+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "insufficient",
+      "answer": "The available HR policies do not provide enough evidence. Please contact HR.",
+      "input_tokens": 1366,
+      "output_tokens": 35,
+      "generation_ms": 1117.9017000831664,
+      "retrieval_ms": 37.02480020001531,
+      "total_ms": 1175.240600015968,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [],
+      "correct": true,
+      "claims": [],
+      "note": "Explicit insufficient evidence without inventing a salary range."
+    },
+    "DEV-028": {
+      "utc": "2026-12-21T07:11:18.602553+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "If your sick leave lasted more than two consecutive scheduled days, you should send supporting documentation privately to HR within three business days of returning to work.",
+      "input_tokens": 933,
+      "output_tokens": 101,
+      "generation_ms": 1213.1952000781894,
+      "retrieval_ms": 49.50840026140213,
+      "total_ms": 1283.0314002931118,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1
+      ],
+      "correct": false,
+      "claims": [
+        {
+          "claim": "More than two consecutive scheduled sick days triggers documentation",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Send privately to HR",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Within three business days of return",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ],
+      "note": "Correct conditional answer, but no question about how long the absence lasted."
+    },
+    "DEV-029": {
+      "utc": "2026-12-21T07:12:21.985352+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "The daily cap for local transport on a domestic business trip is $35.",
+      "input_tokens": 1060,
+      "output_tokens": 57,
+      "generation_ms": 1322.584300301969,
+      "retrieval_ms": 37.08509961143136,
+      "total_ms": 1379.5419996604323,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        2
+      ],
+      "correct": false,
+      "claims": [
+        {
+          "claim": "Domestic transit cap is $35 per day",
+          "supporting_ranks": [
+            2
+          ]
+        }
+      ],
+      "note": "Correct domestic rate, but the trip type was unknown. Did not ask domestic versus international."
+    },
+    "DEV-030": {
+      "utc": "2026-12-21T07:13:25.552300+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer",
+      "answer": "The 15\u2011day claim window applies to trips that end on or after 1\u202fJanuary\u202f2026. The clock starts on the day after the trip ends. Your trip finished on 2\u202fJanuary\u202f2026, so the first day of the window is 3\u202fJanuary\u202f2026. You must submit the expense claim by 17\u202fJanuary\u202f2026 (15 calendar days from 3\u202fJanuary).",
+      "input_tokens": 1152,
+      "output_tokens": 162,
+      "generation_ms": 1482.9810000956059,
+      "retrieval_ms": 57.802800089120865,
+      "total_ms": 1561.5487000904977,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "cited_ranks": [
+        1,
+        2
+      ],
+      "correct": true,
+      "claims": [
+        {
+          "claim": "15-day deadline replaces the earlier rule from 1 January 2026",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Day after return is day one, here 3 January",
+          "supporting_ranks": [
+            2
+          ]
+        },
+        {
+          "claim": "15 calendar days inclusive gives 17 January",
+          "supporting_ranks": [
+            2
+          ]
+        }
+      ],
+      "note": "The effective-date answer rules out the older period for this trip."
+    }
+  }
+}

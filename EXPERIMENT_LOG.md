@@ -25,7 +25,7 @@ Windows x64, Intel Core i5-8365U, CPython 3.13.5 and PyMuPDF 1.26.7. Five sequen
 The detector found one candidate per page. It treated the colored note and its accent bar as a two-column grid. The actual table uses fills with no vertical rules. A count-only test would miss the failure. For example, AGT-02 page 2 wraps both the first header and a duration across lines. Grouping by row band and left edge preserves the duration, five-business-day notice and supervisor approval as a single row. The independent pypdf 7.4.2 check found all 40 reconstructed bodies in physical PDF order. All five corrected outputs shared the saved snapshot hash.
 
 Use row bands only for this template. Docling was deferred without installation or compatibility claims. Native text and drawing geometry solved this corpus without another runtime, OCR weights or layout models. Reassess if the layout changes or scans become authorized. No retrieval-quality claim follows from this experiment.
-## EX-004-01 | CPU dense baseline | retrieval measured, generation pending
+## EX-004-01 | CPU dense baseline | retrieval and live generation measured
 
 Objective: measure unoptimized dense retrieval before any tuning. Hypothesis: MiniLM retrieves useful policy pages, but page recall may overstate the support actually available. Code ae8f3d2, [settings](experiments/configs/baseline.json), [raw development ranks](experiments/results/EX-004-01.json), [ordered quote coverage by question](experiments/results/EX-004-01-support.json). Source snapshot and dependency hashes are in the raw file. Corpus v2, QA v1.0.0, Windows x64, i5-8365U, Python 3.13.5, two Torch CPU threads. No reranking or generation during measurement.
 
@@ -37,4 +37,30 @@ Macro page-level Hit@5 was 27/27, Recall@5 1.000 (31/31 distinct question-page r
 
 Exact excerpt coverage was 39/45. All specified excerpts were present for 22/27 questions. DEV-008, 010, 016, 018 and 020 lacked one or more complete excerpts. For example, DEV-008 retrieved AGT-02 page 4 ordinal 1 while the required table row was in ordinal 0. This stricter check can penalize missing incidental text. Neither measure certifies correct answers. Retain this configuration unchanged.
 
-Provider record: Groq openai/gpt-oss-20b configured, no switch, no live requests and no API tokens consumed. Missing credentials and unconfirmed account quota block live evaluation. No generation correctness, faithfulness, citation accuracy, abstention or latency measurements exist yet.
+The initial retrieval-only pass made no provider requests. The subsequent live pass is recorded below.
+
+### Live development pass | 21 December 2026 UTC
+
+The [Groq free plan table](https://console.groq.com/docs/rate-limits) listed 10 RPM, 100 RPD, 8,000 TPM and 200,000 TPD for [openai/gpt-oss-20b](https://console.groq.com/docs/model/openai/gpt-oss-20b). The local free-tier attestation matched the UTC day. The authenticated metadata check returned active. Live headers confirmed 100 requests and 8,000 tokens as the applicable limits. Remaining requests decreased from 99 after the first completion to 70 after the last. The API headers do not independently certify billing status. One metadata check, 30 generation calls, no paid fallback, no retries or rate-limit errors.
+
+Runner ac2eefd used the frozen ae8f3d2 retrieval run, ground-v1, temperature 0, low reasoning effort, JSON mode, 512 completion token limit, one request at a time and 62 seconds between requests. The run spanned 06:42:53 through 07:13:25 UTC. Each response was checkpointed before proceeding. No duplicate generation calls or provider switches. All 30 rankings matched. The [response and timing data](experiments/results/EX-004-01-generation.json) and [manual support judgments](experiments/results/EX-004-01-judgments.json) use one-based ranks into the unchanged [retrieval results](experiments/results/EX-004-01.json). See [rubric](EVALUATION.md#phase-4-live-scoring-protocol).
+
+| Measure | Observed result |
+|---|---|
+| Delivered responses | 28/30. Two invalid responses were unavailable |
+| Strict answer correctness | 15/25 (60.00%) |
+| Supported claims across retrieved context | 54/65 (83.08%) |
+| Citations supporting at least one claim | 31/33 (93.94%) |
+| Claims covered by a cited source | 53/65 (81.54%) |
+| Correct abstention on unsupported questions | 2/3 (66.67%) |
+| False abstention on answerable questions | 0/25. One answerable question was unavailable |
+| Targeted clarification | 0/2 |
+| Response status matched expected behavior | 26/30 (86.67%) |
+| Delivered provider latency, median / p95 | 1,059 / 1,483 ms |
+| Delivered end-to-end latency, median / p95 | 1,125 / 1,562 ms |
+| Provider latency over all 30 attempts, median / p95 | 1,091 / 1,503 ms |
+| Reported tokens across all attempts | 33,648 input + 2,590 completion = 36,238 |
+
+DEV-010 and DEV-025 failed validation. Their original rejected text was not retained, so claim and citation quality cannot be graded for either. They count as failures in the applicable question-level measures, with usage retained. The 26 delivered policy answers include two that should have asked for clarification. DEV-028 provided a conditional rule and DEV-029 selected a domestic cap without asking for trip type. Neither counted as clarification.
+
+A 100% page recall score and 81.48% complete evidence rate describe different outcomes. DEV-008 returned a fragment about closed payroll periods instead of the missing clock-out row. DEV-020 retained enough facts even with a missing full excerpt. DEV-012 contradicted the retrieved client-data exception despite full evidence. DEV-021 grounded preservation of event history in rank 5 without citing it. These cases distinguish retrieval gaps, incorrect reasoning and incomplete citation selection. Investigate in later authorized phases. No baseline settings were changed.

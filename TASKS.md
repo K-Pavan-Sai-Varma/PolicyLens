@@ -1,6 +1,6 @@
 # Approval checklist
 
-Stop at each gate for owner review. Phases 0–3 approved for progression. Phase 4 local retrieval verified. Live generation and review pending before Milestone 3.
+Stop at each gate for owner review. Phases 0–3 approved for progression. Phase 4 measured. Await Milestone 3 owner review before any Phase 5 work.
 
 - [x] M1 · Phase 0 · Review environment, requirements, designs, risks, security and measurement plans.
 - [x] M2 · Phases 1–2 · Validate ten fictional PDFs, editable sources, cross-references, frozen 30/20 split and separate security suite.
@@ -15,4 +15,4 @@ For each change inspect status and diff, run applicable checks, review secrets, 
 
 Follow AGENTS.md section 39 for a single 100–150 word chat paragraph whenever work ends or pauses. Wait for owner approval before advancing beyond authorized phases.
 - [ ] Before optimization, independently verify semantic independence of the frozen splits and record reviewer disposition without disclosing test questions.
-- [ ] Phase 4 only: confirm free quota, run generation, review outputs and preserve actual generation measurements.
+- [x] Phase 4 only: confirm free quota, run generation, review outputs and preserve actual generation measurements.
