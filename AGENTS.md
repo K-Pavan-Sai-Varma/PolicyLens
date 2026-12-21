@@ -1117,12 +1117,12 @@ Maintain ENGINEERING_JOURNEY.md incrementally in every phase. Begin with a linke
 6. Alternative approaches evaluated, distinguishing deferred ideas.
 7. Selected solution or explicit absence of a verified fix.
 8. Why the solution was selected or an approach rejected.
-9. Before-and-after performance table with units, conditions and denominators. Mark unavailable comparisons as unmeasured.
+9. Before-and-after performance table explicitly identifying primary success metrics, preserved metrics and significant trade-offs. Include units, conditions and denominators. Distinguish verified invariants from unmeasured outcomes. Mark missing comparisons as unmeasured and use qualitative checks when numerical results are unavailable.
 10. Absolute and relative changes where supported, distinguishing percentage points from percent and avoiding relative changes from zero.
 11. Validation and automated test results, distinguishing historical checks from new runs.
 12. Remaining limitations and trade-offs.
 13. Key engineering lessons.
-14. Interview-ready question and answer.
+14. Interview-ready question and self-contained professional answer, approximately 60–120 words where appropriate. Explain the problem, investigation, selected solution, measured outcome and relevant limitations in plain language. Describe examples without assuming familiarity with internal question IDs. Where no solution or follow-up measurement exists, say so explicitly. Retain the detailed evidence and references alongside the answer.
 15. Supporting implementation files and benchmark references.
 
 Preserve historical measurements, metric definitions, evaluation scope, counterexamples, question-level failures and technical subsections. Link later evidence without rewriting earlier outcomes. Distinguish evaluation corrections from system improvements and retrieval from generation quality. Never invent causes, solutions or gains. Verify calculations and local links against authorized artifacts. Never disclose secrets or held-out examples. This living document does not change the concise chat summary required by section 39.
