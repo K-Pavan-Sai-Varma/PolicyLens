@@ -1,12 +1,7 @@
 # PolicyLens — AI-Powered Enterprise HR Policy Assistant
 
-Follow AGENTS.md section 39 for a single 100–150 word chat paragraph whenever work ends or pauses. Wait for owner approval before advancing beyond authorized phases.
+Read [instructions](AGENTS.md) and [tasks](TASKS.md). Follow section 39 for progress summaries. The owner approved Phase 0 after independent review and authorized Phase 1 only. Await explicit approval before Phase 2.
 
-Phase 0 only. Milestone 1 awaits owner review. Read [instructions](AGENTS.md) and [tasks](TASKS.md) before continuing.
+The [library](README.md#fictional-asteron-library) has ten synthetic Markdown sources and ten PDFs. Python 3.13.5 x64 with isolated pinned PDF dependencies passed pip check. Reviewed 40 rendered pages, text, table cells, pagination and 56 reference targets. Byte-for-byte regeneration passed.
 
-- Existing isolated Python 3.13.5 environment activated and verified. pip check passed. No application dependencies required.
-- Initial requirements, architecture, contracts, security, evaluation and testing plans drafted. See [index](README.md).
-- Owner constraints include zero spend, CPU Sentence Transformers, local ChromaDB and free-tier generation. Modular monolith proposed. No application implemented.
-- No experiments, application tests, provider calls, models, corpus or datasets. See [issues](KNOWN_ISSUES.md).
-- Initial commit 682d447 “docs: initialize PolicyLens requirements and architecture”. Use git log -1 --oneline for the current hash. No push.
-- Next after explicit approval only, design the fictional policy register and verify PDF generation dependencies.
+Local commits 59e4f82 (builder) and 872a7e6 (corpus). No remote. See [issues](KNOWN_ISSUES.md) and [decisions](DECISIONS.md). The modular monolith remains proposed. No evaluation dataset, experiments, application, ingestion, models or API calls. After approval, verify ground truth against these pages in Phase 2.

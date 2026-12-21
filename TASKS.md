@@ -1,8 +1,8 @@
 # Approval checklist
 
-Stop at each gate for owner review. Only Phase 0 is authorized.
+Stop at each gate for owner review. Phase 0 approved. Phase 1 awaits review before Phase 2.
 
-- [ ] M1 · Phase 0 · Review environment, requirements, designs, risks, security and measurement plans.
+- [x] M1 · Phase 0 · Review environment, requirements, designs, risks, security and measurement plans.
 - [ ] M2 · Phases 1–2 · Validate ten fictional PDFs, editable sources, cross-references, frozen 30/20 split and separate security suite.
 - [ ] M3 · Phases 3–4 · Pass extraction checks and reproduce indexed dense baseline with measured quality and cost.
 - [ ] M4 · Phases 5–7 · Review controlled chunking, encoder, retrieval and reranking comparisons with latency and memory.

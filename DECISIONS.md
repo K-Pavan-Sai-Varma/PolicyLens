@@ -7,3 +7,4 @@
 5. **Required generation.** Groq free tier primary, Gemini free tier selectable. No local LLM, GPU, billing, paid fallback or automatic overages. Verify terms and limits at integration. Defer calls when free access cannot be confirmed.
 6. **Proposed structure.** Local ChromaDB and direct Python interfaces simplify baseline measurement. Add orchestration libraries only for a demonstrated need. No frontend selection before backend approval.
 7. **Owner requirement.** Follow AGENTS.md section 39 for a single 100–150 word chat paragraph whenever work ends or pauses. Wait for owner approval before advancing beyond authorized phases.
+8. Phase 1 uses ReportLab invariant output and explicit Markdown page boundaries for stable references. pypdf validates generated text. Windows x64 wheel hashes are pinned in requirements-pdf.lock. Git treats PDFs as binary to preserve their byte offsets.
