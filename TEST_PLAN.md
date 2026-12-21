@@ -11,3 +11,5 @@
 |N1–N5|Check CPU-only startup, resource report, clean lock replay, oversize requests, traversal, injection, redaction, CORS and viewer fallback.|
 
 Maintain 10–15 separate adversarial scenarios. Run Pytest unit and integration tests offline with fake providers. Add Ruff lint and format checks, secret checks and least-privilege GitHub Actions on free Ubuntu runners when code starts. Require actual green runs before claiming CI readiness. Block release on failed mandatory tests. Record reproduction, cause, fix and regression result for each defect.
+
+Phase 3 requires all 40 page bodies, typed block sequences and metadata records, 480 table cells and 240 row/header/value associations to match the verified originals. The suite exercises wrap handling, incomplete tables, invalid PDF data, duplicate bodies, unexpected inventory, reordered content, incorrect pagination, deterministic serialization and atomic replacement failure. Multi-page tables are outside this template.

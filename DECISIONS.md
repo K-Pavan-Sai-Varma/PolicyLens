@@ -9,3 +9,4 @@
 7. **Owner requirement.** Follow AGENTS.md section 39 for a single 100–150 word chat paragraph whenever work ends or pauses. Wait for owner approval before advancing beyond authorized phases.
 8. Phase 1 uses ReportLab invariant output and explicit Markdown page boundaries for stable references. pypdf validates generated text. Windows x64 wheel hashes are pinned in requirements-pdf.lock. Git treats PDFs as binary to preserve their byte offsets.
 9. Freeze evaluation v1.0.0 separately from data/policies. Assign evidence pages and decision intents to one split only. Default audit reads development records only. Use original PDF quotations and one-based pages so future chunk IDs cannot change the reference answers.
+10. Phase 3 pins standalone PyMuPDF 1.26.7 on Windows x64. Use vector row bands and text positions after default detection confused notes with tables. Require source comparison before atomic snapshot replacement. Keep QA data outside ingestion. See EX-003-01.

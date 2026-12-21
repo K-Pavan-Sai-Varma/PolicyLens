@@ -7,3 +7,4 @@
 - Sandbox startup failed during the reporting update. Workspace checks ran with reviewed permissions. The underlying startup problem remains unresolved.
 - Poppler warned about missing Symbol and ArialUnicode fallback fonts. The corpus uses Helvetica with ASCII text. Preview review and page text checks showed no missing content. Recheck fonts if adding other scripts.
 - Split isolation is procedural in a shared repository. The audit checks intent labels, normalized questions, lexical similarity and page separation. These checks cannot prove semantic independence. No unresolved evidence conflicts identified in v1.0.0.
+- The v2 profile expects a born-digital page with one numbered section, two subheadings, a shaded 4 by 3 grid, three steps and a note. Other layouts require separate validation. Duplicate detection covers exact normalized page bodies only. Restrict parsing to trusted generated policies. Review PyMuPDF licensing and maintenance before distribution.

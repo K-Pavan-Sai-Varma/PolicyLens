@@ -1,7 +1,7 @@
 # PolicyLens — AI-Powered Enterprise HR Policy Assistant
 
-Read [instructions](AGENTS.md) and [tasks](TASKS.md). Follow section 39 for progress summaries. The owner approved Phases 0 and 1. Phase 2 is ready for Milestone 2 review. Stop before Phase 3 until explicit approval.
+Read [instructions](AGENTS.md) and [tasks](TASKS.md). Follow section 39 for progress summaries. The owner approved Phases 0–2 for progression. Phase 3 extraction is verified and awaits approval before Phase 4.
 
-The [library](README.md#fictional-asteron-library) contains ten synthetic policies and 40 pages (59e4f82, 872a7e6). The modular monolith remains proposed. [Evaluation v1.0.0](EVALUATION.md) was frozen in 9767123. The release audit verified 76 excerpts and the required 30/20 split. Five offline tests passed. Twelve separate security cases were authored but have not been run against an application. No retrieval, models, provider calls or performance experiments. No Git remote.
+The [library](README.md#fictional-asteron-library) contains ten synthetic policies and 40 pages. Frozen evaluation v1.0.0 (9767123) remains unchanged. Verify semantic independence independently before optimization. Keep held-out content closed. See [evaluation rules](EVALUATION.md).
 
-See [issues](KNOWN_ISSUES.md) and [decisions](DECISIONS.md). Protect held-out data. If approved, proceed to PDF extraction validation using only the approved policy corpus.
+The first implemented backend module is the Asteron PDF extractor (df79e1c). The [experiment](EXPERIMENT_LOG.md) compares native detection with row bands. Four unit and six integration tests passed. Recreate the ignored snapshot with the [Windows commands](README.md). The remaining architecture is proposed. No chunking, embedding, indexing, retrieval, generation or remote push. No Git remote configured. See [issues](KNOWN_ISSUES.md) and [decisions](DECISIONS.md).

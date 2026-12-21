@@ -52,3 +52,21 @@ All policies are synthetic, version 2.0, effective 01 January 2026. Each numbere
 Edit the sources, never the PDFs. Preserve blank-line blocks, plain ASCII text and the existing template per section (numbered heading, introductory paragraph, table heading, three-column table, procedure heading, three numbered steps and a quoted note). Use AGT-02 p.5 style references. The builder checks page counts, dimensions of text blocks, reference ranges and text fidelity. Run --check alone to compare existing PDF bytes without overwriting them. Review rendered layouts and the meaning of cross-references after edits.
 
 See [evaluation data and access rules](EVALUATION.md) for the frozen Phase 2 release and offline validation commands.
+
+## Phase 3 extraction on Windows x64
+
+From the repository root with the existing Python 3.13.5 environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip --require-virtualenv install --only-binary=:all: --require-hashes -r requirements-ingestion.lock
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m unittest discover -s tests/unit -p test_layout.py -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests/integration -p test_ingestion.py -v
+.\.venv\Scripts\python.exe -m scripts.check_extraction
+```
+
+The final command builds a verified local snapshot at data/processed/asteron-v2.json. The extraction module reads only the approved data/policies filenames. The validation command separately compares typed content and metadata with the editable originals. It writes no reference text into the extracted data. Validation errors leave the prior snapshot in place. Rebuild after any authorized policy change and check source hashes before using an older snapshot.
+
+The JSON stores engine and profile, document identity, filename, PDF SHA-256, owner, ISO effective date and version. Within each document, one-based physical pages have stable section IDs, headings, dimensions and ordered body blocks. Bounding boxes are PDF points from top left in x0, y0, x1, y1 order. Table headers and row arrays share column indices. Pair each row with its headers and preserve the first cell as the row label. Numbered steps retain separate numeric ordinals. The original PDF remains authoritative.
+
+See [extraction results](EXPERIMENT_LOG.md). To repeat the benchmark from a clean checkout use the environment Python with `-m scripts.benchmark_extraction`. This replaces the local measurement JSON. Generated snapshots remain Git-ignored and reproducible from the approved inputs.

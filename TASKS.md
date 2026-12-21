@@ -1,9 +1,9 @@
 # Approval checklist
 
-Stop at each gate for owner review. Phases 0 and 1 approved. Phase 2 ready for Milestone 2 review. Phase 3 is unauthorized.
+Stop at each gate for owner review. Phases 0–2 approved for progression. Phase 3 complete pending owner review. Phase 4 is unauthorized.
 
 - [x] M1 · Phase 0 · Review environment, requirements, designs, risks, security and measurement plans.
-- [ ] M2 · Phases 1–2 · Validate ten fictional PDFs, editable sources, cross-references, frozen 30/20 split and separate security suite.
+- [x] M2 · Phases 1–2 · Validate ten fictional PDFs, editable sources, cross-references, frozen 30/20 split and separate security suite.
 - [ ] M3 · Phases 3–4 · Pass extraction checks and reproduce indexed dense baseline with measured quality and cost.
 - [ ] M4 · Phases 5–7 · Review controlled chunking, encoder, retrieval and reranking comparisons with latency and memory.
 - [ ] M5 · Phases 8–10 · Review frozen held-out results, failure analysis, safe citations, backend tests and verified CI.
@@ -14,3 +14,4 @@ Stop at each gate for owner review. Phases 0 and 1 approved. Phase 2 ready for M
 For each change inspect status and diff, run applicable checks, review secrets, stage explicit paths, review staged diff and commit conventionally. Push only approved work to a verified remote.
 
 Follow AGENTS.md section 39 for a single 100–150 word chat paragraph whenever work ends or pauses. Wait for owner approval before advancing beyond authorized phases.
+- [ ] Before optimization, independently verify semantic independence of the frozen splits and record reviewer disposition without disclosing test questions.
