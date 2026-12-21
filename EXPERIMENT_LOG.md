@@ -80,3 +80,11 @@ Recomputed all five page metrics from first relevant page occurrences, including
 | DEV-020 | AGT-09.2 | Remainder of probation note across the boundary | .449 / .481 | 6 |
 
 Query weighting and internal model causes remain unknown. Maintain K=5. Compare boundary choices and context separately from encoder changes. No generation run.
+
+## EX-005 fixed windows and overlap
+
+Run IDs are EX-005 plus the [plan](experiments/configs/phase5.json) key. Each [result](experiments/results/phase5) named by key records the Git revision, configuration, dependency lock digest, model revision and checksum, corpus and development digests, chunk IDs with section and body offsets, query rankings, scores, support flags and timings. Compare development v1.0.0 with the approved v2 snapshot. All variants keep dense cosine Chroma Top-5, normalized 384-dimensional vectors, two CPU threads, batch 16, one HNSW thread and identical source rendering. No generation, paid requests or test queries.
+
+Hypothesis: longer windows reunite nearby conditions while overlap rescues split quotes at lower context cost. The 192-token control reproduced 22/27. Reducing to 128 improved this to 23 but introduced a DEV-030 miss. Raising to 256 reached 27 with 44 chunks, at a cost of 1,178 versus 720 mean context tokens. At 192, 10% and 20% both recovered DEV-010, 016 and 020 but still missed 008 and 018. MRR fell from .9074 to .8765 at 20%. Prefer 10% for a limited combination test. No independent evidence of generation improvement.
+
+Times are single Windows CPU observations in separate processes, subject to load and filesystem caching. Build covers splitting (including semantic encoding where applicable), document embedding and persistent index creation/add. Load includes weight verification. Index bytes are a live snapshot. Peak is process working set. Latency covers query encoding, search and local context selection from memory, excluding scoring and generation. Context sums independent encoder token counts including headings, special tokens and any repeated content over 30 queries. It is not provider billing. Nearest-rank p95 and medians are descriptive.

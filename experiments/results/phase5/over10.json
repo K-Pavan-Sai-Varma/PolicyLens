@@ -1,0 +1,2175 @@
+{
+  "case": "over10",
+  "parameters": [
+    "fixed",
+    192,
+    10,
+    "L6",
+    false
+  ],
+  "encoder": [
+    "sentence-transformers/all-MiniLM-L6-v2",
+    "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    ""
+  ],
+  "limit": 256,
+  "corpus": "3c91285fdd16cca71fdb6a786ed0eaa6bc8c6bae233c3e8e58481e818404344c",
+  "development": "7669e42bdd877f43d0618ed3177ad5c55a3a107c98d33aabc86b60436547a7ce",
+  "k": 5,
+  "metric": "cosine",
+  "python": "3.13.5",
+  "versions": "fe233281c283fd29a4b2d7f66dd6190f542c4789be4c10c8c5c1171626ffc2b8",
+  "engine": "1.5.5",
+  "commit": "1289fbb3d02e985823175bbfb96fd6f23983f154",
+  "summary": {
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.22962962962962966,
+    "rr": 0.9074074074074074,
+    "ndcg": 0.9286803539631657,
+    "complete": 25,
+    "raw_complete": 25,
+    "excerpts": 43,
+    "chunks": 80,
+    "tokens": {
+      "min": 54,
+      "mean": 133.175,
+      "median": 149.0,
+      "p95": 192,
+      "max": 192
+    },
+    "repeated_chars": 3799,
+    "context": {
+      "min": 520,
+      "mean": 713.3333333333334,
+      "median": 710.5,
+      "p95": 863,
+      "max": 960
+    },
+    "latency_ms": {
+      "min": 21.145400125533342,
+      "mean": 26.719439992060263,
+      "median": 26.67319984175265,
+      "p95": 32.36099984496832,
+      "max": 37.88350010290742
+    },
+    "peak_mib": 550.92578125,
+    "load_s": 16.788492400199175,
+    "split_s": 0.4121999996714294,
+    "embed_s": 4.330183899961412,
+    "index_s": 0.5931800999678671,
+    "build_s": 5.3355639996007085,
+    "index_bytes": 1405092
+  },
+  "chunks": {
+    "02ad525aa563e78b0839b9144995dad17c082373fc94154f312a9abd86ec4553": [
+      "AGT-03.1",
+      0,
+      983,
+      192
+    ],
+    "06c9c82eb4e2f0bb1bfad970e377bed88ae9ac3abb77019979bdeb152791c6ca": [
+      "AGT-01.2",
+      933,
+      1260,
+      70
+    ],
+    "09e9a51278b921eed2e0df987cd39689783276c27dfba46ff037e149d82d07f1": [
+      "AGT-07.2",
+      0,
+      1019,
+      192
+    ],
+    "0d4ada5f73e842685b7a4242e894c45fc04bdb2e3ec9daf6c06414191fcce0d2": [
+      "AGT-04.4",
+      0,
+      1027,
+      192
+    ],
+    "0dd7dbc1785623c90aa0563df87464eb347f7b8e2bdce3e829dcca913d8f2102": [
+      "AGT-01.1",
+      0,
+      1004,
+      192
+    ],
+    "0f4602b274730e4207dae9fc7280f4388a83373a463a89e14c5065a0fa4a2c3d": [
+      "AGT-06.2",
+      0,
+      1023,
+      192
+    ],
+    "0fee37ad0707d429b3865764d8357b5934a35c8ed24132e5b06a0fe04f38a78a": [
+      "AGT-08.1",
+      940,
+      1210,
+      67
+    ],
+    "11fefd614d5c87e270e8076af3062502aff2bd642d0e3c0226bbd3c483a82c9b": [
+      "AGT-10.3",
+      0,
+      928,
+      192
+    ],
+    "123326cb74254dbd415cdcda6545b05829ef465c2e125d62a8a6de952266ba42": [
+      "AGT-06.4",
+      0,
+      1072,
+      191
+    ],
+    "1260982bb32b946ac13066d61a70836bcd8c5bde86cdf66ea866d138cbc9e25a": [
+      "AGT-08.2",
+      881,
+      1210,
+      72
+    ],
+    "147a1a607ce2ed430e5e851224bc26de49acc951996ea43890c16fde59c1350e": [
+      "AGT-07.2",
+      913,
+      1210,
+      64
+    ],
+    "1894a90819f21843ab6cd590eaa62c356fde7fca22501e17d221221aa922d213": [
+      "AGT-02.5",
+      803,
+      1153,
+      94
+    ],
+    "1944e93f6841e9d744e2750502626223fd3f2e2b1f17cdd1e6c87077384ac787": [
+      "AGT-07.1",
+      0,
+      1060,
+      192
+    ],
+    "1a90185ffb70e2bb5cb2a20fa7b1dffc342aef957a0f6cd69286ac7c75894a30": [
+      "AGT-06.3",
+      0,
+      939,
+      191
+    ],
+    "1b2047097e85d04d03cb2fc5182a00233d95956ca12921a513d7e64457280a15": [
+      "AGT-02.4",
+      0,
+      944,
+      192
+    ],
+    "1d79acb5f3747be967d740e797eff814d02bae3762e793d5bb00e21aad5c30e1": [
+      "AGT-04.3",
+      863,
+      1205,
+      84
+    ],
+    "2278871fc1ded377c7d6602a3d189857243e52d74a4cf8b668c7f1560bcdb980": [
+      "AGT-08.1",
+      0,
+      1041,
+      192
+    ],
+    "227bac36558fdf6874f871fddc8947e97b39fc6a888e4e2479ce54c8fa5f19ed": [
+      "AGT-09.1",
+      929,
+      1246,
+      66
+    ],
+    "24274f05d8dbba6aa1c01447f1ec97d42dabbf0906a27cfc84ce70dc40ca5be3": [
+      "AGT-06.4",
+      963,
+      1276,
+      68
+    ],
+    "26b504a70d4014bc8ef09510b8fadf6ee3d66458b8cee5bc681ddd318cb5c50a": [
+      "AGT-06.1",
+      924,
+      1285,
+      71
+    ],
+    "26e9e981e00b490ba9bd43c5d38be488d9f43d8c9294f481f99c38fbf3c32e0c": [
+      "AGT-01.5",
+      958,
+      1308,
+      79
+    ],
+    "27e3687c3705f387f8a24712bcc1e98632c756d256203ae33b5963abd5c11031": [
+      "AGT-07.4",
+      0,
+      1011,
+      192
+    ],
+    "2a15e5294219e52e9ab675d10e19ab85993bd9a9b0a66c91314a0c33ad81a2c5": [
+      "AGT-02.5",
+      0,
+      888,
+      192
+    ],
+    "327350d349c318bc39288632881e37dda2f5684d850a6b0c169353689db31132": [
+      "AGT-09.3",
+      935,
+      1261,
+      70
+    ],
+    "36c108b2929f906132b9b4c1a01a32ac0f3a805efa5932ba61a9f285d940dd7c": [
+      "AGT-04.2",
+      899,
+      1236,
+      72
+    ],
+    "38b37b9eacab481296c7dcbddfc83a5ef392aabec8a7a604bd9d86410fdc994e": [
+      "AGT-01.4",
+      947,
+      1236,
+      63
+    ],
+    "394400c5918058f9a301e596fdf9d51b685e509b6d8268224013d2406247cd3e": [
+      "AGT-01.3",
+      0,
+      973,
+      192
+    ],
+    "3f992352b0099525bdedad7088f6edb3022dbcbcba903227b20b86ede89dd10b": [
+      "AGT-07.1",
+      947,
+      1214,
+      54
+    ],
+    "401df899fc46ed2d4b787ca36c49abd60de7424135357e12d87b410e3d37b91d": [
+      "AGT-02.3",
+      876,
+      1161,
+      66
+    ],
+    "40bdbf5632144573eb3920dd9595a068da225a92c59d425ccd2d56c8db8096dc": [
+      "AGT-09.3",
+      0,
+      1028,
+      189
+    ],
+    "4144a92ea19434d242fa66e372ab9292bcf57a0eadae7eecb40580501af677b6": [
+      "AGT-08.2",
+      0,
+      982,
+      191
+    ],
+    "4359c53d3a0838c6eef42bcbb223696ffa7e0f38de1be30e69a49967fbfe1d83": [
+      "AGT-05.1",
+      928,
+      1240,
+      60
+    ],
+    "445ee394016dd6e4be8a967e4a8b9e337969639c1a2f01301f3905c02be927b0": [
+      "AGT-03.1",
+      917,
+      1156,
+      60
+    ],
+    "462cc72edabe262e60b2875a75289727bf9d94cae54dd7e8b7cf54916648760d": [
+      "AGT-01.5",
+      0,
+      1052,
+      192
+    ],
+    "4ebb064a446cae230c6e5cccad6ce07046e68fb585c704451592871146d2c1f4": [
+      "AGT-03.3",
+      830,
+      1205,
+      86
+    ],
+    "52ab90a5420a36f174378b4f58de2055025dcef6417a4dbd0df21ac5b444b640": [
+      "AGT-06.1",
+      0,
+      1039,
+      192
+    ],
+    "5ac771dabbb183be7d5f7796b0db685f40cde11f5b266a3e8973e4edbb36ea7b": [
+      "AGT-08.3",
+      947,
+      1285,
+      71
+    ],
+    "5dbc25766bbca9940b72903ca93cbe01b9f5ef9a3d4fcfcffacd528d0a433459": [
+      "AGT-08.4",
+      0,
+      1023,
+      192
+    ],
+    "5ed35fce73c59f7184e342d1b792b42fa4d4cf633c6268227010e29603637809": [
+      "AGT-07.4",
+      917,
+      1161,
+      57
+    ],
+    "61ed694ef27d78f4e7ec54bedba01ef4c7668ba020d1d06bf547d4d21cc876d3": [
+      "AGT-02.3",
+      0,
+      980,
+      192
+    ],
+    "63dc7e6168d043a92c54fa47c8dcd61763e081c12cf79de1eade201ce48ab84d": [
+      "AGT-10.1",
+      0,
+      1027,
+      192
+    ],
+    "644f68b6f4a0d274ef7ce8565124f9411b3009f7d587154940f60f2876f241d3": [
+      "AGT-04.2",
+      0,
+      997,
+      192
+    ],
+    "6872ef012e3cb29994c22532b6e909fd062709e46cee980f6f7d2cc66ba4740d": [
+      "AGT-08.4",
+      922,
+      1207,
+      68
+    ],
+    "6cca8c8c18466e48e5aee9d1d8ec4489e0c4cb54013abe16bf90165d4015d93c": [
+      "AGT-04.1",
+      890,
+      1277,
+      95
+    ],
+    "70955ed914ae210e1cc7928c21c6e4cb1ec519cc4ccfc000d959db3dcc6cadb8": [
+      "AGT-03.4",
+      0,
+      1073,
+      192
+    ],
+    "76369cbfae793345e941f7578882c3f0535d98208b8415239abf4c4c228e6f39": [
+      "AGT-07.3",
+      845,
+      1215,
+      79
+    ],
+    "78577f3fe6cb9f7aba053edc55f62486a4c1f103227fcbe0ed05a67eee3dcf04": [
+      "AGT-05.3",
+      873,
+      1194,
+      84
+    ],
+    "7e263c7eb44497baf2e5f8987523d57a8d9baf23449a53ccaefb5ce93e28a20b": [
+      "AGT-01.3",
+      874,
+      1238,
+      85
+    ],
+    "7f54f803ba234bb849e7836d4c14bb05fded782a2cd0db603d4e030288a096dd": [
+      "AGT-08.3",
+      0,
+      1046,
+      191
+    ],
+    "8260d1b55ca648736cb90e912aabbfac1804f059676c23a5810902186b4c60ec": [
+      "AGT-04.4",
+      934,
+      1199,
+      63
+    ],
+    "832aa9aa16c0596fdeb50691e03a31a9418f9b8f94e416da8e7da44b08605486": [
+      "AGT-09.1",
+      0,
+      1065,
+      189
+    ],
+    "8673311fab806a01e7565d3f39f6b9e5ca6597d3adc9c913d710483747654f71": [
+      "AGT-10.1",
+      927,
+      1222,
+      67
+    ],
+    "9c5bfd7046f54e50c36f3625983185c750c1e957bddd7d71fcb8096a5bfa31f2": [
+      "AGT-02.4",
+      877,
+      1165,
+      85
+    ],
+    "9e44c1e06ebe5eaad31113bf69db2887be10edd2a9a63b24be9b6e88d20a3191": [
+      "AGT-03.2",
+      864,
+      1228,
+      85
+    ],
+    "a03c54a960972be9bef21f2d356f046476ff16574c60003df314768e004c0a0f": [
+      "AGT-05.2",
+      833,
+      1183,
+      71
+    ],
+    "a11dfecdf8d6b83f65ad1f852d5dbb35f3300c61d80a1666961486379c931289": [
+      "AGT-03.4",
+      967,
+      1268,
+      61
+    ],
+    "a33b6be7f192880740118019a348bc21ce4b45260cdc5ac7fa2b0b9f4652e233": [
+      "AGT-05.1",
+      0,
+      1020,
+      192
+    ],
+    "a4ba605e10527b17b45023038c633bd2d3d309bde011534ae871ac0a6306cdb7": [
+      "AGT-10.2",
+      863,
+      1230,
+      85
+    ],
+    "a5579ac40f74bbaed7c501e30f7df73cb65bec962843c3e16f8f61a3b5b4bccb": [
+      "AGT-06.2",
+      925,
+      1253,
+      68
+    ],
+    "a5d51f7a27552183ce3fbc5e9a25251ffc3ea9f243d1dfb66493d267653dd4f7": [
+      "AGT-03.2",
+      0,
+      952,
+      192
+    ],
+    "b8ca769e1c31edf06db1b05c05ed76ba7ef4dffcee1265b0ec4d52ea237a45e8": [
+      "AGT-01.1",
+      931,
+      1235,
+      71
+    ],
+    "ba6169708ec683d6923be7d502dc7593e727c7e528180409d6d810014aa94db3": [
+      "AGT-05.3",
+      0,
+      968,
+      192
+    ],
+    "bb57c00d669d2832c493b75d3c351d011af616e088e94e55d369e13a1af94b23": [
+      "AGT-07.3",
+      0,
+      938,
+      192
+    ],
+    "bfdf6817b689f8022752a216bab69c1755e8c814570e66aa0ac0ea1dd8cce5d5": [
+      "AGT-09.2",
+      0,
+      1015,
+      192
+    ],
+    "c1b641aa2db1e4db4b29b264ecd3bc10bbd57be88371a0ab2256838b36c5c747": [
+      "AGT-02.1",
+      803,
+      1245,
+      107
+    ],
+    "c3bac210d65b9371d3b6b8f729a6de6c5a505805ef36c2f6c1ab0a9a5fb1610c": [
+      "AGT-05.4",
+      898,
+      1260,
+      77
+    ],
+    "c46d271728fe05b294782745479039219c26963c94a7a1d13bed593e1184b008": [
+      "AGT-04.1",
+      0,
+      972,
+      192
+    ],
+    "c7dbb2e7444c674552f7385645bad0148820781d3b803995f953869455cc8c72": [
+      "AGT-10.3",
+      852,
+      1389,
+      109
+    ],
+    "c96544b4ccd7c4b70ff557503968aeed26a272ed69ec7ac6e2faad9eed2f45ae": [
+      "AGT-05.4",
+      0,
+      1000,
+      192
+    ],
+    "caa4ccb89622d8dd6a48e0c72b24612ecfc92b416a2a05852339b133cbc944c5": [
+      "AGT-01.2",
+      0,
+      1046,
+      192
+    ],
+    "cbba69488238dfe5520444d1ab31a47ecb9e73adccf79bda19cda6e42252c4ac": [
+      "AGT-02.1",
+      0,
+      886,
+      192
+    ],
+    "d07353d04e1e21753d6cb3de5d0de7b05c4156601bef8d6e69e903c11d999176": [
+      "AGT-10.2",
+      0,
+      957,
+      192
+    ],
+    "d4d334c08694ebcc7f5391db96a09f4b2ed59c3e361580eff2465bdd75e47ba1": [
+      "AGT-02.2",
+      0,
+      955,
+      192
+    ],
+    "d562b26d4021b95e51ed9c1e48397356910dfbd5272498a2bc3e88fe94d122cc": [
+      "AGT-06.3",
+      839,
+      1254,
+      93
+    ],
+    "db5eb5be27e388a88cc9c10329449e0e73f8ce95fb7ea8c6cba4d51f459de07d": [
+      "AGT-09.2",
+      911,
+      1121,
+      58
+    ],
+    "ecc1cdaff67eb0c200d7a88825640bbcc6bdc7679ad1f17130bc4d832fe047b2": [
+      "AGT-01.4",
+      0,
+      1043,
+      191
+    ],
+    "efaf91bb65360a576c98caad32a7af461b8ba2f3a3f21637661b393fdb711e3b": [
+      "AGT-02.2",
+      870,
+      1232,
+      80
+    ],
+    "f35c42cd9de205e2808d7cc51e0f1cc0c39bbf66202c0f160dbcb4b146286b67": [
+      "AGT-05.2",
+      0,
+      934,
+      192
+    ],
+    "f3d8ecfe1091183db41f016cf02ee7dd7edee7aaf5c2f61b5b916665739367ed": [
+      "AGT-03.3",
+      0,
+      918,
+      192
+    ],
+    "fda24dc891efa38e4ea503f50e5fc2ce96f6bc9a91732792b1528b7cf3812b09": [
+      "AGT-04.3",
+      0,
+      919,
+      192
+    ]
+  },
+  "queries": [
+    {
+      "id": "DEV-001",
+      "ranked": [
+        "b8ca769e1c31edf06db1b05c05ed76ba7ef4dffcee1265b0ec4d52ea237a45e8",
+        "9c5bfd7046f54e50c36f3625983185c750c1e957bddd7d71fcb8096a5bfa31f2",
+        "2a15e5294219e52e9ab675d10e19ab85993bd9a9b0a66c91314a0c33ad81a2c5",
+        "c1b641aa2db1e4db4b29b264ecd3bc10bbd57be88371a0ab2256838b36c5c747",
+        "cbba69488238dfe5520444d1ab31a47ecb9e73adccf79bda19cda6e42252c4ac"
+      ],
+      "ranking": [
+        [
+          "AGT-01",
+          1
+        ],
+        [
+          "AGT-02",
+          4
+        ],
+        [
+          "AGT-02",
+          5
+        ],
+        [
+          "AGT-02",
+          1
+        ],
+        [
+          "AGT-02",
+          1
+        ]
+      ],
+      "scores": [
+        0.5157951712608337,
+        0.44205331802368164,
+        0.4139694571495056,
+        0.39412760734558105,
+        0.38475334644317627
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true
+      ],
+      "support": [
+        true
+      ],
+      "latency_ms": 26.786599773913622,
+      "context_tokens": 647
+    },
+    {
+      "id": "DEV-002",
+      "ranked": [
+        "61ed694ef27d78f4e7ec54bedba01ef4c7668ba020d1d06bf547d4d21cc876d3",
+        "c7dbb2e7444c674552f7385645bad0148820781d3b803995f953869455cc8c72",
+        "d562b26d4021b95e51ed9c1e48397356910dfbd5272498a2bc3e88fe94d122cc",
+        "cbba69488238dfe5520444d1ab31a47ecb9e73adccf79bda19cda6e42252c4ac",
+        "401df899fc46ed2d4b787ca36c49abd60de7424135357e12d87b410e3d37b91d"
+      ],
+      "ranking": [
+        [
+          "AGT-02",
+          3
+        ],
+        [
+          "AGT-10",
+          3
+        ],
+        [
+          "AGT-06",
+          3
+        ],
+        [
+          "AGT-02",
+          1
+        ],
+        [
+          "AGT-02",
+          3
+        ]
+      ],
+      "scores": [
+        0.664656937122345,
+        0.5239934921264648,
+        0.5156334638595581,
+        0.5126675963401794,
+        0.5069884657859802
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true
+      ],
+      "support": [
+        true
+      ],
+      "latency_ms": 27.47899992391467,
+      "context_tokens": 652
+    },
+    {
+      "id": "DEV-003",
+      "ranked": [
+        "f35c42cd9de205e2808d7cc51e0f1cc0c39bbf66202c0f160dbcb4b146286b67",
+        "a03c54a960972be9bef21f2d356f046476ff16574c60003df314768e004c0a0f",
+        "445ee394016dd6e4be8a967e4a8b9e337969639c1a2f01301f3905c02be927b0",
+        "02ad525aa563e78b0839b9144995dad17c082373fc94154f312a9abd86ec4553",
+        "cbba69488238dfe5520444d1ab31a47ecb9e73adccf79bda19cda6e42252c4ac"
+      ],
+      "ranking": [
+        [
+          "AGT-05",
+          2
+        ],
+        [
+          "AGT-05",
+          2
+        ],
+        [
+          "AGT-03",
+          1
+        ],
+        [
+          "AGT-03",
+          1
+        ],
+        [
+          "AGT-02",
+          1
+        ]
+      ],
+      "scores": [
+        0.5557974576950073,
+        0.5417917370796204,
+        0.40919482707977295,
+        0.37875914573669434,
+        0.34245169162750244
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true,
+        true
+      ],
+      "support": [
+        true,
+        true
+      ],
+      "latency_ms": 26.46989980712533,
+      "context_tokens": 707
+    },
+    {
+      "id": "DEV-004",
+      "ranked": [
+        "644f68b6f4a0d274ef7ce8565124f9411b3009f7d587154940f60f2876f241d3",
+        "147a1a607ce2ed430e5e851224bc26de49acc951996ea43890c16fde59c1350e",
+        "c96544b4ccd7c4b70ff557503968aeed26a272ed69ec7ac6e2faad9eed2f45ae",
+        "3f992352b0099525bdedad7088f6edb3022dbcbcba903227b20b86ede89dd10b",
+        "36c108b2929f906132b9b4c1a01a32ac0f3a805efa5932ba61a9f285d940dd7c"
+      ],
+      "ranking": [
+        [
+          "AGT-04",
+          2
+        ],
+        [
+          "AGT-07",
+          2
+        ],
+        [
+          "AGT-05",
+          4
+        ],
+        [
+          "AGT-07",
+          1
+        ],
+        [
+          "AGT-04",
+          2
+        ]
+      ],
+      "scores": [
+        0.44117599725723267,
+        0.3640960454940796,
+        0.36347031593322754,
+        0.34124755859375,
+        0.33949756622314453
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true
+      ],
+      "support": [
+        true
+      ],
+      "latency_ms": 29.939300380647182,
+      "context_tokens": 574
+    },
+    {
+      "id": "DEV-005",
+      "ranked": [
+        "ba6169708ec683d6923be7d502dc7593e727c7e528180409d6d810014aa94db3",
+        "1944e93f6841e9d744e2750502626223fd3f2e2b1f17cdd1e6c87077384ac787",
+        "09e9a51278b921eed2e0df987cd39689783276c27dfba46ff037e149d82d07f1",
+        "7e263c7eb44497baf2e5f8987523d57a8d9baf23449a53ccaefb5ce93e28a20b",
+        "c3bac210d65b9371d3b6b8f729a6de6c5a505805ef36c2f6c1ab0a9a5fb1610c"
+      ],
+      "ranking": [
+        [
+          "AGT-05",
+          3
+        ],
+        [
+          "AGT-07",
+          1
+        ],
+        [
+          "AGT-07",
+          2
+        ],
+        [
+          "AGT-01",
+          3
+        ],
+        [
+          "AGT-05",
+          4
+        ]
+      ],
+      "scores": [
+        0.4523524045944214,
+        0.4281560182571411,
+        0.41008031368255615,
+        0.40522491931915283,
+        0.38892579078674316
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 0.5,
+        "ndcg": 0.6309297535714575
+      },
+      "raw_support": [
+        true
+      ],
+      "support": [
+        true
+      ],
+      "latency_ms": 29.491399880498648,
+      "context_tokens": 738
+    },
+    {
+      "id": "DEV-006",
+      "ranked": [
+        "4144a92ea19434d242fa66e372ab9292bcf57a0eadae7eecb40580501af677b6",
+        "227bac36558fdf6874f871fddc8947e97b39fc6a888e4e2479ce54c8fa5f19ed",
+        "1944e93f6841e9d744e2750502626223fd3f2e2b1f17cdd1e6c87077384ac787",
+        "db5eb5be27e388a88cc9c10329449e0e73f8ce95fb7ea8c6cba4d51f459de07d",
+        "8673311fab806a01e7565d3f39f6b9e5ca6597d3adc9c913d710483747654f71"
+      ],
+      "ranking": [
+        [
+          "AGT-08",
+          2
+        ],
+        [
+          "AGT-09",
+          1
+        ],
+        [
+          "AGT-07",
+          1
+        ],
+        [
+          "AGT-09",
+          2
+        ],
+        [
+          "AGT-10",
+          1
+        ]
+      ],
+      "scores": [
+        0.5982153415679932,
+        0.41769295930862427,
+        0.41717642545700073,
+        0.4125126600265503,
+        0.40532076358795166
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true
+      ],
+      "support": [
+        true
+      ],
+      "latency_ms": 21.930400282144547,
+      "context_tokens": 574
+    },
+    {
+      "id": "DEV-007",
+      "ranked": [
+        "06c9c82eb4e2f0bb1bfad970e377bed88ae9ac3abb77019979bdeb152791c6ca",
+        "38b37b9eacab481296c7dcbddfc83a5ef392aabec8a7a604bd9d86410fdc994e",
+        "caa4ccb89622d8dd6a48e0c72b24612ecfc92b416a2a05852339b133cbc944c5",
+        "7f54f803ba234bb849e7836d4c14bb05fded782a2cd0db603d4e030288a096dd",
+        "ecc1cdaff67eb0c200d7a88825640bbcc6bdc7679ad1f17130bc4d832fe047b2"
+      ],
+      "ranking": [
+        [
+          "AGT-01",
+          2
+        ],
+        [
+          "AGT-01",
+          4
+        ],
+        [
+          "AGT-01",
+          2
+        ],
+        [
+          "AGT-08",
+          3
+        ],
+        [
+          "AGT-01",
+          4
+        ]
+      ],
+      "scores": [
+        0.2717505097389221,
+        0.25731706619262695,
+        0.22443783283233643,
+        0.19335561990737915,
+        0.1722431778907776
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true
+      ],
+      "support": [
+        true
+      ],
+      "latency_ms": 23.734099697321653,
+      "context_tokens": 707
+    },
+    {
+      "id": "DEV-008",
+      "ranked": [
+        "9c5bfd7046f54e50c36f3625983185c750c1e957bddd7d71fcb8096a5bfa31f2",
+        "7f54f803ba234bb849e7836d4c14bb05fded782a2cd0db603d4e030288a096dd",
+        "644f68b6f4a0d274ef7ce8565124f9411b3009f7d587154940f60f2876f241d3",
+        "36c108b2929f906132b9b4c1a01a32ac0f3a805efa5932ba61a9f285d940dd7c",
+        "c96544b4ccd7c4b70ff557503968aeed26a272ed69ec7ac6e2faad9eed2f45ae"
+      ],
+      "ranking": [
+        [
+          "AGT-02",
+          4
+        ],
+        [
+          "AGT-08",
+          3
+        ],
+        [
+          "AGT-04",
+          2
+        ],
+        [
+          "AGT-04",
+          2
+        ],
+        [
+          "AGT-05",
+          4
+        ]
+      ],
+      "scores": [
+        0.4094045162200928,
+        0.40204083919525146,
+        0.4015638828277588,
+        0.3987634778022766,
+        0.3789941072463989
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        false
+      ],
+      "support": [
+        false
+      ],
+      "latency_ms": 26.559799909591675,
+      "context_tokens": 732
+    },
+    {
+      "id": "DEV-009",
+      "ranked": [
+        "f3d8ecfe1091183db41f016cf02ee7dd7edee7aaf5c2f61b5b916665739367ed",
+        "a11dfecdf8d6b83f65ad1f852d5dbb35f3300c61d80a1666961486379c931289",
+        "4ebb064a446cae230c6e5cccad6ce07046e68fb585c704451592871146d2c1f4",
+        "70955ed914ae210e1cc7928c21c6e4cb1ec519cc4ccfc000d959db3dcc6cadb8",
+        "9c5bfd7046f54e50c36f3625983185c750c1e957bddd7d71fcb8096a5bfa31f2"
+      ],
+      "ranking": [
+        [
+          "AGT-03",
+          3
+        ],
+        [
+          "AGT-03",
+          4
+        ],
+        [
+          "AGT-03",
+          3
+        ],
+        [
+          "AGT-03",
+          4
+        ],
+        [
+          "AGT-02",
+          4
+        ]
+      ],
+      "scores": [
+        0.33919376134872437,
+        0.33534908294677734,
+        0.32988566160202026,
+        0.32025736570358276,
+        0.30687379837036133
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true,
+        true
+      ],
+      "support": [
+        true,
+        true
+      ],
+      "latency_ms": 26.825500186532736,
+      "context_tokens": 616
+    },
+    {
+      "id": "DEV-010",
+      "ranked": [
+        "c46d271728fe05b294782745479039219c26963c94a7a1d13bed593e1184b008",
+        "6cca8c8c18466e48e5aee9d1d8ec4489e0c4cb54013abe16bf90165d4015d93c",
+        "11fefd614d5c87e270e8076af3062502aff2bd642d0e3c0226bbd3c483a82c9b",
+        "644f68b6f4a0d274ef7ce8565124f9411b3009f7d587154940f60f2876f241d3",
+        "cbba69488238dfe5520444d1ab31a47ecb9e73adccf79bda19cda6e42252c4ac"
+      ],
+      "ranking": [
+        [
+          "AGT-04",
+          1
+        ],
+        [
+          "AGT-04",
+          1
+        ],
+        [
+          "AGT-10",
+          3
+        ],
+        [
+          "AGT-04",
+          2
+        ],
+        [
+          "AGT-02",
+          1
+        ]
+      ],
+      "scores": [
+        0.6177436113357544,
+        0.5741845369338989,
+        0.5725619196891785,
+        0.5156731605529785,
+        0.4735310673713684
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true,
+        true
+      ],
+      "support": [
+        true,
+        true
+      ],
+      "latency_ms": 28.33969984203577,
+      "context_tokens": 863
+    },
+    {
+      "id": "DEV-011",
+      "ranked": [
+        "2278871fc1ded377c7d6602a3d189857243e52d74a4cf8b668c7f1560bcdb980",
+        "09e9a51278b921eed2e0df987cd39689783276c27dfba46ff037e149d82d07f1",
+        "ecc1cdaff67eb0c200d7a88825640bbcc6bdc7679ad1f17130bc4d832fe047b2",
+        "caa4ccb89622d8dd6a48e0c72b24612ecfc92b416a2a05852339b133cbc944c5",
+        "147a1a607ce2ed430e5e851224bc26de49acc951996ea43890c16fde59c1350e"
+      ],
+      "ranking": [
+        [
+          "AGT-08",
+          1
+        ],
+        [
+          "AGT-07",
+          2
+        ],
+        [
+          "AGT-01",
+          4
+        ],
+        [
+          "AGT-01",
+          2
+        ],
+        [
+          "AGT-07",
+          2
+        ]
+      ],
+      "scores": [
+        0.33977770805358887,
+        0.31563472747802734,
+        0.28283971548080444,
+        0.23787957429885864,
+        0.22177749872207642
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 0.5,
+        "ndcg": 0.6309297535714575
+      },
+      "raw_support": [
+        true
+      ],
+      "support": [
+        true
+      ],
+      "latency_ms": 24.997300002723932,
+      "context_tokens": 831
+    },
+    {
+      "id": "DEV-012",
+      "ranked": [
+        "2278871fc1ded377c7d6602a3d189857243e52d74a4cf8b668c7f1560bcdb980",
+        "ecc1cdaff67eb0c200d7a88825640bbcc6bdc7679ad1f17130bc4d832fe047b2",
+        "38b37b9eacab481296c7dcbddfc83a5ef392aabec8a7a604bd9d86410fdc994e",
+        "7f54f803ba234bb849e7836d4c14bb05fded782a2cd0db603d4e030288a096dd",
+        "0fee37ad0707d429b3865764d8357b5934a35c8ed24132e5b06a0fe04f38a78a"
+      ],
+      "ranking": [
+        [
+          "AGT-08",
+          1
+        ],
+        [
+          "AGT-01",
+          4
+        ],
+        [
+          "AGT-01",
+          4
+        ],
+        [
+          "AGT-08",
+          3
+        ],
+        [
+          "AGT-08",
+          1
+        ]
+      ],
+      "scores": [
+        0.41018688678741455,
+        0.3788905143737793,
+        0.2691742777824402,
+        0.23921483755111694,
+        0.23187625408172607
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true
+      ],
+      "support": [
+        true
+      ],
+      "latency_ms": 24.09960003569722,
+      "context_tokens": 704
+    },
+    {
+      "id": "DEV-013",
+      "ranked": [
+        "cbba69488238dfe5520444d1ab31a47ecb9e73adccf79bda19cda6e42252c4ac",
+        "c1b641aa2db1e4db4b29b264ecd3bc10bbd57be88371a0ab2256838b36c5c747",
+        "c46d271728fe05b294782745479039219c26963c94a7a1d13bed593e1184b008",
+        "6cca8c8c18466e48e5aee9d1d8ec4489e0c4cb54013abe16bf90165d4015d93c",
+        "11fefd614d5c87e270e8076af3062502aff2bd642d0e3c0226bbd3c483a82c9b"
+      ],
+      "ranking": [
+        [
+          "AGT-02",
+          1
+        ],
+        [
+          "AGT-02",
+          1
+        ],
+        [
+          "AGT-04",
+          1
+        ],
+        [
+          "AGT-04",
+          1
+        ],
+        [
+          "AGT-10",
+          3
+        ]
+      ],
+      "scores": [
+        0.7248496413230896,
+        0.5499269962310791,
+        0.5116007924079895,
+        0.47846823930740356,
+        0.4567830562591553
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true,
+        true
+      ],
+      "support": [
+        true,
+        true
+      ],
+      "latency_ms": 28.263600077480078,
+      "context_tokens": 778
+    },
+    {
+      "id": "DEV-014",
+      "ranked": [
+        "52ab90a5420a36f174378b4f58de2055025dcef6417a4dbd0df21ac5b444b640",
+        "26b504a70d4014bc8ef09510b8fadf6ee3d66458b8cee5bc681ddd318cb5c50a",
+        "1a90185ffb70e2bb5cb2a20fa7b1dffc342aef957a0f6cd69286ac7c75894a30",
+        "a5579ac40f74bbaed7c501e30f7df73cb65bec962843c3e16f8f61a3b5b4bccb",
+        "0f4602b274730e4207dae9fc7280f4388a83373a463a89e14c5065a0fa4a2c3d"
+      ],
+      "ranking": [
+        [
+          "AGT-06",
+          1
+        ],
+        [
+          "AGT-06",
+          1
+        ],
+        [
+          "AGT-06",
+          3
+        ],
+        [
+          "AGT-06",
+          2
+        ],
+        [
+          "AGT-06",
+          2
+        ]
+      ],
+      "scores": [
+        0.7280163168907166,
+        0.6178737878799438,
+        0.5537452101707458,
+        0.5473846793174744,
+        0.512259304523468
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true,
+        true,
+        true
+      ],
+      "support": [
+        true,
+        true,
+        true
+      ],
+      "latency_ms": 29.114600270986557,
+      "context_tokens": 714
+    },
+    {
+      "id": "DEV-015",
+      "ranked": [
+        "1a90185ffb70e2bb5cb2a20fa7b1dffc342aef957a0f6cd69286ac7c75894a30",
+        "123326cb74254dbd415cdcda6545b05829ef465c2e125d62a8a6de952266ba42",
+        "c7dbb2e7444c674552f7385645bad0148820781d3b803995f953869455cc8c72",
+        "52ab90a5420a36f174378b4f58de2055025dcef6417a4dbd0df21ac5b444b640",
+        "1260982bb32b946ac13066d61a70836bcd8c5bde86cdf66ea866d138cbc9e25a"
+      ],
+      "ranking": [
+        [
+          "AGT-06",
+          3
+        ],
+        [
+          "AGT-06",
+          4
+        ],
+        [
+          "AGT-10",
+          3
+        ],
+        [
+          "AGT-06",
+          1
+        ],
+        [
+          "AGT-08",
+          2
+        ]
+      ],
+      "scores": [
+        0.5315384864807129,
+        0.49414288997650146,
+        0.44746625423431396,
+        0.4327790141105652,
+        0.40836650133132935
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 0.5,
+        "ndcg": 0.6309297535714575
+      },
+      "raw_support": [
+        true,
+        true
+      ],
+      "support": [
+        true,
+        true
+      ],
+      "latency_ms": 24.606300052255392,
+      "context_tokens": 755
+    },
+    {
+      "id": "DEV-016",
+      "ranked": [
+        "02ad525aa563e78b0839b9144995dad17c082373fc94154f312a9abd86ec4553",
+        "c1b641aa2db1e4db4b29b264ecd3bc10bbd57be88371a0ab2256838b36c5c747",
+        "445ee394016dd6e4be8a967e4a8b9e337969639c1a2f01301f3905c02be927b0",
+        "9e44c1e06ebe5eaad31113bf69db2887be10edd2a9a63b24be9b6e88d20a3191",
+        "9c5bfd7046f54e50c36f3625983185c750c1e957bddd7d71fcb8096a5bfa31f2"
+      ],
+      "ranking": [
+        [
+          "AGT-03",
+          1
+        ],
+        [
+          "AGT-02",
+          1
+        ],
+        [
+          "AGT-03",
+          1
+        ],
+        [
+          "AGT-03",
+          2
+        ],
+        [
+          "AGT-02",
+          4
+        ]
+      ],
+      "scores": [
+        0.5624368786811829,
+        0.4987144470214844,
+        0.4819633364677429,
+        0.47561705112457275,
+        0.4586089849472046
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true,
+        true
+      ],
+      "support": [
+        true,
+        true
+      ],
+      "latency_ms": 26.11429989337921,
+      "context_tokens": 529
+    },
+    {
+      "id": "DEV-017",
+      "ranked": [
+        "63dc7e6168d043a92c54fa47c8dcd61763e081c12cf79de1eade201ce48ab84d",
+        "bfdf6817b689f8022752a216bab69c1755e8c814570e66aa0ac0ea1dd8cce5d5",
+        "db5eb5be27e388a88cc9c10329449e0e73f8ce95fb7ea8c6cba4d51f459de07d",
+        "8673311fab806a01e7565d3f39f6b9e5ca6597d3adc9c913d710483747654f71",
+        "40bdbf5632144573eb3920dd9595a068da225a92c59d425ccd2d56c8db8096dc"
+      ],
+      "ranking": [
+        [
+          "AGT-10",
+          1
+        ],
+        [
+          "AGT-09",
+          2
+        ],
+        [
+          "AGT-09",
+          2
+        ],
+        [
+          "AGT-10",
+          1
+        ],
+        [
+          "AGT-09",
+          3
+        ]
+      ],
+      "scores": [
+        0.6536350846290588,
+        0.6171428561210632,
+        0.5523775815963745,
+        0.5440542697906494,
+        0.4841861128807068
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true,
+        true
+      ],
+      "support": [
+        true,
+        true
+      ],
+      "latency_ms": 29.304999858140945,
+      "context_tokens": 698
+    },
+    {
+      "id": "DEV-018",
+      "ranked": [
+        "70955ed914ae210e1cc7928c21c6e4cb1ec519cc4ccfc000d959db3dcc6cadb8",
+        "a33b6be7f192880740118019a348bc21ce4b45260cdc5ac7fa2b0b9f4652e233",
+        "9e44c1e06ebe5eaad31113bf69db2887be10edd2a9a63b24be9b6e88d20a3191",
+        "a5d51f7a27552183ce3fbc5e9a25251ffc3ea9f243d1dfb66493d267653dd4f7",
+        "d4d334c08694ebcc7f5391db96a09f4b2ed59c3e361580eff2465bdd75e47ba1"
+      ],
+      "ranking": [
+        [
+          "AGT-03",
+          4
+        ],
+        [
+          "AGT-05",
+          1
+        ],
+        [
+          "AGT-03",
+          2
+        ],
+        [
+          "AGT-03",
+          2
+        ],
+        [
+          "AGT-02",
+          2
+        ]
+      ],
+      "scores": [
+        0.5971423983573914,
+        0.5783237814903259,
+        0.5171263217926025,
+        0.4820043444633484,
+        0.44471675157546997
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.4,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "support": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "latency_ms": 27.28499984368682,
+      "context_tokens": 853
+    },
+    {
+      "id": "DEV-019",
+      "ranked": [
+        "227bac36558fdf6874f871fddc8947e97b39fc6a888e4e2479ce54c8fa5f19ed",
+        "1260982bb32b946ac13066d61a70836bcd8c5bde86cdf66ea866d138cbc9e25a",
+        "832aa9aa16c0596fdeb50691e03a31a9418f9b8f94e416da8e7da44b08605486",
+        "0d4ada5f73e842685b7a4242e894c45fc04bdb2e3ec9daf6c06414191fcce0d2",
+        "76369cbfae793345e941f7578882c3f0535d98208b8415239abf4c4c228e6f39"
+      ],
+      "ranking": [
+        [
+          "AGT-09",
+          1
+        ],
+        [
+          "AGT-08",
+          2
+        ],
+        [
+          "AGT-09",
+          1
+        ],
+        [
+          "AGT-04",
+          4
+        ],
+        [
+          "AGT-07",
+          3
+        ]
+      ],
+      "scores": [
+        0.5616116523742676,
+        0.5346909165382385,
+        0.5235389471054077,
+        0.43793320655822754,
+        0.4326850175857544
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.4,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true,
+        true
+      ],
+      "support": [
+        true,
+        true
+      ],
+      "latency_ms": 32.36099984496832,
+      "context_tokens": 598
+    },
+    {
+      "id": "DEV-020",
+      "ranked": [
+        "bfdf6817b689f8022752a216bab69c1755e8c814570e66aa0ac0ea1dd8cce5d5",
+        "db5eb5be27e388a88cc9c10329449e0e73f8ce95fb7ea8c6cba4d51f459de07d",
+        "cbba69488238dfe5520444d1ab31a47ecb9e73adccf79bda19cda6e42252c4ac",
+        "63dc7e6168d043a92c54fa47c8dcd61763e081c12cf79de1eade201ce48ab84d",
+        "2a15e5294219e52e9ab675d10e19ab85993bd9a9b0a66c91314a0c33ad81a2c5"
+      ],
+      "ranking": [
+        [
+          "AGT-09",
+          2
+        ],
+        [
+          "AGT-09",
+          2
+        ],
+        [
+          "AGT-02",
+          1
+        ],
+        [
+          "AGT-10",
+          1
+        ],
+        [
+          "AGT-02",
+          5
+        ]
+      ],
+      "scores": [
+        0.6368849277496338,
+        0.5766222476959229,
+        0.5064327716827393,
+        0.4866267442703247,
+        0.486136794090271
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.4,
+        "rr": 1.0,
+        "ndcg": 0.9197207891481876
+      },
+      "raw_support": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "support": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "latency_ms": 26.8174996599555,
+      "context_tokens": 826
+    },
+    {
+      "id": "DEV-021",
+      "ranked": [
+        "38b37b9eacab481296c7dcbddfc83a5ef392aabec8a7a604bd9d86410fdc994e",
+        "7f54f803ba234bb849e7836d4c14bb05fded782a2cd0db603d4e030288a096dd",
+        "ecc1cdaff67eb0c200d7a88825640bbcc6bdc7679ad1f17130bc4d832fe047b2",
+        "5ac771dabbb183be7d5f7796b0db685f40cde11f5b266a3e8973e4edbb36ea7b",
+        "caa4ccb89622d8dd6a48e0c72b24612ecfc92b416a2a05852339b133cbc944c5"
+      ],
+      "ranking": [
+        [
+          "AGT-01",
+          4
+        ],
+        [
+          "AGT-08",
+          3
+        ],
+        [
+          "AGT-01",
+          4
+        ],
+        [
+          "AGT-08",
+          3
+        ],
+        [
+          "AGT-01",
+          2
+        ]
+      ],
+      "scores": [
+        0.491360068321228,
+        0.4703347682952881,
+        0.37923717498779297,
+        0.36932671070098877,
+        0.3461628556251526
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.4,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true,
+        true
+      ],
+      "support": [
+        true,
+        true
+      ],
+      "latency_ms": 37.88350010290742,
+      "context_tokens": 708
+    },
+    {
+      "id": "DEV-022",
+      "ranked": [
+        "06c9c82eb4e2f0bb1bfad970e377bed88ae9ac3abb77019979bdeb152791c6ca",
+        "caa4ccb89622d8dd6a48e0c72b24612ecfc92b416a2a05852339b133cbc944c5",
+        "462cc72edabe262e60b2875a75289727bf9d94cae54dd7e8b7cf54916648760d",
+        "7f54f803ba234bb849e7836d4c14bb05fded782a2cd0db603d4e030288a096dd",
+        "5ac771dabbb183be7d5f7796b0db685f40cde11f5b266a3e8973e4edbb36ea7b"
+      ],
+      "ranking": [
+        [
+          "AGT-01",
+          2
+        ],
+        [
+          "AGT-01",
+          2
+        ],
+        [
+          "AGT-01",
+          5
+        ],
+        [
+          "AGT-08",
+          3
+        ],
+        [
+          "AGT-08",
+          3
+        ]
+      ],
+      "scores": [
+        0.6698399782180786,
+        0.6230118274688721,
+        0.60223788022995,
+        0.5186964273452759,
+        0.43942713737487793
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true
+      ],
+      "support": [
+        true
+      ],
+      "latency_ms": 24.76320043206215,
+      "context_tokens": 716
+    },
+    {
+      "id": "DEV-023",
+      "ranked": [
+        "36c108b2929f906132b9b4c1a01a32ac0f3a805efa5932ba61a9f285d940dd7c",
+        "644f68b6f4a0d274ef7ce8565124f9411b3009f7d587154940f60f2876f241d3",
+        "6cca8c8c18466e48e5aee9d1d8ec4489e0c4cb54013abe16bf90165d4015d93c",
+        "c3bac210d65b9371d3b6b8f729a6de6c5a505805ef36c2f6c1ab0a9a5fb1610c",
+        "78577f3fe6cb9f7aba053edc55f62486a4c1f103227fcbe0ed05a67eee3dcf04"
+      ],
+      "ranking": [
+        [
+          "AGT-04",
+          2
+        ],
+        [
+          "AGT-04",
+          2
+        ],
+        [
+          "AGT-04",
+          1
+        ],
+        [
+          "AGT-05",
+          4
+        ],
+        [
+          "AGT-05",
+          3
+        ]
+      ],
+      "scores": [
+        0.4919523000717163,
+        0.3886284828186035,
+        0.38266563415527344,
+        0.36387771368026733,
+        0.36165452003479004
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true
+      ],
+      "support": [
+        true
+      ],
+      "latency_ms": 22.518900223076344,
+      "context_tokens": 520
+    },
+    {
+      "id": "DEV-024",
+      "ranked": [
+        "1260982bb32b946ac13066d61a70836bcd8c5bde86cdf66ea866d138cbc9e25a",
+        "227bac36558fdf6874f871fddc8947e97b39fc6a888e4e2479ce54c8fa5f19ed",
+        "d07353d04e1e21753d6cb3de5d0de7b05c4156601bef8d6e69e903c11d999176",
+        "7f54f803ba234bb849e7836d4c14bb05fded782a2cd0db603d4e030288a096dd",
+        "a5d51f7a27552183ce3fbc5e9a25251ffc3ea9f243d1dfb66493d267653dd4f7"
+      ],
+      "ranking": [
+        [
+          "AGT-08",
+          2
+        ],
+        [
+          "AGT-09",
+          1
+        ],
+        [
+          "AGT-10",
+          2
+        ],
+        [
+          "AGT-08",
+          3
+        ],
+        [
+          "AGT-03",
+          2
+        ]
+      ],
+      "scores": [
+        0.31545090675354004,
+        0.29140257835388184,
+        0.2908823490142822,
+        0.2829793095588684,
+        0.27702832221984863
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 0.5,
+        "ndcg": 0.6309297535714575
+      },
+      "raw_support": [
+        true
+      ],
+      "support": [
+        true
+      ],
+      "latency_ms": 25.479800067842007,
+      "context_tokens": 713
+    },
+    {
+      "id": "DEV-025",
+      "ranked": [
+        "f35c42cd9de205e2808d7cc51e0f1cc0c39bbf66202c0f160dbcb4b146286b67",
+        "cbba69488238dfe5520444d1ab31a47ecb9e73adccf79bda19cda6e42252c4ac",
+        "c46d271728fe05b294782745479039219c26963c94a7a1d13bed593e1184b008",
+        "02ad525aa563e78b0839b9144995dad17c082373fc94154f312a9abd86ec4553",
+        "6cca8c8c18466e48e5aee9d1d8ec4489e0c4cb54013abe16bf90165d4015d93c"
+      ],
+      "ranking": [
+        [
+          "AGT-05",
+          2
+        ],
+        [
+          "AGT-02",
+          1
+        ],
+        [
+          "AGT-04",
+          1
+        ],
+        [
+          "AGT-03",
+          1
+        ],
+        [
+          "AGT-04",
+          1
+        ]
+      ],
+      "scores": [
+        0.37690722942352295,
+        0.3667159080505371,
+        0.3641599416732788,
+        0.362778902053833,
+        0.3530203104019165
+      ],
+      "metrics": null,
+      "raw_support": [],
+      "support": [],
+      "latency_ms": 29.491900000721216,
+      "context_tokens": 863
+    },
+    {
+      "id": "DEV-026",
+      "ranked": [
+        "0f4602b274730e4207dae9fc7280f4388a83373a463a89e14c5065a0fa4a2c3d",
+        "1894a90819f21843ab6cd590eaa62c356fde7fca22501e17d221221aa922d213",
+        "61ed694ef27d78f4e7ec54bedba01ef4c7668ba020d1d06bf547d4d21cc876d3",
+        "a5579ac40f74bbaed7c501e30f7df73cb65bec962843c3e16f8f61a3b5b4bccb",
+        "cbba69488238dfe5520444d1ab31a47ecb9e73adccf79bda19cda6e42252c4ac"
+      ],
+      "ranking": [
+        [
+          "AGT-06",
+          2
+        ],
+        [
+          "AGT-02",
+          5
+        ],
+        [
+          "AGT-02",
+          3
+        ],
+        [
+          "AGT-06",
+          2
+        ],
+        [
+          "AGT-02",
+          1
+        ]
+      ],
+      "scores": [
+        0.47888362407684326,
+        0.4491753578186035,
+        0.43903279304504395,
+        0.43725651502609253,
+        0.4361504316329956
+      ],
+      "metrics": null,
+      "raw_support": [],
+      "support": [],
+      "latency_ms": 24.018699768930674,
+      "context_tokens": 738
+    },
+    {
+      "id": "DEV-027",
+      "ranked": [
+        "0dd7dbc1785623c90aa0563df87464eb347f7b8e2bdce3e829dcca913d8f2102",
+        "fda24dc891efa38e4ea503f50e5fc2ce96f6bc9a91732792b1528b7cf3812b09",
+        "11fefd614d5c87e270e8076af3062502aff2bd642d0e3c0226bbd3c483a82c9b",
+        "c46d271728fe05b294782745479039219c26963c94a7a1d13bed593e1184b008",
+        "bb57c00d669d2832c493b75d3c351d011af616e088e94e55d369e13a1af94b23"
+      ],
+      "ranking": [
+        [
+          "AGT-01",
+          1
+        ],
+        [
+          "AGT-04",
+          3
+        ],
+        [
+          "AGT-10",
+          3
+        ],
+        [
+          "AGT-04",
+          1
+        ],
+        [
+          "AGT-07",
+          3
+        ]
+      ],
+      "scores": [
+        0.3408581018447876,
+        0.33603841066360474,
+        0.33483898639678955,
+        0.3216400742530823,
+        0.28816044330596924
+      ],
+      "metrics": null,
+      "raw_support": [],
+      "support": [],
+      "latency_ms": 23.35879998281598,
+      "context_tokens": 960
+    },
+    {
+      "id": "DEV-028",
+      "ranked": [
+        "401df899fc46ed2d4b787ca36c49abd60de7424135357e12d87b410e3d37b91d",
+        "61ed694ef27d78f4e7ec54bedba01ef4c7668ba020d1d06bf547d4d21cc876d3",
+        "efaf91bb65360a576c98caad32a7af461b8ba2f3a3f21637661b393fdb711e3b",
+        "123326cb74254dbd415cdcda6545b05829ef465c2e125d62a8a6de952266ba42",
+        "24274f05d8dbba6aa1c01447f1ec97d42dabbf0906a27cfc84ce70dc40ca5be3"
+      ],
+      "ranking": [
+        [
+          "AGT-02",
+          3
+        ],
+        [
+          "AGT-02",
+          3
+        ],
+        [
+          "AGT-02",
+          2
+        ],
+        [
+          "AGT-06",
+          4
+        ],
+        [
+          "AGT-06",
+          4
+        ]
+      ],
+      "scores": [
+        0.598499059677124,
+        0.5924196839332581,
+        0.4564272165298462,
+        0.4423455595970154,
+        0.42130380868911743
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true
+      ],
+      "support": [
+        true
+      ],
+      "latency_ms": 22.537299897521734,
+      "context_tokens": 597
+    },
+    {
+      "id": "DEV-029",
+      "ranked": [
+        "2a15e5294219e52e9ab675d10e19ab85993bd9a9b0a66c91314a0c33ad81a2c5",
+        "f35c42cd9de205e2808d7cc51e0f1cc0c39bbf66202c0f160dbcb4b146286b67",
+        "ba6169708ec683d6923be7d502dc7593e727c7e528180409d6d810014aa94db3",
+        "cbba69488238dfe5520444d1ab31a47ecb9e73adccf79bda19cda6e42252c4ac",
+        "a11dfecdf8d6b83f65ad1f852d5dbb35f3300c61d80a1666961486379c931289"
+      ],
+      "ranking": [
+        [
+          "AGT-02",
+          5
+        ],
+        [
+          "AGT-05",
+          2
+        ],
+        [
+          "AGT-05",
+          3
+        ],
+        [
+          "AGT-02",
+          1
+        ],
+        [
+          "AGT-03",
+          4
+        ]
+      ],
+      "scores": [
+        0.4525913596153259,
+        0.42448294162750244,
+        0.382376492023468,
+        0.3800547122955322,
+        0.35684722661972046
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 0.5,
+        "ndcg": 0.6309297535714575
+      },
+      "raw_support": [
+        true
+      ],
+      "support": [
+        true
+      ],
+      "latency_ms": 21.145400125533342,
+      "context_tokens": 829
+    },
+    {
+      "id": "DEV-030",
+      "ranked": [
+        "78577f3fe6cb9f7aba053edc55f62486a4c1f103227fcbe0ed05a67eee3dcf04",
+        "ba6169708ec683d6923be7d502dc7593e727c7e528180409d6d810014aa94db3",
+        "2a15e5294219e52e9ab675d10e19ab85993bd9a9b0a66c91314a0c33ad81a2c5",
+        "c1b641aa2db1e4db4b29b264ecd3bc10bbd57be88371a0ab2256838b36c5c747",
+        "9c5bfd7046f54e50c36f3625983185c750c1e957bddd7d71fcb8096a5bfa31f2"
+      ],
+      "ranking": [
+        [
+          "AGT-05",
+          3
+        ],
+        [
+          "AGT-05",
+          3
+        ],
+        [
+          "AGT-02",
+          5
+        ],
+        [
+          "AGT-02",
+          1
+        ],
+        [
+          "AGT-02",
+          4
+        ]
+      ],
+      "scores": [
+        0.6054431200027466,
+        0.516812264919281,
+        0.5134605765342712,
+        0.4780691862106323,
+        0.45935308933258057
+      ],
+      "metrics": {
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "raw_support": [
+        true,
+        true
+      ],
+      "support": [
+        true,
+        true
+      ],
+      "latency_ms": 29.86579993739724,
+      "context_tokens": 660
+    }
+  ]
+}
