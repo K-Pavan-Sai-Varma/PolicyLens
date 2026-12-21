@@ -96,3 +96,9 @@ Holding MiniLM-L6 at 192 tokens and zero overlap tests whether coherent units ke
 Recursive and sentence tied on MRR .9444 and nDCG .9590 but scored 24 and 23 complete respectively. Section reached 24 with 634 mean context tokens. Semantic reached 26 with 639, missing DEV-008. Its 12.18 s split time alone exceeded the control's 5.12 s total build. These development differences are small counts.
 
 Parent tests whether context assembly can recover split support. It reuses the exact control ranking, expands each unique selected page once to its entire numbered section without embedding parents or backfilling ranks, and reaches 27 complete only after expansion. Raw coverage stays 22. Because the template has one section per page, full page recall guarantees this outcome. Mean context rose to 996 tokens. Do not present it as improved retrieval.
+
+## EX-005 encoder comparison
+
+Test whether a different representation improves evidence ranking on identical inputs. The pinned [models](scripts/prepare_phase5.py) limit all-MiniLM-L6-v2 to 256, all-MiniLM-L12-v2 to 128 and BAAI/bge-small-en-v1.5 to 512 tokens. Use fixed 128 with no overlap and verify identical chunk IDs across smaller, l12 and bge. Include the BGE query instruction only for BGE. This measures each encoder with its preprocessing. Reusing 192 for L12 would invalidate the comparison.
+
+L6, L12 and BGE respectively recovered 23, 23 and 24 complete. Median latency was 33.4, 72.6 and 81.5 ms. L12 lost one page (30/31 page requirements, .9815 macro recall). BGE did not improve on L6's 41/45 excerpt total. Neither alternative improved MRR or nDCG over L6 at this cap. Check BGE at the larger successful L6 budget before selection. Do not extend beyond 256 without a demonstrated need for larger contexts.

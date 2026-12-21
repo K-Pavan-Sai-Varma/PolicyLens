@@ -125,3 +125,9 @@ Which missed excerpts remove a decision-changing condition? Which answers fail d
 **Diagnosed baseline misses.** All five cases reproduced the original Top-5 IDs using exhaustive cosine scores. Four missing chunks ranked sixth and one seventh. DEV-008 had an intact but lower-ranked table row. DEV-016 and DEV-020 split a required quote at the 192-token boundary. DEV-010 and DEV-018 stranded notes separately from the main rule. The [diagnostic](experiments/results/phase5/diagnosis.json) shows ordering and cut points, not why an encoder assigns a particular score. No evidence of silent truncation was found.
 
 **Interview lesson.** Verify measurement invariants before ranking alternatives. A formatting error can look like a retrieval miss. Score page hits, complete source spans and answer correctness independently.
+
+### Phase 5 — When a model comparison also changes the input
+
+**Resolved design problem.** The pinned all-MiniLM-L12-v2 Sentence Transformer limits input to 128 tokens. Reusing the baseline's 192-token cap could truncate evidence. [CPU runner](scripts/run_phase5.py) checks each model's actual sequence and tokenizer limits, including special tokens, and rejects overlength inputs before embedding. Compare 93 identical chunk IDs at 128 tokens. BGE alone receives its retrieval instruction on queries. L6 and L12 recovered 23/27 complete, BGE 24/27. L12 missed one required page even with Hit@5 of 100%. The relevant question retained another matching page. Hit rate cannot certify multi-page coverage.
+
+**Attribution lesson.** Parent expansion made every required quote available because a whole section equals one page here. [Rank checks](scripts/verify_phase4.py) and direct comparison of the 30 child rankings show unchanged retrieval. The extra evidence comes from fetching more text. Report raw and expanded scores separately, especially for templates where section boundaries and page breaks coincide.
