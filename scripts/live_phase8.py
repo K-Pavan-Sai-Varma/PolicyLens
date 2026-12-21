@@ -10,7 +10,7 @@ import uuid
 from dotenv import dotenv_values
 from app.baseline.generation import CONFIG, Generator, ROOT, today, fingerprint, PROMPT
 from app.phase5.scoring import require
-from scripts.control_phase8 import contexts, manifest, OUT, RUN_HASH
+from scripts.control_phase8 import contexts, capture, manifest, OUT, RUN_HASH
 from scripts.run_phase6 import Cpu, dense, build, pages
 
 CACHE = ROOT/".cache/phase8"
@@ -65,6 +65,16 @@ def searcher():
     return lambda question:[dict(id=k,**items[k]) for k,_ in dense(question,enc,db)[:20][:4]]
 
 
+def reserve_tokens(row,hits):
+    # Conservative byte allowance for these text inputs, plus template and completion headroom.
+    return len((PROMPT+capture(row,hits)).encode("utf8"))+256+CONFIG["max_output"]
+
+
+def valid_limits(headers):
+    return (headers.get("x-ratelimit-limit-requests")=="100" and
+            headers.get("x-ratelimit-limit-tokens")=="8000")
+
+
 def run(day,requests,tokens):
     require(day==today(),"Current free plan confirmation required")
     plan = manifest()
@@ -78,7 +88,7 @@ def run(day,requests,tokens):
     remaining = MAX_CALLS-len(done)
     if not remaining:
         return
-    require(requests>=remaining and tokens>=remaining*2000,"Insufficient verified headroom")
+    require(remaining<=requests<=100 and remaining*2000<=tokens<=200000,"Insufficient verified headroom")
     gen = Control(day)
     search = searcher()
     for row,expected in contexts():
@@ -87,7 +97,8 @@ def run(day,requests,tokens):
             continue
         gen.ident = ident
         gen.quota = {}
-        if requests<=0 or tokens<2000 or day!=today():
+        need = reserve_tokens(row,expected)
+        if requests<=0 or min(tokens,8000)<need or day!=today():
             break
         start = time.perf_counter()
         hits = search(row["question"])
@@ -108,13 +119,16 @@ def run(day,requests,tokens):
         print(ident,result["status"],result.get("error"),flush=True)
         if result.get("error") not in (None,"invalid_response") or "input_tokens" not in result:
             break
+        if not valid_limits(gen.quota):
+            print("Limits changed or unavailable",flush=True)
+            break
         requests = min(requests-1,int(gen.quota.get("x-ratelimit-remaining-requests",0)))
         tokens -= result["input_tokens"]+result["output_tokens"]
         if requests<=0 or tokens<2000 or len(done)==MAX_CALLS:
             break
-        if int(gen.quota.get("x-ratelimit-remaining-tokens",0))<2000:
-            break
-        time.sleep(62)
+        minute = int(gen.quota.get("x-ratelimit-remaining-tokens",0))
+        # 62 seconds already covers a whole minute. Add a second window under pressure.
+        time.sleep(62 if minute>=2000 else 124)
 
 
 if __name__ == "__main__":

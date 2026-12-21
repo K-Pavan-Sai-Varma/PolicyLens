@@ -38,3 +38,9 @@ class ControlTests(unittest.TestCase):
             with closing(sqlite3.connect(path)) as conn, conn:
                 self.assertEqual(conn.execute("SELECT count(*) FROM calls").fetchone()[0],60)
                 self.assertEqual(conn.execute("SELECT count(*) FROM calls WHERE provider='old'").fetchone()[0],30)
+    def test_headroom(self):
+        from scripts.live_phase8 import valid_limits,reserve_tokens
+        self.assertFalse(valid_limits({}))
+        sizes = [reserve_tokens(r,h) for r,h in contexts()]
+        self.assertLess(max(sizes),8000)
+        self.assertLess(sum(sizes),200000)
