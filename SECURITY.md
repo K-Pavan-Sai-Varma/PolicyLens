@@ -1,0 +1,12 @@
+# Threat model and zero-budget controls | Planned
+
+|Boundary and risk|Control and verification|
+|---|---|
+|Question or PDF tries to change instructions|Separate untrusted fields from instructions. No tools or secrets in context. Test direct and indirect injection.|
+|Generated claims or links mislead|Validate schema and references against supplied spans. Build links server-side. Review entailment separately because valid IDs can support unrelated claims.|
+|File handler exposes private files|Manifest-only ID/version lookup, canonical path containment including symlinks, PDF type and page checks. Reject traversal and unknown versions.|
+|Session or logging leaks data|Use synthetic content only. Keep opaque session handles private, bound history, expire state, restrict CORS, redact logs and keep debug excerpts local and off by default.|
+|Provider receives excess data or costs accrue|Send minimal evidence, keep keys in environment, confirm free model and remaining allowance, enforce shared daily request/token caps before calls. Stop on exhaustion.|
+|Slow or repeated requests exhaust CPU|Limit sizes, concurrency and rates. Set timeouts, bound transient retries within budget, respect retry-after and checkpoint evaluation progress.|
+
+No real HR data is authorized. Residual risks include prompt manipulation, inaccurate reasoning, external retention, quota changes and viewer differences. Block release on credential leakage, arbitrary file access or unsupported paid use.

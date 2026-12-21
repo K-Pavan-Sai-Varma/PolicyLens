@@ -1,0 +1,6 @@
+# Open items
+
+- Python launcher reported no registered interpreters. Use the verified python command. Future Windows CPU wheel availability remains untested.
+- No remote configured. Verify repository ownership and destination before pushing.
+- Resolve PDF renderer, licensing, hardware budget, quality targets, provider models and quotas at their respective gates. Free hosting and persistent storage remain unverified.
+- The sandbox created Git metadata under a different account. If Git reports dubious ownership, verify this checkout and use git -c safe.directory=D:/PolicyLens status for a single command.

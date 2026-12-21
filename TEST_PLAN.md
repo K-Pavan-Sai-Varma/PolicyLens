@@ -1,0 +1,13 @@
+# Verification plan
+
+|Scope|Fixture and expected result|
+|---|---|
+|F1|Compare multi-page table and exception with manually verified cells and spans. Corrupt input prevents promotion.|
+|F2|Use deterministic vectors and known ranks. Check tokenizer boundaries, stable IDs, duplicate suppression, cache invalidation, fusion ties and reranker ordering.|
+|F3|Mock valid and invented references. Verify exact PDF version, page, excerpt and download. Reject invented pages and URLs.|
+|F4|Exercise every status, category change, expired session and two concurrent callers. No cross-session facts.|
+|F5|Mock malformed responses, timeouts and quota exhaustion. Assert bounded calls, sanitized errors and zero paid fallback.|
+|F6|Hand-compute metric fixtures including no hits. Resume an interrupted run and verify unique result rows.|
+|N1–N5|Check CPU-only startup, resource report, clean lock replay, oversize requests, traversal, injection, redaction, CORS and viewer fallback.|
+
+Maintain 10–15 separate adversarial scenarios. Run Pytest unit and integration tests offline with fake providers. Add Ruff lint and format checks, secret checks and least-privilege GitHub Actions on free Ubuntu runners when code starts. Require actual green runs before claiming CI readiness. Block release on failed mandatory tests. Record reproduction, cause, fix and regression result for each defect.

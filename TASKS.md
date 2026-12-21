@@ -1,0 +1,14 @@
+# Approval checklist
+
+Stop at each gate for owner review. Only Phase 0 is authorized.
+
+- [ ] M1 · Phase 0 · Review environment, requirements, designs, risks, security and measurement plans.
+- [ ] M2 · Phases 1–2 · Validate ten fictional PDFs, editable sources, cross-references, frozen 30/20 split and separate security suite.
+- [ ] M3 · Phases 3–4 · Pass extraction checks and reproduce indexed dense baseline with measured quality and cost.
+- [ ] M4 · Phases 5–7 · Review controlled chunking, encoder, retrieval and reranking comparisons with latency and memory.
+- [ ] M5 · Phases 8–10 · Review frozen held-out results, failure analysis, safe citations, backend tests and verified CI.
+- [ ] M6 · Phase 11 · Validate chat, clarification, errors and source navigation after explicit frontend approval.
+- [ ] M7 · Phase 12 · Verify free deployment, limits and smoke tests or report hosting blocker.
+- [ ] M8 · Phase 13 · Audit portfolio claims, diagrams and reproducibility against actual results.
+
+For each change inspect status and diff, run applicable checks, review secrets, stage explicit paths, review staged diff and commit conventionally. Push only approved work to a verified remote.
