@@ -197,3 +197,62 @@ At K=5 vary only k1 (.6, 2) or b (0, .4, 1). None exceeded 24 complete. Sparse2 
 | weight2-4 | 1.0000 | 1.0000 | 0.2870 | 0.9383 | 0.9535 | 31 | 44 | 26 | 962.47/960.0/1005 | 37.201/50.199 | 010 |
 | fusion-b2 | 1.0000 | 1.0000 | 0.2296 | 0.9537 | 0.9646 | 31 | 44 | 26 | 1202.2/1198.0/1255 | 37.166/48.288 | 010 |
 | fusion-b2-4 | 1.0000 | 1.0000 | 0.2870 | 0.9537 | 0.9646 | 31 | 44 | 26 | 962.43/960.0/1008 | 37.167/48.29 | 010 |
+
+## EX-007 — CPU cross-encoder ablation
+
+**Question.** Can joint scoring improve the first few ranks or allow three chunks without losing required evidence at an acceptable CPU cost? Use the frozen 30 development records only. The reference is Phase 6 dense depth 20, final four. Leave the application and previous experiments unchanged.
+
+[Plan](experiments/configs/phase7.json) · [Raw measurements](experiments/results/phase7/run.json) · [Scored queries and categories](experiments/results/phase7/comparison.json) · [Quality](experiments/results/phase7/quality.svg) · [Cost](experiments/results/phase7/cost.svg)
+
+**Inputs.** Windows CPU, Python 3.13.5, two Torch threads, single-threaded HNSW. Reuse [locked packages](requirements-baseline.lock), Sentence Transformers 5.2.3, Transformers 4.57.6, torch 2.10.0 and Chroma 1.5.5. Fixed 256 tokens including headings and special tokens, zero overlap, atomic table rows, normalized all-MiniLM-L6-v2 and persistent cosine search over 44 chunks. Each index is built in a fresh ignored directory. The raw run pins code, model hashes, dependency lock, snapshot, development release, machine, keys and Phase 6 source digest. Integer ranks reference the shared zero-based key array. Resolve citation metadata via the matching [Phase 6 metadata array](experiments/results/phase6/search.json).
+
+**Model check.** Hugging Face resolved the requested ms-marco-MiniLM-L-6-v2 alias to [cross-encoder/ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/233902d25c440f23af6f7d6e94d2946bac0bee0a). Public, ungated Apache-2.0 assets, 90,870,598-byte safetensors. The config's original name mentions L12. Loaded architecture verification showed six layers, one output and a 512-token pair limit. [Preparation](scripts/prepare_phase7.py) checks all six cached files. Inference is local with remote code disabled. No new packages, provider calls, GPU or paid services.
+
+**Controls.** For each question retrieve once, check its first 20 positions, and use identical candidate prefixes of 5, 10 or 20 for bypass and cross-encoder (CE). Recompute logits independently by depth in batches of eight, rotating depth order with query index. No calibration, cutoffs, fusion or question-specific rules. Higher logit wins, then ascending chunk hash. Final K is a prefix of each ordering. No K=8 for depth 5. Depth affects the reranking workload, not the database query on this small corpus. Each candidate pool receives its own full-depth evidence score.
+
+**Definitions.** Reuse the [corrected evaluator](app/phase5/scoring.py) and Phase 6 rank metrics. First occurrence of each required page gains credit, duplicates still consume slots. Macro-average over 27 evidence-bearing questions, including two ambiguous cases, with 31 required page matches. A complete case needs all labeled excerpts, including any split span. Count 45 excerpts in total. The three unsupported prompts contribute to timing and context only. Context counts selected encoder tokens with headings and special tokens. No answer or abstention inference follows.
+
+**Timing boundary.** Warm search includes query encoding, collection count, full cosine query and stable sorting. CE includes pair construction, token checks, inference and sorting. Total is paired search plus either CE or measured bypass for the same question. Final slicing, offline scoring, disk output and generation are excluded. Different final K values reuse ordering times. Wall clocks use perf_counter, CPU uses process_time including worker threads. Report means for coarse Windows CPU accounting, which can exceed wall time. Peak memory is cumulative process working set, not isolated model size. P95 uses nearest rank. The first reranking call uses five pairs and is excluded from the 30 timed questions.
+
+**Decision.** Retain dense 20/4 without CE. All three candidate pools held 45/45 excerpts for 27/27 judged questions. At four results every CE variant lost the second pay-policy passage. CE 5/5 recovered everything by keeping the entire pool, with better MRR (.9753) and nDCG (.9785) than dense-4, but used 1,178.17 rather than 938.03 tokens and a median 490.15 ms. Both deeper eight-result variants restored all support with more than 1,860 mean tokens. No three-result option achieved full coverage.
+
+**Failure analysis.** At four, dense and CE completed 6/6 direct, 5/5 eligibility, 4/4 multi-document, 3/3 exception, 2/2 ambiguous and 1/1 version cases. Paraphrased questions fell from 6/6 to 5/6. For DEV-010, AGT-04.1 ordinal 0 stayed first. Its second piece moved from third to fifth at depth 5 and seventh at 10 and 20. Both pieces occurred in every candidate pool. The score ordering plus cutoff explains the omission. Why the model assigned those scores is unknown. DEV-008 attendance moved from third to fourth at depths 10 and 20 and disappeared at K=3. At K=3 all CE depths recovered the missing leave evidence for DEV-020 by moving the second supporting chunk from fourth to second. DEV-015 eligibility improved from second to first, DEV-024 exception from third to first. DEV-030 retained both version excerpts in rank one. One version example cannot establish general robustness. No live generation was evaluated.
+
+**Truncation and cost.** A pre-forward check compared actual unpadded input IDs with complete query/chunk encodings, including special tokens. All 1,050 timed pairs matched (150 + 300 + 600), range 24–290 tokens and p95 282. The CPU smoke check accepted 512 tokens and a mocked 513-token input was rejected before inference. Combined process peak rose from 573.55 MiB after dense timing to 651.58 MiB with CE. A single process cannot attribute the full difference to model weights. Warm search median/p95 was 22.30/32.10 ms across the 30 paired experiments. CE alone at depths 5, 10 and 20 had median/p95 of 465.28/641.07, 935.77/1,139.36 and 1,845.14/2,114.13 ms respectively. Mean stage CPU times were 935.42, 1,898.96 and 3,718.75 ms. Median totals use paired sums rather than sums of medians.
+
+**Latency investigation.** The earlier 27.95 ms (rounded 28) and 36.71 ms came from different runs. The Phase 5 path requests five neighbors and assembles their text and metadata. The Phase 6 path counts and fetches the entire small collection then sorts ties deterministically. Compare those operations in the same process on one fresh index, alternating which runs first each round. This isolates path differences approximately. The historical timers also differed slightly in local bookkeeping and the Phase 6 timing included a small selection step. Earlier Phase 5 integrity replay measured 27.62 ms.
+
+| Measurement | Five-neighbor path | Full collection path |
+|---|---:|---:|
+| Warm round medians, ms | 17.53, 17.78, 17.34, 16.85 | 18.67, 18.78, 19.05, 17.94 |
+| Pooled median / p95, 120 per path | 17.47 / 25.21 | 18.66 / 26.52 |
+| First query after build, full path first | 19.03 ms | 17.50 ms |
+
+The full path took longer in 92/120 pairs. Median paired difference +1.22 ms, mean +1.20 ms, range −7.15 to +10.43 ms. This does not reproduce the full historical gap. Separate warm timings during CE trials were higher again. No attribution to scheduling, cache state or hardware variation can be established. Startup from entry to run() through local index readiness was 15.17 s including 9.80 s for encoder construction and weight verification. CE loading added 367.46 ms after existing libraries had loaded, followed by a 472.48 ms first five-pair call. Downloads, interpreter launch and forced cold disk cache are outside this measurement. Historical results remain separate.
+
+**Per-setting measurements.** Depth/K. H, R and P are page hit, recall and precision. Complete out of 27 and excerpts out of 45. Context is mean/p95. Total is median/p95 wall ms. CPU is mean process ms per query. Missing cases use development suffixes.
+
+| Setting | H | R | P | MRR | nDCG | Complete | Excerpts | Context | Total | CPU | Misses |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Dense 5/3 | 1.0000 | 0.9815 | 0.3704 | 0.9321 | 0.9320 | 26 | 43 | 709.93/748 | 22.3/32.11 | 43.75 | 020 |
+| CE 5/3 | 1.0000 | 1.0000 | 0.3827 | 0.9753 | 0.9785 | 26 | 44 | 719.43/749 | 490.15/667.17 | 979.17 | 010 |
+| Dense 5/4 | 1.0000 | 1.0000 | 0.2870 | 0.9321 | 0.9418 | 27 | 45 | 938.03/997 | 22.3/32.11 | 43.75 | - |
+| CE 5/4 | 1.0000 | 1.0000 | 0.2870 | 0.9753 | 0.9785 | 26 | 44 | 953.2/998 | 490.15/667.17 | 979.17 | 010 |
+| Dense 5/5 | 1.0000 | 1.0000 | 0.2296 | 0.9321 | 0.9418 | 27 | 45 | 1178.17/1242 | 22.3/32.11 | 43.75 | - |
+| CE 5/5 | 1.0000 | 1.0000 | 0.2296 | 0.9753 | 0.9785 | 27 | 45 | 1178.17/1242 | 490.15/667.17 | 979.17 | - |
+| Dense 10/3 | 1.0000 | 0.9815 | 0.3704 | 0.9321 | 0.9320 | 26 | 43 | 709.93/748 | 22.31/32.11 | 43.75 | 020 |
+| CE 10/3 | 0.9630 | 0.9630 | 0.3704 | 0.9630 | 0.9600 | 25 | 43 | 716/749 | 958.5/1167.32 | 1942.71 | 008, 010 |
+| Dense 10/4 | 1.0000 | 1.0000 | 0.2870 | 0.9321 | 0.9418 | 27 | 45 | 938.03/997 | 22.31/32.11 | 43.75 | - |
+| CE 10/4 | 1.0000 | 1.0000 | 0.2870 | 0.9722 | 0.9759 | 26 | 44 | 952.17/1000 | 958.5/1167.32 | 1942.71 | 010 |
+| Dense 10/5 | 1.0000 | 1.0000 | 0.2296 | 0.9321 | 0.9418 | 27 | 45 | 1178.17/1242 | 22.31/32.11 | 43.75 | - |
+| CE 10/5 | 1.0000 | 1.0000 | 0.2296 | 0.9722 | 0.9759 | 26 | 44 | 1182.93/1238 | 958.5/1167.32 | 1942.71 | 010 |
+| Dense 10/8 | 1.0000 | 1.0000 | 0.1435 | 0.9321 | 0.9418 | 27 | 45 | 1856.37/1955 | 22.31/32.11 | 43.75 | - |
+| CE 10/8 | 1.0000 | 1.0000 | 0.1435 | 0.9722 | 0.9759 | 27 | 45 | 1865.37/1955 | 958.5/1167.32 | 1942.71 | - |
+| Dense 20/3 | 1.0000 | 0.9815 | 0.3704 | 0.9321 | 0.9320 | 26 | 43 | 709.93/748 | 22.31/32.12 | 43.75 | 020 |
+| CE 20/3 | 0.9630 | 0.9630 | 0.3704 | 0.9630 | 0.9600 | 25 | 43 | 716.63/752 | 1867.11/2137.25 | 3762.5 | 008, 010 |
+| Dense 20/4 | 1.0000 | 1.0000 | 0.2870 | 0.9321 | 0.9418 | 27 | 45 | 938.03/997 | 22.31/32.12 | 43.75 | - |
+| CE 20/4 | 1.0000 | 1.0000 | 0.2870 | 0.9722 | 0.9759 | 26 | 44 | 954.33/994 | 1867.11/2137.25 | 3762.5 | 010 |
+| Dense 20/5 | 1.0000 | 1.0000 | 0.2296 | 0.9321 | 0.9418 | 27 | 45 | 1178.17/1242 | 22.31/32.12 | 43.75 | - |
+| CE 20/5 | 1.0000 | 1.0000 | 0.2296 | 0.9722 | 0.9759 | 26 | 44 | 1178.07/1238 | 1867.11/2137.25 | 3762.5 | 010 |
+| Dense 20/8 | 1.0000 | 1.0000 | 0.1435 | 0.9321 | 0.9418 | 27 | 45 | 1856.37/1955 | 22.31/32.12 | 43.75 | - |
+| CE 20/8 | 1.0000 | 1.0000 | 0.1435 | 0.9722 | 0.9759 | 27 | 45 | 1861.33/1965 | 1867.11/2137.25 | 3762.5 | - |

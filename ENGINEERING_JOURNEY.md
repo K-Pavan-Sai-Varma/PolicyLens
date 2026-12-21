@@ -26,6 +26,9 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 6 | [Precision and context efficiency](#precision-and-context-efficiency) | Resolved |
 | 6 | [Sparse and fused ranking regressions](#sparse-and-fused-ranking-regressions) | Rejected approach |
 | 6 | [When metadata can safely narrow retrieval](#when-metadata-can-safely-narrow-retrieval) | Unresolved |
+| 7 | [Checking joint inputs for truncation](#checking-joint-inputs-for-truncation) | Resolved |
+| 7 | [Higher ranking scores with missing evidence](#higher-ranking-scores-with-missing-evidence) | Rejected approach |
+| 7 | [Separating startup from search latency](#separating-startup-from-search-latency) | Partially resolved |
 
 **Resolved** means verified within the stated scope. **Partially resolved** means a safeguard works but an issue remains. **Unresolved** means the cause, remedy or effectiveness is still open. **Rejected approach** records a tested alternative that did not meet the selection criterion.
 
@@ -40,6 +43,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 4 | 22/27 complete (81.48%), strict answers 15/25 (60%) | Only phase with measured live generation |
 | 5 | 27/27 complete (100%), +18.52 percentage points | Five additional complete cases from retrieval, none from rescoring |
 | 6 | 27/27 retained, Precision@K 22.96% at Top-5 → 28.70% at Top-4 | Mean context 1,178.17 → 938.03 tokens, down 20.38% |
+| 7 | Retain dense 20/4 with 27/27 complete | CE 20/4 improved MRR but completed 26/27 at 1,867.11 ms median |
 
 ### Comparable retrieval measurements
 
@@ -49,6 +53,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | [4 corrected replay](experiments/results/phase5/integrity.json) | 5 | 100% | 100% | 22.96% | .9074 | .9317 | 40/45 | 22/27 | 720.20 |
 | [5 fixed 256](experiments/results/phase5/larger.json) | 5 | 100% | 100% | 22.96% | .9321 | .9418 | 45/45 | 27/27 | 1,178.17 |
 | [6 dense-4](experiments/results/phase6/comparison.json) | 4 | 100% | 100% | 28.70% | .9321 | .9418 | 45/45 | 27/27 | 938.03 |
+| [7 CE 20/4 rejected](experiments/results/phase7/comparison.json) | 4 | 100% | 100% | 28.70% | .9722 | .9759 | 44/45 | 26/27 | 954.33 |
 
 **Scope.** These are synthetic development results. No held-out performance is reported. Retrieval optimization did not establish higher generation accuracy. All tests and timings cited here are historical. [Experiment log](EXPERIMENT_LOG.md) · [Evaluation protocol](EVALUATION.md) · [Known limitations](KNOWN_ISSUES.md).
 
@@ -1100,3 +1105,148 @@ Dense completed 6/6 paraphrases versus BM25 4/6 and hybrid 5/6. DEV-008 attendan
 A travel question mentioned a trip date and an older expense rule. I checked the document metadata and found that all ten policies shared the same version and effective date. Historical provisions could appear inside current documents. I tested filtering only when a user explicitly restricted the search to a policy or release. None of the 30 development questions activated that restriction, so I left it disabled by default. Its effect on genuinely scoped requests remains unmeasured.
 
 **15. Implementation and evidence** [rank.py](app/phase6/rank.py) · [test_phase6.py](tests/unit/test_phase6.py) · [comparison.json](experiments/results/phase6/comparison.json)
+
+## Phase 7 — Reranking optimization
+
+### Checking joint inputs for truncation
+
+**1. Phase 7 · Resolved**
+
+**2. Problem** A query and passage must both reach the cross-encoder intact.
+
+**3. Initial approach** Check individual chunk lengths and the declared model limit.
+
+**4. Observed failure or limitation** The installed prediction path enables tokenizer truncation. A valid embedding length alone does not bound the combined sequence.
+
+**5. Verified root cause** The two token budgets apply to different inputs. No actual lost tokens were detected.
+
+**6. Alternatives evaluated** Compare a length guard with a check of every non-padding token at the model boundary.
+
+**7. Selected solution** Reject oversized pairs and compare forward input IDs with untruncated pair IDs, removing the temporary hook even on failure.
+
+**8. Selection rationale** The test verifies actual inputs including both separators and the query.
+
+**9. Before and after**
+
+| Role | Measure | Embedding check | Joint input audit |
+|---|---|---|---|
+| Primary | Pair integrity | Unmeasured | 1,050/1,050 matched |
+| Preserved | Source chunks | 44 frozen IDs | 44/44 matched |
+| Trade-off | Tokenization work | No pair scoring | Extra untruncated encoding included in CE time |
+
+**10. Absolute and relative change** Zero mismatches in measured pairs. No historical mismatch rate or isolated checking cost exists.
+
+**11. Validation and automated tests** A 512-token CPU smoke pair passed. A simulated 513-token input failed before prediction. Replay checked 150, 300 and 600 pair lengths across depths.
+
+**12. Limitations and trade-offs** This worker is sequential. The measured pair maximum was 290 tokens, below the model ceiling.
+
+**13. Engineering lesson** A tokenizer configuration is weaker evidence than checking what the model receives.
+
+**14. Interview question and answer**
+
+*How did you rule out truncation as the reason a passage disappeared?*
+
+A search chunk and a question share one input budget during reranking. I inspected the installed prediction path and found that it enabled truncation. I encoded each pair without truncation, rejected oversized sequences and compared every remaining token with the actual model input. All 1,050 measured pairs matched, with a maximum of 290 tokens against a limit of 512. That ruled out truncation for this run. Longer inputs and concurrent workers would require separate validation.
+
+**15. Implementation and evidence** [Asset verification](scripts/prepare_phase7.py) · [Input audit](app/phase7/rerank.py) · [Guard tests](tests/unit/test_phase7.py) · [Raw pair lengths](experiments/results/phase7/run.json)
+
+### Higher ranking scores with missing evidence
+
+**1. Phase 7 · Rejected approach**
+
+**2. Problem** Improve early ranks without losing a required condition or imposing excessive CPU cost.
+
+**3. Initial approach** Rerank the same 20 dense candidates and return four chunks.
+
+**4. Observed failure or limitation** A mid-month pay note fell outside the context even though its page remained first.
+
+**5. Verified root cause** Reranking placed the second pay chunk seventh rather than third. The four-slot cutoff excluded it. Its underlying model score is unexplained.
+
+**6. Alternatives evaluated** Eleven depth/K pairs, each with and without CE. Every initial pool contained 45/45 excerpts. Holding five of five retained full evidence but increased mean context versus four. Deeper pools required eight among tested CE cutoffs to restore full evidence.
+
+**7. Selected solution** Retain dense cosine 20/4, fixed 256 tokens, zero overlap and all-MiniLM-L6-v2. Leave CE optional.
+
+**8. Selection rationale** Dense preserved complete evidence with lower median time at comparable context size.
+
+**9. Before and after**
+
+| Role | Measure | Dense 20/4 retained | CE 20/4 rejected |
+|---|---|---:|---:|
+| Primary | Complete cases | 27/27 | 26/27 |
+| Primary | Excerpts | 45/45 | 44/45 |
+| Preserved | Candidate excerpts | 45/45 | 45/45 |
+| Preserved | Hit / recall / precision | 100% / 100% / 28.70% | 100% / 100% / 28.70% |
+| Trade-off | MRR / nDCG | .9321 / .9418 | .9722 / .9759 |
+| Trade-off | Mean / p95 tokens | 938.03 / 997 | 954.33 / 994 |
+| Trade-off | Median / p95 total ms | 22.31 / 32.12 | 1,867.11 / 2,137.25 |
+| Trade-off | Mean process CPU ms | 43.75 | 3,762.50 |
+| Trade-off | Cumulative process peak MiB | 573.55 before CE | 651.58 combined |
+
+**10. Absolute and relative change** CE lost one complete case (−3.70 percentage points, −3.70% relative). MRR rose .0401 (+4.30%) and nDCG .0342 (+3.63%). Mean context grew 16.30 tokens (+1.74%). Median time increased 1,844.80 ms to 83.67 times the control.
+
+**11. Validation and automated tests** All 53 automated tests passed. The replay checks candidate membership, tie ordering, identical dense controls, corrected support scores and chart reproduction.
+
+**12. Limitations and trade-offs** Small synthetic development benchmark, no generation retest. Memory is process-wide. Candidate depth controls scoring volume after full retrieval.
+
+**13. Engineering lesson** Verify every required passage after selection, especially when a page contains multiple complementary chunks.
+
+**14. Interview question and answer**
+
+*Why did you keep dense search when the cross-encoder ranked pages better?*
+
+I compared the same candidate lists with and without reranking. Both found every required page, but one payroll question needed two passages from a single page. The model pushed the second passage from third to seventh, outside the four chunks returned. Complete evidence fell from 27 to 26 questions, and median retrieval time rose from 22 to 1,867 milliseconds. I retained dense search because it preserved all labeled evidence at lower cost. These results apply to the development corpus and do not establish answer accuracy.
+
+**15. Implementation and evidence** [Plan](experiments/configs/phase7.json) · [Question and category results](experiments/results/phase7/comparison.json) · [Ranking chart](experiments/results/phase7/quality.svg) · [Replay tests](tests/integration/test_phase7.py)
+
+#### Passage-level counterexamples
+
+- DEV-010 retained AGT-04.1 ordinal 0 first. Ordinal 1 ranked fifth at depth 5 and seventh at depths 10 and 20. All three lost the note at K=4. DEV-008 attendance fell from third to fourth at the two deeper settings, hurting K=3.
+- The reranker promoted the second DEV-020 probation and annual leave passage from fourth to second, recovering both missing excerpts at K=3. With four results it preserved all four multi-document cases. Group nDCG rose from .9492 to .9799.
+- DEV-015 conditional eligibility improved from second to first, DEV-024 equipment exception from third to first. All five eligibility and three exception questions stayed complete at four. The single version case DEV-030 kept both excerpts at rank one. Neither ambiguous prompt establishes clarification quality. The three unsupported questions have no positive retrieval labels.
+
+### Separating startup from search latency
+
+**1. Phase 7 · Partially resolved**
+
+**2. Problem** Earlier medians rose from about 28 to 36.71 ms with the same encoder and chunks.
+
+**3. Initial approach** Compare separate Phase 5 and Phase 6 runs.
+
+**4. Observed failure or limitation** Search operations and run conditions differed.
+
+**5. Verified root cause** The later path counted and fetched all 44 entries and sorted ties. The paired test measured a smaller difference. The full historical gap remains unexplained.
+
+**6. Alternatives evaluated** Alternate the five-neighbor and full-collection paths on the same index over four rounds of the same 30 queries.
+
+**7. Selected solution** Report paired differences separately from process setup, first query and the main reranking trial.
+
+**8. Selection rationale** Pairing controls query identity and reduces dependence on which path runs first.
+
+**9. Before and after**
+
+| Role | Measure | Five-neighbor search | Full collection search |
+|---|---|---:|---:|
+| Primary | Historical median ms | 27.95 | 36.71 |
+| Primary | Paired warm median ms | 17.47 | 18.66 |
+| Preserved | Historical Top-5 lists matched per round | 30/30 | 30/30 |
+| Trade-off | Paired warm p95 ms | 25.21 | 26.52 |
+
+**10. Absolute and relative change** Historical difference about 8.76 ms (+31%). Pooled warm medians differed by 1.19 ms (+6.83%). Median of the 120 individual differences was 1.22 ms.
+
+**11. Validation and automated tests** The runner checked ordered prefixes on each call. Regression tests verified four complete rounds and frozen rankings.
+
+**12. Limitations and trade-offs** One Windows CPU process with cached files. No forced disk cache flush. The early path includes local context lookup, while the later path includes deterministic sorting. This is not an isolated sort timing.
+
+**13. Engineering lesson** Comparing two independently measured medians cannot isolate an implementation cost.
+
+**14. Interview question and answer**
+
+*How did you investigate an apparent retrieval slowdown?*
+
+Two development runs showed different search times despite sharing the same embeddings. I checked the search code and found that the later path fetched the full collection to resolve ties. I alternated both paths on the same index for 120 query pairs and separated startup from warm latency. The full path was slower in 92 pairs, with a median paired difference of 1.22 milliseconds. That explains only a small observed difference under controlled conditions. The larger historical gap remains unresolved.
+
+**15. Implementation and evidence** [Timing runner](scripts/run_phase7.py) · [Analysis](scripts/report_phase7.py) · [Resource chart](experiments/results/phase7/cost.svg) · [Timing details](EXPERIMENT_LOG.md#ex-007--cpu-cross-encoder-ablation)
+
+#### Timing conditions
+
+Fresh local index readiness took 15.17 seconds from runner entry. First full and five-neighbor searches took 17.50 and 19.03 ms after document embedding. CE loading added 367.46 ms with libraries already loaded. The first five-pair call took 472.48 ms. Pooled warm results above are separate from the later 22.30 ms median dense search during the CE experiment. The latter includes queries interleaved with reranking and excludes the CE stage itself.

@@ -1,6 +1,6 @@
 # Approval checklist
 
-Stop at each gate for owner review. Milestone 3 approved. Phase 5 integrity review approved. Phase 6 measured. Await explicit approval before Phase 7.
+Stop at each gate for owner review. Milestone 3 approved. Phase 5 integrity review approved. Phase 7 measured. Await explicit Milestone 4 approval before Phase 8.
 
 - [x] M1 · Phase 0 · Review environment, requirements, designs, risks, security and measurement plans.
 - [x] M2 · Phases 1–2 · Validate ten fictional PDFs, editable sources, cross-references, frozen 30/20 split and separate security suite.

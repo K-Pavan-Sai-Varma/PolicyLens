@@ -131,3 +131,18 @@ python -m unittest discover -s tests/integration
 ```
 
 [Results](EXPERIMENT_LOG.md#ex-006--retrieval-under-a-fixed-evidence-budget) use the same ordered key and metadata arrays in search.json. Ranked integers are zero-based positions in those arrays. Each search stores index/score pairs followed by elapsed milliseconds. Parameters in comparison.json give method, candidate depth per source, final K, RRF constant, scope enabled, zero-based BM25 parameter index and optional dense weight (default one). Dense-4 is the development choice. The frozen application still runs its original baseline.
+
+## Phase 7 offline reranking benchmark
+
+Use the same activated Windows .venv, pinned baseline lock, validated snapshot and cached L6 encoder. The first preparation downloads only missing or mismatched pinned cross-encoder assets. No credentials are needed. The remaining steps run locally.
+
+```powershell
+python -m pip check
+python -m scripts.prepare_phase7
+python -m scripts.run_phase7
+python -m scripts.report_phase7
+python -m unittest discover -s tests/unit
+python -m unittest discover -s tests/integration
+```
+
+The runner rebuilds an ignored local index and replaces Phase 7 run.json. To replay saved measurements without new inference, skip preparation and the runner. The report regenerates comparison.json and both SVGs. See [measurements](EXPERIMENT_LOG.md#ex-007--cpu-cross-encoder-ablation) and the [optional reranker](app/phase7/rerank.py). Pass no scorer to preserve dense ordering. The development selection remains dense 20/4. Earlier experiments and the frozen application are unchanged.

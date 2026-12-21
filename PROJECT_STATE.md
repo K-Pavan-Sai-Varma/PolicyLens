@@ -1,6 +1,6 @@
 # PolicyLens — AI-Powered Enterprise HR Policy Assistant
 
-Read AGENTS.md and TASKS.md. Milestone 3 approved. Phase 5 integrity review approved. Phase 6 retrieval comparison completed for review. Phase 7 is unauthorized.
+Read AGENTS.md and TASKS.md. Milestone 3 approved. Phase 5 integrity review approved. Phase 7 reranking comparison complete. Await explicit Milestone 4 approval before Phase 8.
 
 The approved Asteron corpus, v1.0.0 evaluation files, baseline configuration and original Top-5 results are unchanged. Keep held-out data closed. The owner approved development comparisons. No new independent split review is claimed. The [baseline](EXPERIMENT_LOG.md) uses 80 MiniLM vectors from the validated 40-page snapshot. All 30 development rankings matched the frozen run.
 
@@ -9,3 +9,5 @@ Live Groq generation used ac2eefd and the existing baseline prompt. All 30 reque
 [Phase 5](EXPERIMENT_LOG.md#ex-005-follow-ups-and-selection) compared 15 cases using only the 30 development records. Select larger (fixed 256, no overlap, MiniLM-L6, cosine Top-5) for review. Complete raw support reached 27/27 from 22/27 with higher context cost. The baseline remains the existing application default. No provider calls. The 25 targeted Phase 5 and regression tests passed.
 
 Phase 6 selects dense-4 with unchanged Phase 5 chunks. All 45 excerpts remained available in 27 judged queries. Context averaged 938.03 tokens across 30. The complete 48-test suite passed offline. No generation or provider expenditure. Original measurements and datasets remain frozen. See EXPERIMENT_LOG.md and ENGINEERING_JOURNEY.md.
+
+[Phase 7](EXPERIMENT_LOG.md#ex-007--cpu-cross-encoder-ablation) verified 11 matched pairs of retrieval configurations on the development set. Retain Phase 6 dense 20/4. CE 20/4 improved MRR but lost one excerpt and increased CPU time. All 53 automated tests passed. No live generation or paid calls. The original application and historical measurements remain unchanged.
