@@ -16,3 +16,5 @@ For each change inspect status and diff, run applicable checks, review secrets, 
 Follow AGENTS.md section 39 for a single 100–150 word chat paragraph whenever work ends or pauses. Wait for owner approval before advancing beyond authorized phases.
 - [ ] Record independent semantic review disposition. The prior split audit is limited. Milestone 3 approval authorized development-only experiments. No new review of protected records occurred.
 - [x] Phase 4 only: confirm free quota, run generation, review outputs and preserve actual generation measurements.
+
+- [x] Compare prompt B once on development. Reject adoption and close the 30-attempt allowance.

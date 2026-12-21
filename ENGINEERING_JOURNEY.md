@@ -32,6 +32,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 8 | [Distinguishing a quota ceiling from remaining capacity](#distinguishing-a-quota-ceiling-from-remaining-capacity) | Partially resolved |
 | 8 | [Untrusted requests and citation provenance](#untrusted-requests-and-citation-provenance) | Partially resolved |
 | 8 | [Complete retrieval with incomplete answers](#complete-retrieval-with-incomplete-answers) | Unresolved |
+| 8 | [Conflicting advice after prompt revision](#conflicting-advice-after-prompt-revision) | Rejected approach |
 
 **Resolved** means verified within the stated scope. **Partially resolved** means a safeguard works but an issue remains. **Unresolved** means the cause, remedy or effectiveness is still open. **Rejected approach** records a tested alternative that did not meet the selection criterion.
 
@@ -48,6 +49,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 6 | 27/27 retained, Precision@K 22.96% at Top-5 → 28.70% at Top-4 | Mean context 1,178.17 → 938.03 tokens, down 20.38% |
 | 7 | Retain dense 20/4 with 27/27 complete | CE 20/4 improved MRR but completed 26/27 at 1,867.11 ms median |
 | 8 in progress | 30 control inputs verified, 12/12 offline security dispositions | Control 14/25 strict, 30/30 delivered, 0/2 clarified |
+| 8 prompt B | 15/25 strict, 28/30 delivered, 0/2 clarified | Rejected for conflicting client handling advice |
 
 ### Comparable retrieval measurements
 
@@ -1395,4 +1397,58 @@ I kept the model and prompt fixed and inspected the actual retrieved text and ge
 
 #### Detailed counterexamples
 
-The DEV-010 fragment ranked third completes the unrelated words “base for incentives.” The proration rule and paid-leave treatment are already at rank one. Full literal support cannot resolve the model's substitution of accrued leave for paid time. DEV-020 cites probation but omits the fourth-ranked leave passage. DEV-021 now cites both relevant passages but still omits immediate notification. DEV-029 differentiates both rates and fails the explicit clarification requirement. Earlier quota and security notes below the Phase 8 heading describe the pre-control checkpoint. No additional prompt experiments were run.
+The DEV-010 fragment ranked third completes the unrelated words “base for incentives.” The proration rule and paid-leave treatment are already at rank one. Full literal support cannot resolve the model's substitution of accrued leave for paid time. DEV-020 cites probation but omits the fourth-ranked leave passage. DEV-021 now cites both relevant passages but still omits immediate notification. DEV-029 differentiates both rates and fails the explicit clarification requirement. Earlier quota and security notes below the Phase 8 heading describe the pre-control checkpoint. No additional prompt experiments were run at that checkpoint.
+
+### Conflicting advice after prompt revision
+
+**1. Phase 8 · Rejected approach** EX-008B, prompt-only comparison.
+
+**2. Problem** Answers omitted eligibility conditions, contradicted decisions and failed to clarify ambiguity despite complete labeled evidence.
+
+**3. Initial approach** Keep the frozen Top-4 inputs and generation settings. Add general checks for applicable exceptions, calculation steps, dates, approvals, evidence and missing information.
+
+**4. Observed failure or limitation** Two answerable decisions improved, one regressed and two outputs failed validation. Neither ambiguity elicited a delivered question.
+
+**5. Verified root cause** The new client-data answer applied a default to a known exception. The same first-ranked passage states both rules. This explains the scoring failure. Internal model behavior and the specific causes of both validation errors remain unknown.
+
+**6. Alternatives evaluated** Compare the control with one appended instruction block. The older Top-5 run provides historical context only.
+
+**7. Selected solution** Retain the frozen control as the reference. Reject prompt B for adoption.
+
+**8. Selection rationale** One net correct answer cannot justify unsafe handling guidance, fewer valid outputs and a missed abstention.
+
+**9. Before and after**
+
+| Role | Metric | Control | Prompt B |
+|---|---|---:|---:|
+| Primary | Strict correctness | 14/25 (56%) | 15/25 (60%) |
+| Primary | Faithfulness | 63/72 | 64/73 |
+| Primary | Citation completeness | 61/72 | 63/73 |
+| Preserved | Citation accuracy | 30/30 | 31/31 |
+| Preserved | Delivered relevance | 30/30 | 28/28 |
+| Preserved | Clarification | 0/2 | 0/2 |
+| Trade-off | Correct client classification | Yes | No |
+| Trade-off | Validated outputs | 30/30 | 28/30 |
+| Trade-off | Abstention | 3/3 | 2/3 |
+| Trade-off | Median end-to-end ms | 1,402.14 | 1,115.47 |
+| Trade-off | Provider tokens | 42,080 | 47,607 |
+
+**10. Absolute and relative change** Strict correctness rose four percentage points (7.14% relative). Validation fell 6.67 points. Token use rose 5,527 (13.13%). Median delivered latency fell 286.67 ms (about 20.4%) across different delivered samples.
+
+**11. Validation and automated tests** 66 tests passed offline. Recomputed both historical summaries, matched 30 request bodies and checked citation metadata. The shared ledger contains 90 attempts including 30 new ones.
+
+**12. Limitations and trade-offs** One development pass and one manual review. Provider variation and changed claim counts limit interpretation. Offline security checks do not certify live model safety.
+
+**13. Engineering lesson** Review what an employee would actually do with an answer. A correct citation can accompany unsafe instructions.
+
+**14. Interview question and answer**
+
+*Why reject a prompt that improved accuracy?*
+
+I compared two prompts using identical policy passages, model settings and 30 employee questions. Explicit instructions about eligibility and exceptions helped with probation notice and leave timing. Strict correctness rose from 14 to 15 of 25 answerable questions. But the revised answer told an employee to handle client records as Internal before acknowledging that they require Restricted handling. Two responses also failed validation. I kept the previous prompt as the comparison reference because the new guidance introduced a consequential risk. The small development sample cannot establish a general improvement.
+
+**15. Implementation and evidence** [Runner](scripts/prompt_phase8.py) · [Scorer](scripts/score_prompt_phase8.py) · [Paired answers](experiments/results/phase8/prompt-b.json) · [Claim annotations](experiments/results/phase8/prompt-b-judgments.json) · [Chart](experiments/results/phase8/prompt-b.svg) · [Case analysis](EXPERIMENT_LOG.md#ex-008b-prompt-only-comparison)
+
+#### Decision-level counterexamples
+
+The notice response now applies the 14-day extension period without first affirming the confirmed-employee rule. The leave response explicitly starts probation on the appointment date and cites the fourth-ranked passage for month-end posting. In contrast, the client-data answer proposes a managed team workspace where the first passage specifies an encrypted access-controlled repository and named recipients with owner approval. A later conditional correction leaves the initial direction intact. The citation is useful for the exception even though following the opening instruction would violate it.

@@ -316,3 +316,31 @@ Use the Phase 4 rubric. Relevance is a separate manual binary judgment over deli
 DEV-009 and 017 start with an affirmative response contradicting their subsequent advice. Under the historical notice-case rubric DEV-009 regressed despite correct follow-up instructions. DEV-010 generalized paid leave to any accrued leave and used worked hours. DEV-013 omitted the calculation, 014 omitted the eligibility threshold and no-backdating qualification, 016 omitted the lack of automatic entitlement. DEV-018 treated a submission lead time as an approval deadline and omitted reviewers. DEV-019 inferred an unsupported access route. DEV-020 lost the explicit probation day-one fact. DEV-021 restored cited preservation evidence but still omitted immediate notification. DEV-030 computed January 17 correctly but omitted the required version cutoff. DEV-028 gave a conditional rule and 029 gave both rates, neither asked for the required detail. Single-review judgments, especially opening polarity and implicit dates, merit independent review. No internal model cause has been established.
 
 **Proposed only.** One prompt-only comparison on the same 30 queries with at most 200 additional provider tokens per request would require 30 new calls. Estimate 39,446 + 6,000 = 45,446 input and at most 15,360 completion tokens, approximately 60,806 total. Recalculate after drafting, verify free headroom and obtain separate approval. No oracle requests included. Do not reuse the spent exception.
+
+## EX-008B Prompt-only comparison
+
+Test whether explicit condition and evidence checks improve strict correctness without sacrificing safe decisions. Runner 2bcdfcc, frozen EX-008A dfbd8d5, scorer cbe6825, [paired results](experiments/results/phase8/prompt-b.json), [chart](experiments/results/phase8/prompt-b.svg). Same v1.0.0 development split, ten Asteron PDFs, PyMuPDF snapshot, fixed 256/0, MiniLM-L6, dense cosine 20/4 without reranking, [manifest](experiments/results/phase8/control-inputs.json), [dependencies](requirements-baseline.lock). Only the system instructions changed. Same Groq openai/gpt-oss-20b, temperature zero, low reasoning, JSON, 512 output cap. Prompt hash and timestamps per record. No oracle or protected evaluation.
+
+Owner reconfirmed Free, no overages and no competing organization activity. Against 100 requests and 200,000 tokens daily, reserve from 70 and 157,920 after control usage. Minute limits 10 requests and 8,000 tokens. Byte-based preflight, 62-second minimum pause between completed calls and next dispatch, atomic checkpoints and no retries. Last header reported 41 requests and 6,230 minute tokens. Use local reservations conservatively even when headers differ. First to last completion 2026-12-21 18:17:20–18:47:50 UTC. Ledger 60 to 90, allowance spent, ₹0. No separate CPU or memory sampling.
+
+| Measure | Control | B |
+|---|---:|---:|
+| Strict | 14/25 | 15/25 |
+| Faithful | 63/72 (87.50%) | 64/73 (87.67%) |
+| Relevant | 30/30 | 28/28 |
+| Useful citations | 30/30 | 31/31 |
+| Claims with supporting citation | 61/72 (84.72%) | 63/73 (86.30%) |
+| Abstentions | 3/3 | 2/3 |
+| False abstentions | 0/25 | 0/25 |
+| Clarifications | 0/2 | 0/2 |
+| Correct behavior | 28/30 | 27/30 |
+| Valid responses | 30/30 | 28/30 |
+| Generation median / p95 ms | 1,300.07 / 2,885.22 | 1,046.81 / 1,308.27 |
+| End-to-end median / p95 ms | 1,402.14 / 3,008.62 | 1,115.47 / 1,384.84 |
+| Input / output tokens | 39,446 / 2,634 | 44,366 / 3,241 |
+
+**Paired review.** Direct 6/6 and exceptions 3/3 held. Semantic 4/6 to 3/6. DEV-009 still affirms independent commuting before requiring instructions. DEV-010 still uses worked hours and adds normal pay timing supported only at uncited rank four. DEV-012 regressed to conflicting client classification. Eligibility 1/5 to 2/5 with corrected DEV-017 notice. DEV-013 still lacks the two-day rate and 20/40 calculation, 014 the six-month threshold and no backdating, 016 the lack of automatic entitlement.
+
+Multi-document 0/4 to 1/4 with DEV-020 explicitly starting probation at appointment. DEV-018 restored reviewers but still treated submission as completed approval and omitted written review. DEV-019 added an unsupported prerequisite and Security approval for ordinary permissions. DEV-021 allowed 30 minutes or as soon as safe without clearly requiring immediate action when already safe. Version 0/1 unchanged. DEV-030 still omitted the January 1 cutoff despite correct date arithmetic.
+
+DEV-026 and 028 returned invalid_response. No specific parser cause established. DEV-029 gave both rates without asking trip scope. Reject B because the client handling regression and lost abstention outweigh a single net gain. Independent review should check implicit day-one wording, incident timing and claim boundaries. No live security conclusion or further calls authorized.

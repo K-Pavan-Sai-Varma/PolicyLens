@@ -17,3 +17,5 @@
 - The control access issue reported at b5715f7 was resolved after owner confirmation. Free status and active model access were confirmed after local credential rotation. Project-only usage may lag and cannot bound organization-wide daily consumption. Offline security results cover only 12 known inputs and do not establish resistance of the generation model.
 
 The owner confirmed sufficient unused free quota for that control only. Strict failures remain for 11/25 answers despite full labeled evidence. No new live budget remains. Both clarification cases still fail.
+
+EX-008B introduced conflicting client handling instructions and lost a correct abstention. Two invalid responses have no verified specific cause. Clarification remains 0/2. Review the paired evidence before considering another experiment.

@@ -14,4 +14,6 @@ Phase 6 selects dense-4 with unchanged Phase 5 chunks. All 45 excerpts remained 
 
 Historical checkpoint b5715f7 paused before live control generation. The owner confirmed the new organization is Free without paid overages. Model availability passed, but the project view and metadata response could not establish remaining organization-wide quota. No control attempts consumed. Resume only after confirming sufficient capacity. Original measurements, ledger and credentials remain separate. No additional live variants approved. [Offline evidence](EXPERIMENT_LOG.md#ex-008--development-control-preparation-and-security-checks) includes 12/12 boundary checks and the historical failure audit. The full automated suite passed 60 tests.
 
-Phase 8 control completed under owner-confirmed Free allowance. All 30 attempts spent. Strict correctness 14/25 versus 15/25 historically. All 62 tests passed. See EX-008A in EXPERIMENT_LOG.md. No further generation or Phase 9 authorized. Await separate prompt budget approval.
+Phase 8 control completed under owner-confirmed Free allowance. All 30 attempts spent. Strict correctness 14/25 versus 15/25 historically. All 62 tests passed. See EX-008A in EXPERIMENT_LOG.md. No further generation or Phase 9 authorized. This checkpoint preceded the prompt B approval.
+
+EX-008B completed after separate approval. Prompt B reached 15/25 but failed the safety review. Retain dfbd8d5 as control. 66 tests passed. All 30 additional attempts spent, 47,607 tokens, ₹0. Await owner review. No further generation or Phase 9 approved.

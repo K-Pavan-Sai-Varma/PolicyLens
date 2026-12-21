@@ -21,3 +21,5 @@
 15. Freeze the unchanged Phase 4 generator on Phase 7 retrieval before any prompt optimization. Authorize at most 30 extra control attempts once, conditional on verified remaining free capacity. Keep the previous ledger and reserve unique IDs transactionally. No provider switch, retries or additional live experiments. Evaluate security safeguards separately so they cannot change the control.
 
 16. Treat the completed 30-call Phase 8 run as an unchanged generation control. No prompt selected. Preserve all evidence and the spent exception. Any further live comparison requires new approval and quota verification.
+
+17. Reject EX-008B. A net gain of one strict answer does not justify unsafe client handling advice and two unavailable outputs. Keep dfbd8d5 unchanged. The additional allowance is spent.
