@@ -101,3 +101,22 @@ The Gemini adapter is inactive by default. Only after explicit approval and [fre
 Use the [live results](experiments/results/EX-004-01-generation.json) and [claim judgments](experiments/results/EX-004-01-judgments.json) with the [scoring rules](EVALUATION.md#phase-4-live-scoring-protocol). The original local checkpoint and ledger remain ignored. Keep credentials exclusively in the local .env file or process environment. Never place credentials in the tracked .env.example template.
 
 From the original environment, run `.\.venv\Scripts\python.exe -m scripts.verify_phase4` to check the checkpoint against the saved context, then `.\.venv\Scripts\python.exe -m scripts.score_generation` to reproduce the scored JSON. Neither command invokes a provider. Both need the original private checkpoint. A fresh checkout can audit the published scores from the synthetic answers and annotations without regenerating answers. Do not delete checkpoints to repeat calls.
+
+## Phase 5 offline development benchmark
+
+Start from the Phase 4 Windows environment and verified extraction above. Keep the original results in place. The preparation command fetches missing pinned CPU assets from Hugging Face and verifies weight hashes. Remaining commands run locally. Use fresh processes and allow disk space for a new ignored Chroma directory per run. No provider configuration is required.
+
+```powershell
+. .\.venv\Scripts\Activate.ps1
+python -m pip check
+python -m scripts.prepare_phase5
+$plan = Get-Content -Raw experiments/configs/phase5.json | ConvertFrom-Json
+foreach ($case in $plan.PSObject.Properties.Name) {
+    python -m scripts.run_phase5 $case --repeat
+    if ($LASTEXITCODE) { throw "Benchmark failed for $case" }
+}
+python -m scripts.chart_phase5 --folder .cache/phase5/repeat
+python -m unittest tests.unit.test_baseline tests.unit.test_live_review tests.unit.test_phase5 tests.integration.test_phase5
+```
+
+Repeats go to .cache/phase5/repeat. Omitting --repeat writes the named benchmark artifact. The tests audit committed observations. See [experiment log](EXPERIMENT_LOG.md) for denominators, timings and trade-offs. Each plan entry gives method, total token cap, target overlap percent, encoder and parent expansion flag. [Model definitions](scripts/prepare_phase5.py) pin preprocessing and weights. To retrace a result, look up the ranked ID in chunks, then match its section ID to the snapshot and slice the canonical page body at the saved half-open character offsets. The source document contains the filename, original digest, version and effective date. The section identifies a single physical page in this corpus.

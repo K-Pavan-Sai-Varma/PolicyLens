@@ -102,3 +102,31 @@ Parent tests whether context assembly can recover split support. It reuses the e
 Test whether a different representation improves evidence ranking on identical inputs. The pinned [models](scripts/prepare_phase5.py) limit all-MiniLM-L6-v2 to 256, all-MiniLM-L12-v2 to 128 and BAAI/bge-small-en-v1.5 to 512 tokens. Use fixed 128 with no overlap and verify identical chunk IDs across smaller, l12 and bge. Include the BGE query instruction only for BGE. This measures each encoder with its preprocessing. Reusing 192 for L12 would invalidate the comparison.
 
 L6, L12 and BGE respectively recovered 23, 23 and 24 complete. Median latency was 33.4, 72.6 and 81.5 ms. L12 lost one page (30/31 page requirements, .9815 macro recall). BGE did not improve on L6's 41/45 excerpt total. Neither alternative improved MRR or nDCG over L6 at this cap. Check BGE at the larger successful L6 budget before selection. Do not extend beyond 256 without a demonstrated need for larger contexts.
+
+## EX-005 follow-ups and selection
+
+Test 224 between the control and 256 to reduce context cost, then change only overlap. The initial 224 attempt stopped at a repeated suffix before indexing. After the forward offset fix (fb95545), mid scored 23 and mid10 scored 26 with slightly higher MRR than larger, still missing DEV-024. Overlap targets are floored percentages of the cap, rounded down to valid whole-word and atomic-row starts. The artifacts include realized repeated characters. At 256 the same 44 chunks gave BGE 25 complete with one page miss and L6 27. Avoid wider windows, deeper K or a grid search. The best raw evidence score already reached the development ceiling.
+
+**Select larger as the Phase 5 candidate.** Fixed page-local 256 total tokens, 0% overlap, all-MiniLM-L6-v2, cosine Top-5. Complete evidence increased from 22/27 to 27/27 (+18.52 percentage points). MRR and nDCG improved while page precision stayed at 31/135. Context increased from 720.2 to 1,178.2 tokens. Accept this for evidence recovery with fewer vectors and similar observed process memory. No claim of faster production performance, statistical significance, improved generation or unseen accuracy. Leave Phase 4 unchanged.
+
+[Evidence and ranking](experiments/results/phase5/quality.svg) · [Resource comparison](experiments/results/phase5/cost.svg) · [Reproduction](README.md#phase-5-offline-development-benchmark)
+
+Windows 10 build 19045, Intel64 family 6 model 142. All rank metrics at five. Raw and context completeness out of 27. Excerpts out of 45 after context assembly. Tokens show minimum/median/p95/maximum. Build includes index time. Latency shows median/p95. Misses are development ID suffixes after assembly.
+
+| Case | Hit | Recall | Precision | MRR | nDCG | Raw | Context | Excerpts | Chunks | Tokens | Mean context | Build s | Index s | Query ms | Peak MiB | Misses |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| control | 1.0000 | 1.0000 | 0.2296 | 0.9074 | 0.9317 | 22 | 22 | 40 | 80 | 35/139.5/192/192 | 720 | 5.12 | 0.52 | 32.1/65.1 | 561 | 008, 010, 016, 018, 020 |
+| smaller | 1.0000 | 1.0000 | 0.2296 | 0.9383 | 0.9436 | 23 | 23 | 41 | 93 | 9/122/128/128 | 580 | 5.35 | 0.76 | 33.4/59.4 | 521 | 010, 016, 020, 030 |
+| larger | 1.0000 | 1.0000 | 0.2296 | 0.9321 | 0.9418 | 27 | 27 | 45 | 44 | 12/236.0/256/256 | 1178 | 5.53 | 0.45 | 28.0/52.1 | 573 | — |
+| over10 | 1.0000 | 1.0000 | 0.2296 | 0.9074 | 0.9287 | 25 | 25 | 43 | 80 | 54/149.0/192/192 | 713 | 5.34 | 0.59 | 26.7/32.4 | 551 | 008, 018 |
+| over20 | 1.0000 | 1.0000 | 0.2296 | 0.8765 | 0.9023 | 25 | 25 | 43 | 80 | 73/158.0/192/192 | 745 | 5.73 | 0.56 | 23.4/42.7 | 557 | 008, 018 |
+| recursive | 1.0000 | 1.0000 | 0.2296 | 0.9444 | 0.9590 | 24 | 24 | 42 | 80 | 37/134.0/189/192 | 696 | 4.76 | 0.63 | 22.2/27.2 | 551 | 008, 010, 018 |
+| sentence | 1.0000 | 1.0000 | 0.2296 | 0.9444 | 0.9590 | 23 | 23 | 41 | 80 | 37/137.0/191/192 | 694 | 5.9 | 0.62 | 26.8/51.7 | 549 | 008, 010, 018, 021 |
+| section | 1.0000 | 1.0000 | 0.2296 | 0.9259 | 0.9378 | 24 | 24 | 42 | 80 | 37/125.0/148/190 | 634 | 8.63 | 0.63 | 38.6/70.3 | 562 | 008, 016, 020 |
+| semantic | 1.0000 | 1.0000 | 0.2296 | 0.9198 | 0.9375 | 26 | 26 | 44 | 80 | 50/121.0/187/190 | 639 | 19.42 | 0.76 | 45.0/57.8 | 554 | 008 |
+| parent | 1.0000 | 1.0000 | 0.2296 | 0.9074 | 0.9317 | 22 | 27 | 45 | 80 | 35/139.5/192/192 | 996 | 6.11 | 0.63 | 32.7/42.4 | 561 | — |
+| l12 | 1.0000 | 0.9815 | 0.2222 | 0.9259 | 0.9280 | 23 | 23 | 40 | 93 | 9/122/128/128 | 570 | 13.29 | 0.72 | 72.6/144.4 | 559 | 006, 020, 021, 030 |
+| bge | 1.0000 | 1.0000 | 0.2296 | 0.9074 | 0.9287 | 24 | 24 | 41 | 93 | 9/122/128/128 | 580 | 11.52 | 0.62 | 81.5/123.9 | 558 | 018, 024, 030 |
+| mid | 1.0000 | 1.0000 | 0.2296 | 0.8870 | 0.9122 | 23 | 23 | 41 | 77 | 9/221/224/224 | 875 | 5.38 | 0.59 | 25.9/37.4 | 564 | 014, 018, 019, 024 |
+| mid10 | 1.0000 | 1.0000 | 0.2296 | 0.9333 | 0.9470 | 26 | 26 | 44 | 77 | 29/221/224/224 | 879 | 5.93 | 0.56 | 25.2/61.3 | 561 | 024 |
+| bge256 | 0.9630 | 0.9630 | 0.2222 | 0.9259 | 0.9356 | 25 | 25 | 43 | 44 | 12/236.0/256/256 | 1177 | 8.56 | 0.57 | 45.6/91.9 | 614 | 008, 010 |
