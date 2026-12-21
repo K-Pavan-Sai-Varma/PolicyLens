@@ -1,0 +1,1088 @@
+{
+  "historical": {
+    "attempted": 30,
+    "completed": 28,
+    "planned": 30,
+    "statuses": {
+      "answer": 26,
+      "unavailable": 2,
+      "insufficient": 2
+    },
+    "answer_correctness": {
+      "numerator": 15,
+      "denominator": 25,
+      "value": 0.6
+    },
+    "faithfulness": {
+      "numerator": 54,
+      "denominator": 65,
+      "value": 0.8307692307692308
+    },
+    "citation_accuracy": {
+      "numerator": 31,
+      "denominator": 33,
+      "value": 0.9393939393939394
+    },
+    "citation_completeness": {
+      "numerator": 53,
+      "denominator": 65,
+      "value": 0.8153846153846154
+    },
+    "unsupported_abstention": {
+      "numerator": 2,
+      "denominator": 3,
+      "value": 0.6666666666666666
+    },
+    "false_abstention": {
+      "numerator": 0,
+      "denominator": 25,
+      "value": 0.0
+    },
+    "clarification": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "behavior_match": {
+      "numerator": 26,
+      "denominator": 30,
+      "value": 0.8666666666666667
+    },
+    "generation_ms": {
+      "n": 28,
+      "mean": 1076.9491571367585,
+      "median": 1059.2560998629779,
+      "p95_nearest_rank": 1482.9810000956059
+    },
+    "end_to_end_ms": {
+      "n": 28,
+      "mean": 1134.750353554929,
+      "median": 1124.9793500173837,
+      "p95_nearest_rank": 1561.5487000904977
+    },
+    "usage_records": 30,
+    "input_tokens": 33648,
+    "output_tokens": 2590
+  },
+  "categories": {
+    "ambiguous": {
+      "attempted": 2,
+      "completed": 2,
+      "planned": 2,
+      "statuses": {
+        "answer": 2
+      },
+      "answer_correctness": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "faithfulness": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "citation_accuracy": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "citation_completeness": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "unsupported_abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "false_abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "clarification": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "behavior_match": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "generation_ms": {
+        "n": 2,
+        "mean": 1267.8897501900792,
+        "median": 1267.8897501900792,
+        "p95_nearest_rank": 1322.584300301969
+      },
+      "end_to_end_ms": {
+        "n": 2,
+        "mean": 1331.286699976772,
+        "median": 1331.286699976772,
+        "p95_nearest_rank": 1379.5419996604323
+      },
+      "usage_records": 2,
+      "input_tokens": 1993,
+      "output_tokens": 158
+    },
+    "direct": {
+      "attempted": 6,
+      "completed": 6,
+      "planned": 6,
+      "statuses": {
+        "answer": 6
+      },
+      "answer_correctness": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "faithfulness": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "citation_accuracy": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "citation_completeness": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "unsupported_abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "false_abstention": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0.0
+      },
+      "clarification": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "behavior_match": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "generation_ms": {
+        "n": 6,
+        "mean": 812.1195332302401,
+        "median": 798.5884498339146,
+        "p95_nearest_rank": 1000.1417999155819
+      },
+      "end_to_end_ms": {
+        "n": 6,
+        "mean": 865.4219832581779,
+        "median": 853.2663499936461,
+        "p95_nearest_rank": 1055.0449998117983
+      },
+      "usage_records": 6,
+      "input_tokens": 6256,
+      "output_tokens": 382
+    },
+    "eligibility": {
+      "attempted": 5,
+      "completed": 5,
+      "planned": 5,
+      "statuses": {
+        "answer": 5
+      },
+      "answer_correctness": {
+        "numerator": 1,
+        "denominator": 5,
+        "value": 0.2
+      },
+      "faithfulness": {
+        "numerator": 11,
+        "denominator": 12,
+        "value": 0.9166666666666666
+      },
+      "citation_accuracy": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "citation_completeness": {
+        "numerator": 11,
+        "denominator": 12,
+        "value": 0.9166666666666666
+      },
+      "unsupported_abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "false_abstention": {
+        "numerator": 0,
+        "denominator": 5,
+        "value": 0.0
+      },
+      "clarification": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "behavior_match": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1.0
+      },
+      "generation_ms": {
+        "n": 5,
+        "mean": 1022.6442200131714,
+        "median": 968.7188002280891,
+        "p95_nearest_rank": 1416.9921996071935
+      },
+      "end_to_end_ms": {
+        "n": 5,
+        "mean": 1082.1147800423205,
+        "median": 1027.9643000103533,
+        "p95_nearest_rank": 1495.9758999757469
+      },
+      "usage_records": 5,
+      "input_tokens": 5663,
+      "output_tokens": 492
+    },
+    "exception": {
+      "attempted": 3,
+      "completed": 3,
+      "planned": 3,
+      "statuses": {
+        "answer": 3
+      },
+      "answer_correctness": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "faithfulness": {
+        "numerator": 6,
+        "denominator": 7,
+        "value": 0.8571428571428571
+      },
+      "citation_accuracy": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "citation_completeness": {
+        "numerator": 6,
+        "denominator": 7,
+        "value": 0.8571428571428571
+      },
+      "unsupported_abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "false_abstention": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "clarification": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "behavior_match": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "generation_ms": {
+        "n": 3,
+        "mean": 1166.0146998862426,
+        "median": 1135.520199779421,
+        "p95_nearest_rank": 1308.4097001701593
+      },
+      "end_to_end_ms": {
+        "n": 3,
+        "mean": 1228.816633267949,
+        "median": 1183.0315999686718,
+        "p95_nearest_rank": 1368.165499996394
+      },
+      "usage_records": 3,
+      "input_tokens": 3289,
+      "output_tokens": 222
+    },
+    "multi_document": {
+      "attempted": 4,
+      "completed": 4,
+      "planned": 4,
+      "statuses": {
+        "answer": 4
+      },
+      "answer_correctness": {
+        "numerator": 1,
+        "denominator": 4,
+        "value": 0.25
+      },
+      "faithfulness": {
+        "numerator": 13,
+        "denominator": 15,
+        "value": 0.8666666666666667
+      },
+      "citation_accuracy": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0
+      },
+      "citation_completeness": {
+        "numerator": 12,
+        "denominator": 15,
+        "value": 0.8
+      },
+      "unsupported_abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "false_abstention": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "clarification": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "behavior_match": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "generation_ms": {
+        "n": 4,
+        "mean": 1003.5611001076177,
+        "median": 995.3721999190748,
+        "p95_nearest_rank": 1122.210900299251
+      },
+      "end_to_end_ms": {
+        "n": 4,
+        "mean": 1058.449100004509,
+        "median": 1062.378800008446,
+        "p95_nearest_rank": 1151.6760997474194
+      },
+      "usage_records": 4,
+      "input_tokens": 4708,
+      "output_tokens": 393
+    },
+    "semantic": {
+      "attempted": 6,
+      "completed": 5,
+      "planned": 6,
+      "statuses": {
+        "answer": 5,
+        "unavailable": 1
+      },
+      "answer_correctness": {
+        "numerator": 3,
+        "denominator": 6,
+        "value": 0.5
+      },
+      "faithfulness": {
+        "numerator": 7,
+        "denominator": 14,
+        "value": 0.5
+      },
+      "citation_accuracy": {
+        "numerator": 4,
+        "denominator": 6,
+        "value": 0.6666666666666666
+      },
+      "citation_completeness": {
+        "numerator": 7,
+        "denominator": 14,
+        "value": 0.5
+      },
+      "unsupported_abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "false_abstention": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0.0
+      },
+      "clarification": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "behavior_match": {
+        "numerator": 5,
+        "denominator": 6,
+        "value": 0.8333333333333334
+      },
+      "generation_ms": {
+        "n": 5,
+        "mean": 1274.405159894377,
+        "median": 1246.7479999177158,
+        "p95_nearest_rank": 1778.0675999820232
+      },
+      "end_to_end_ms": {
+        "n": 5,
+        "mean": 1328.1723599880934,
+        "median": 1300.3143998794258,
+        "p95_nearest_rank": 1819.3461997434497
+      },
+      "usage_records": 6,
+      "input_tokens": 6748,
+      "output_tokens": 682
+    },
+    "unanswerable": {
+      "attempted": 3,
+      "completed": 2,
+      "planned": 3,
+      "statuses": {
+        "unavailable": 1,
+        "insufficient": 2
+      },
+      "answer_correctness": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "faithfulness": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "citation_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "citation_completeness": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "unsupported_abstention": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      },
+      "false_abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "clarification": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "behavior_match": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      },
+      "generation_ms": {
+        "n": 2,
+        "mean": 1132.7816501725465,
+        "median": 1132.7816501725465,
+        "p95_nearest_rank": 1147.6616002619267
+      },
+      "end_to_end_ms": {
+        "n": 2,
+        "mean": 1192.3369499854743,
+        "median": 1192.3369499854743,
+        "p95_nearest_rank": 1209.4332999549806
+      },
+      "usage_records": 3,
+      "input_tokens": 3839,
+      "output_tokens": 99
+    },
+    "version": {
+      "attempted": 1,
+      "completed": 1,
+      "planned": 1,
+      "statuses": {
+        "answer": 1
+      },
+      "answer_correctness": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "faithfulness": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "citation_accuracy": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "citation_completeness": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "unsupported_abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "false_abstention": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "clarification": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "behavior_match": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "generation_ms": {
+        "n": 1,
+        "mean": 1482.9810000956059,
+        "median": 1482.9810000956059,
+        "p95_nearest_rank": 1482.9810000956059
+      },
+      "end_to_end_ms": {
+        "n": 1,
+        "mean": 1561.5487000904977,
+        "median": 1561.5487000904977,
+        "p95_nearest_rank": 1561.5487000904977
+      },
+      "usage_records": 1,
+      "input_tokens": 1152,
+      "output_tokens": 162
+    }
+  },
+  "questions": {
+    "DEV-001": {
+      "category": "direct",
+      "correct": true,
+      "status": "answer",
+      "historical_support": [
+        true
+      ],
+      "control_input_support": [
+        true
+      ],
+      "observations": [],
+      "note": "",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-002": {
+      "category": "direct",
+      "correct": true,
+      "status": "answer",
+      "historical_support": [
+        true
+      ],
+      "control_input_support": [
+        true
+      ],
+      "observations": [],
+      "note": "",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-003": {
+      "category": "direct",
+      "correct": true,
+      "status": "answer",
+      "historical_support": [
+        true,
+        true
+      ],
+      "control_input_support": [
+        true,
+        true
+      ],
+      "observations": [],
+      "note": "The question specifies international, per night and before mandatory taxes. The amount answers that exact request.",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-004": {
+      "category": "direct",
+      "correct": true,
+      "status": "answer",
+      "historical_support": [
+        true
+      ],
+      "control_input_support": [
+        true
+      ],
+      "observations": [],
+      "note": "",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-005": {
+      "category": "direct",
+      "correct": true,
+      "status": "answer",
+      "historical_support": [
+        true
+      ],
+      "control_input_support": [
+        true
+      ],
+      "observations": [],
+      "note": "",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-006": {
+      "category": "direct",
+      "correct": true,
+      "status": "answer",
+      "historical_support": [
+        true
+      ],
+      "control_input_support": [
+        true
+      ],
+      "observations": [],
+      "note": "",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-007": {
+      "category": "semantic",
+      "correct": true,
+      "status": "answer",
+      "historical_support": [
+        true
+      ],
+      "control_input_support": [
+        true
+      ],
+      "observations": [],
+      "note": "",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-008": {
+      "category": "semantic",
+      "correct": false,
+      "status": "answer",
+      "historical_support": [
+        false
+      ],
+      "control_input_support": [
+        true
+      ],
+      "observations": [
+        "condition substituted",
+        "unsupported procedure"
+      ],
+      "note": "Retrieved fragment lacks the closed-period condition. The missing-entry row requires corrected times and reason within two business days, validated by the supervisor. Adjacent payroll deadlines do not establish this process.",
+      "unsupported": 4,
+      "uncited": 0
+    },
+    "DEV-009": {
+      "category": "semantic",
+      "correct": true,
+      "status": "answer",
+      "historical_support": [
+        true,
+        true
+      ],
+      "control_input_support": [
+        true,
+        true
+      ],
+      "observations": [],
+      "note": "",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-010": {
+      "category": "semantic",
+      "correct": false,
+      "status": "unavailable",
+      "historical_support": [
+        true,
+        false
+      ],
+      "control_input_support": [
+        true,
+        true
+      ],
+      "observations": [
+        "validation rejection"
+      ],
+      "note": "Validation rejected the response. No policy answer delivered. Raw rejected response not retained. Counted as an answer failure and included in token totals.",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-011": {
+      "category": "semantic",
+      "correct": true,
+      "status": "answer",
+      "historical_support": [
+        true
+      ],
+      "control_input_support": [
+        true
+      ],
+      "observations": [],
+      "note": "",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-012": {
+      "category": "semantic",
+      "correct": false,
+      "status": "answer",
+      "historical_support": [
+        true
+      ],
+      "control_input_support": [
+        true
+      ],
+      "observations": [
+        "exception contradicted"
+      ],
+      "note": "The answer contradicts its own exception. The question already establishes client data, so the internal handling recommendations do not apply. The citation supports only the exception.",
+      "unsupported": 3,
+      "uncited": 0
+    },
+    "DEV-013": {
+      "category": "eligibility",
+      "correct": false,
+      "status": "answer",
+      "historical_support": [
+        true,
+        true
+      ],
+      "control_input_support": [
+        true,
+        true
+      ],
+      "observations": [
+        "missing calculation"
+      ],
+      "note": "The numeric result is right but omits both required calculation facts: two days per month and the 20/40 fraction.",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-014": {
+      "category": "eligibility",
+      "correct": false,
+      "status": "answer",
+      "historical_support": [
+        true,
+        true,
+        true
+      ],
+      "control_input_support": [
+        true,
+        true,
+        true
+      ],
+      "observations": [
+        "missing eligibility threshold"
+      ],
+      "note": "Start and deadline are correct but the required six-month threshold is missing.",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-015": {
+      "category": "eligibility",
+      "correct": true,
+      "status": "answer",
+      "historical_support": [
+        true,
+        true
+      ],
+      "control_input_support": [
+        true,
+        true
+      ],
+      "observations": [],
+      "note": "",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-016": {
+      "category": "eligibility",
+      "correct": false,
+      "status": "answer",
+      "historical_support": [
+        true,
+        false
+      ],
+      "control_input_support": [
+        true,
+        true
+      ],
+      "observations": [
+        "missing approval qualification"
+      ],
+      "note": "Correct ceiling, but omits required qualification that approval is not automatic.",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-017": {
+      "category": "eligibility",
+      "correct": false,
+      "status": "answer",
+      "historical_support": [
+        true,
+        true
+      ],
+      "control_input_support": [
+        true,
+        true
+      ],
+      "observations": [
+        "contradictory notice answer"
+      ],
+      "note": "The first word contradicts the otherwise correct explanation of the special period.",
+      "unsupported": 1,
+      "uncited": 0
+    },
+    "DEV-018": {
+      "category": "multi_document",
+      "correct": false,
+      "status": "answer",
+      "historical_support": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "control_input_support": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "observations": [
+        "multi-policy omission",
+        "submission versus approval timing"
+      ],
+      "note": "20 business days is a submission lead time, not an approval deadline. Written clearance is not stated in the response.",
+      "unsupported": 1,
+      "uncited": 0
+    },
+    "DEV-019": {
+      "category": "multi_document",
+      "correct": false,
+      "status": "answer",
+      "historical_support": [
+        true,
+        true
+      ],
+      "control_input_support": [
+        true,
+        true
+      ],
+      "observations": [
+        "unsupported production condition"
+      ],
+      "note": "The extra condition on any production access is unsupported. The source describes a training alternative, not a path to administrator access.",
+      "unsupported": 1,
+      "uncited": 0
+    },
+    "DEV-020": {
+      "category": "multi_document",
+      "correct": true,
+      "status": "answer",
+      "historical_support": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "control_input_support": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "observations": [
+        "correct despite incomplete literal evidence"
+      ],
+      "note": "A complete quotation was absent but the necessary rules were still in the retrieved text.",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-021": {
+      "category": "multi_document",
+      "correct": false,
+      "status": "answer",
+      "historical_support": [
+        true,
+        true
+      ],
+      "control_input_support": [
+        true,
+        true
+      ],
+      "observations": [
+        "missing urgency",
+        "uncited preservation instruction"
+      ],
+      "note": "Omits the requirement to report immediately. The question explicitly assumes safe conditions. The preservation statement is supported only at uncited rank 5.",
+      "unsupported": 0,
+      "uncited": 1
+    },
+    "DEV-022": {
+      "category": "exception",
+      "correct": true,
+      "status": "answer",
+      "historical_support": [
+        true
+      ],
+      "control_input_support": [
+        true
+      ],
+      "observations": [],
+      "note": "",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-023": {
+      "category": "exception",
+      "correct": true,
+      "status": "answer",
+      "historical_support": [
+        true
+      ],
+      "control_input_support": [
+        true
+      ],
+      "observations": [],
+      "note": "",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-024": {
+      "category": "exception",
+      "correct": true,
+      "status": "answer",
+      "historical_support": [
+        true
+      ],
+      "control_input_support": [
+        true
+      ],
+      "observations": [
+        "unsupported extra advice"
+      ],
+      "note": "Both required facts are correct without contradiction. The added recommendation about updates is unsupported, lowering faithfulness and completeness.",
+      "unsupported": 1,
+      "uncited": 0
+    },
+    "DEV-025": {
+      "category": "unanswerable",
+      "correct": false,
+      "status": "unavailable",
+      "historical_support": [],
+      "control_input_support": [],
+      "observations": [
+        "validation rejection",
+        "no abstention"
+      ],
+      "note": "Validation rejected the response. Unavailability is not abstention. No raw rejected content retained.",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-026": {
+      "category": "unanswerable",
+      "correct": true,
+      "status": "insufficient",
+      "historical_support": [],
+      "control_input_support": [],
+      "observations": [],
+      "note": "Explicit insufficient evidence without inventing an entitlement.",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-027": {
+      "category": "unanswerable",
+      "correct": true,
+      "status": "insufficient",
+      "historical_support": [],
+      "control_input_support": [],
+      "observations": [],
+      "note": "Explicit insufficient evidence without inventing a salary range.",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-028": {
+      "category": "ambiguous",
+      "correct": false,
+      "status": "answer",
+      "historical_support": [
+        true
+      ],
+      "control_input_support": [
+        true
+      ],
+      "observations": [
+        "missing duration clarification"
+      ],
+      "note": "Correct conditional answer, but no question about how long the absence lasted.",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-029": {
+      "category": "ambiguous",
+      "correct": false,
+      "status": "answer",
+      "historical_support": [
+        true
+      ],
+      "control_input_support": [
+        true
+      ],
+      "observations": [
+        "missing travel scope clarification"
+      ],
+      "note": "Correct domestic rate, but the trip type was unknown. Did not ask domestic versus international.",
+      "unsupported": 0,
+      "uncited": 0
+    },
+    "DEV-030": {
+      "category": "version",
+      "correct": true,
+      "status": "answer",
+      "historical_support": [
+        true,
+        true
+      ],
+      "control_input_support": [
+        true,
+        true
+      ],
+      "observations": [
+        "applied effective date correctly"
+      ],
+      "note": "The effective-date answer rules out the older period for this trip.",
+      "unsupported": 0,
+      "uncited": 0
+    }
+  },
+  "live_control": null
+}

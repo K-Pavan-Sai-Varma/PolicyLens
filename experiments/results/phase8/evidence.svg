@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="369" viewBox="0 0 1120 369" role="img" aria-label="Answerable development questions by category">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#142f45">
+<text x="26" y="36" font-size="24" font-weight="700">Answerable development questions by category</text>
+<text x="26" y="63" font-size="15" font-weight="400">Phase 4 support uses corrected scoring. Top-4 measures input only. No new generation score.</text>
+<text x="26" y="101" font-size="15" font-weight="700">Case</text>
+<text x="26" y="137" font-size="16" font-weight="600">direct</text>
+<text x="26" y="174" font-size="16" font-weight="600">eligibility</text>
+<text x="26" y="211" font-size="16" font-weight="600">exception</text>
+<text x="26" y="248" font-size="16" font-weight="600">Multi-policy</text>
+<text x="26" y="285" font-size="16" font-weight="600">semantic</text>
+<text x="26" y="322" font-size="16" font-weight="600">version</text>
+<text x="165" y="101" font-size="15" font-weight="700">Questions</text>
+<rect x="165" y="123" width="144" height="15" fill="#e1e8ef"/>
+<rect x="165" y="123" width="144.00" height="15" fill="#097665"/>
+<text x="317" y="137" font-size="15" font-weight="400">6</text>
+<rect x="165" y="160" width="144" height="15" fill="#e1e8ef"/>
+<rect x="165" y="160" width="120.00" height="15" fill="#097665"/>
+<text x="317" y="174" font-size="15" font-weight="400">5</text>
+<rect x="165" y="197" width="144" height="15" fill="#e1e8ef"/>
+<rect x="165" y="197" width="72.00" height="15" fill="#097665"/>
+<text x="317" y="211" font-size="15" font-weight="400">3</text>
+<rect x="165" y="234" width="144" height="15" fill="#e1e8ef"/>
+<rect x="165" y="234" width="96.00" height="15" fill="#097665"/>
+<text x="317" y="248" font-size="15" font-weight="400">4</text>
+<rect x="165" y="271" width="144" height="15" fill="#e1e8ef"/>
+<rect x="165" y="271" width="144.00" height="15" fill="#097665"/>
+<text x="317" y="285" font-size="15" font-weight="400">6</text>
+<rect x="165" y="308" width="144" height="15" fill="#e1e8ef"/>
+<rect x="165" y="308" width="24.00" height="15" fill="#097665"/>
+<text x="317" y="322" font-size="15" font-weight="400">1</text>
+<text x="401" y="101" font-size="15" font-weight="700">Old support %</text>
+<rect x="401" y="123" width="144" height="15" fill="#e1e8ef"/>
+<rect x="401" y="123" width="144.00" height="15" fill="#3874ac"/>
+<text x="553" y="137" font-size="15" font-weight="400">100.0</text>
+<rect x="401" y="160" width="144" height="15" fill="#e1e8ef"/>
+<rect x="401" y="160" width="115.20" height="15" fill="#3874ac"/>
+<text x="553" y="174" font-size="15" font-weight="400">80.0</text>
+<rect x="401" y="197" width="144" height="15" fill="#e1e8ef"/>
+<rect x="401" y="197" width="144.00" height="15" fill="#3874ac"/>
+<text x="553" y="211" font-size="15" font-weight="400">100.0</text>
+<rect x="401" y="234" width="144" height="15" fill="#e1e8ef"/>
+<rect x="401" y="234" width="72.00" height="15" fill="#3874ac"/>
+<text x="553" y="248" font-size="15" font-weight="400">50.0</text>
+<rect x="401" y="271" width="144" height="15" fill="#e1e8ef"/>
+<rect x="401" y="271" width="96.00" height="15" fill="#3874ac"/>
+<text x="553" y="285" font-size="15" font-weight="400">66.7</text>
+<rect x="401" y="308" width="144" height="15" fill="#e1e8ef"/>
+<rect x="401" y="308" width="144.00" height="15" fill="#3874ac"/>
+<text x="553" y="322" font-size="15" font-weight="400">100.0</text>
+<text x="637" y="101" font-size="15" font-weight="700">Top-4 support %</text>
+<rect x="637" y="123" width="144" height="15" fill="#e1e8ef"/>
+<rect x="637" y="123" width="144.00" height="15" fill="#87599f"/>
+<text x="789" y="137" font-size="15" font-weight="400">100.0</text>
+<rect x="637" y="160" width="144" height="15" fill="#e1e8ef"/>
+<rect x="637" y="160" width="144.00" height="15" fill="#87599f"/>
+<text x="789" y="174" font-size="15" font-weight="400">100.0</text>
+<rect x="637" y="197" width="144" height="15" fill="#e1e8ef"/>
+<rect x="637" y="197" width="144.00" height="15" fill="#87599f"/>
+<text x="789" y="211" font-size="15" font-weight="400">100.0</text>
+<rect x="637" y="234" width="144" height="15" fill="#e1e8ef"/>
+<rect x="637" y="234" width="144.00" height="15" fill="#87599f"/>
+<text x="789" y="248" font-size="15" font-weight="400">100.0</text>
+<rect x="637" y="271" width="144" height="15" fill="#e1e8ef"/>
+<rect x="637" y="271" width="144.00" height="15" fill="#87599f"/>
+<text x="789" y="285" font-size="15" font-weight="400">100.0</text>
+<rect x="637" y="308" width="144" height="15" fill="#e1e8ef"/>
+<rect x="637" y="308" width="144.00" height="15" fill="#87599f"/>
+<text x="789" y="322" font-size="15" font-weight="400">100.0</text>
+<text x="873" y="101" font-size="15" font-weight="700">Phase 4 strict %</text>
+<rect x="873" y="123" width="144" height="15" fill="#e1e8ef"/>
+<rect x="873" y="123" width="144.00" height="15" fill="#b65b29"/>
+<text x="1025" y="137" font-size="15" font-weight="400">100.0</text>
+<rect x="873" y="160" width="144" height="15" fill="#e1e8ef"/>
+<rect x="873" y="160" width="28.80" height="15" fill="#b65b29"/>
+<text x="1025" y="174" font-size="15" font-weight="400">20.0</text>
+<rect x="873" y="197" width="144" height="15" fill="#e1e8ef"/>
+<rect x="873" y="197" width="144.00" height="15" fill="#b65b29"/>
+<text x="1025" y="211" font-size="15" font-weight="400">100.0</text>
+<rect x="873" y="234" width="144" height="15" fill="#e1e8ef"/>
+<rect x="873" y="234" width="36.00" height="15" fill="#b65b29"/>
+<text x="1025" y="248" font-size="15" font-weight="400">25.0</text>
+<rect x="873" y="271" width="144" height="15" fill="#e1e8ef"/>
+<rect x="873" y="271" width="72.00" height="15" fill="#b65b29"/>
+<text x="1025" y="285" font-size="15" font-weight="400">50.0</text>
+<rect x="873" y="308" width="144" height="15" fill="#e1e8ef"/>
+<rect x="873" y="308" width="144.00" height="15" fill="#b65b29"/>
+<text x="1025" y="322" font-size="15" font-weight="400">100.0</text>
+</g></svg>
