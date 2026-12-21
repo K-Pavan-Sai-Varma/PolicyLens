@@ -117,3 +117,11 @@ The [live runner](scripts/live_phase4.py) attempted all 30 development questions
 ### Questions reserved for later authorized investigation
 
 Which missed excerpts remove a decision-changing condition? Which answers fail despite sufficient context? Can rejection categories be diagnosed without retaining sensitive text? These remain open. The recorded baseline and frozen evaluation release are the comparison points for future work.
+
+## Phase 5 — Establishing comparable evidence judgments
+
+**Resolved measurement error.** DEV-018 contains a quotation covering two numbered steps. The original check translated only a leading PDF number such as 01 to the serialized 1. form. It missed the internal 02 marker despite the complete passage being present. The [new scorer](app/phase5/scoring.py) matches actual procedure text, maps verified evidence to exact source character intervals and checks the union of returned intervals without bridging absent words. This handles overlaps without duplicating words. The historical 39/45 stays frozen. Rescoring gives 40/45, still 22/27 complete because another passage for the same question was absent.
+
+**Diagnosed baseline misses.** All five cases reproduced the original Top-5 IDs using exhaustive cosine scores. Four missing chunks ranked sixth and one seventh. DEV-008 had an intact but lower-ranked table row. DEV-016 and DEV-020 split a required quote at the 192-token boundary. DEV-010 and DEV-018 stranded notes separately from the main rule. The [diagnostic](experiments/results/phase5/diagnosis.json) shows ordering and cut points, not why an encoder assigns a particular score. No evidence of silent truncation was found.
+
+**Interview lesson.** Verify measurement invariants before ranking alternatives. A formatting error can look like a retrieval miss. Score page hits, complete source spans and answer correctness independently.

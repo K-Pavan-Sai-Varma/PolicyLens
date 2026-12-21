@@ -64,3 +64,19 @@ Runner ac2eefd used the frozen ae8f3d2 retrieval run, ground-v1, temperature 0, 
 DEV-010 and DEV-025 failed validation. Their original rejected text was not retained, so claim and citation quality cannot be graded for either. They count as failures in the applicable question-level measures, with usage retained. The 26 delivered policy answers include two that should have asked for clarification. DEV-028 provided a conditional rule and DEV-029 selected a domestic cap without asking for trip type. Neither counted as clarification.
 
 A 100% page recall score and 81.48% complete evidence rate describe different outcomes. DEV-008 returned a fragment about closed payroll periods instead of the missing clock-out row. DEV-020 retained enough facts even with a missing full excerpt. DEV-012 contradicted the retrieved client-data exception despite full evidence. DEV-021 grounded preservation of event history in rank 5 without citing it. These cases distinguish retrieval gaps, incorrect reasoning and incomplete citation selection. Investigate in later authorized phases. No baseline settings were changed.
+
+## EX-005-00 | Development-only baseline diagnosis
+
+Milestone 3 approved. Use the archived Phase 4 split audit and owner authorization for progression. No additional independent reviewer finding is claimed. Do not open the held-out split. The reference is EX-004-01, v2 corpus, development v1.0.0 only. Run scripts.diagnose_phase5 to reproduce [the five cases](experiments/results/phase5/diagnosis.json). Phase 4 files remain immutable.
+
+Recomputed all five page metrics from first relevant page occurrences, including duplicate slots. The denominator is 27 of 30 questions with evidence (including two clarifications), 31 question-page requirements and 45 excerpts. Three unsupported queries contribute only latency and candidate records. For interval coverage a complete question requires every verified span. Historical literal coverage was 39/45. Correcting the internal list marker on DEV-018 gives 40/45 with the same 22/27 complete. All Phase 5 comparisons use the corrected rule.
+
+| ID | Relevant section | Missing baseline content | Cosine / fifth score | Rank |
+|---|---|---|---|---:|
+| DEV-008 | AGT-02.4 | Missing-entry row intact in ordinal 0, closed-period fragment ranked second | .348 / .379 | 7 |
+| DEV-010 | AGT-04.1 | Mid-month note separate from calculation | .463 / .474 | 6 |
+| DEV-016 | AGT-03.1 | Last words of remote approval qualification | .442 / .453 | 6 |
+| DEV-018 | AGT-03.4 | Closing distinction between expense approval and work clearance | .456 / .459 | 6 |
+| DEV-020 | AGT-09.2 | Remainder of probation note across the boundary | .449 / .481 | 6 |
+
+Query weighting and internal model causes remain unknown. Maintain K=5. Compare boundary choices and context separately from encoder changes. No generation run.

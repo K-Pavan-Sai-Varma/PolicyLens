@@ -1,0 +1,219 @@
+{
+  "DEV-008": {
+    "fifth_score": 0.3789941072463989,
+    "missing": [
+      {
+        "evidence_number": 1,
+        "section": "AGT-02.4",
+        "canonical_found": false,
+        "legacy_found": false,
+        "kind": "table",
+        "span": [
+          509,
+          640
+        ],
+        "chunks": [
+          {
+            "rank": 2,
+            "ordinal": 1,
+            "cosine": 0.4217386245727539,
+            "tokens": 66,
+            "start": 945,
+            "end": 1165,
+            "intersects": false
+          },
+          {
+            "rank": 7,
+            "ordinal": 0,
+            "cosine": 0.34793153405189514,
+            "tokens": 192,
+            "start": 0,
+            "end": 944,
+            "intersects": true
+          }
+        ],
+        "boundary": "\n3. For a closed period, open a payroll correction ticket wi"
+      }
+    ]
+  },
+  "DEV-010": {
+    "fifth_score": 0.4735310673713684,
+    "missing": [
+      {
+        "evidence_number": 2,
+        "section": "AGT-04.1",
+        "canonical_found": false,
+        "legacy_found": false,
+        "kind": "text",
+        "span": [
+          1123,
+          1277
+        ],
+        "chunks": [
+          {
+            "rank": 1,
+            "ordinal": 0,
+            "cosine": 0.6177436709403992,
+            "tokens": 192,
+            "start": 0,
+            "end": 972,
+            "intersects": false
+          },
+          {
+            "rank": 6,
+            "ordinal": 1,
+            "cosine": 0.4632332921028137,
+            "tokens": 76,
+            "start": 973,
+            "end": 1277,
+            "intersects": true
+          }
+        ],
+        "boundary": " leave counts as payable time.\n3. For hourly appointments, v"
+      }
+    ]
+  },
+  "DEV-016": {
+    "fifth_score": 0.4525409936904907,
+    "missing": [
+      {
+        "evidence_number": 2,
+        "section": "AGT-03.1",
+        "canonical_found": false,
+        "legacy_found": false,
+        "kind": "text",
+        "span": [
+          880,
+          998
+        ],
+        "chunks": [
+          {
+            "rank": 1,
+            "ordinal": 0,
+            "cosine": 0.5624369978904724,
+            "tokens": 192,
+            "start": 0,
+            "end": 983,
+            "intersects": true
+          },
+          {
+            "rank": 6,
+            "ordinal": 1,
+            "cosine": 0.44170060753822327,
+            "tokens": 44,
+            "start": 984,
+            "end": 1156,
+            "intersects": true
+          }
+        ],
+        "boundary": " creates no automatic right to work remotely.\nSuperseded rul"
+      }
+    ]
+  },
+  "DEV-018": {
+    "fifth_score": 0.45891523361206055,
+    "missing": [
+      {
+        "evidence_number": 3,
+        "section": "AGT-03.4",
+        "canonical_found": true,
+        "legacy_found": false,
+        "kind": "text",
+        "span": [
+          673,
+          963
+        ],
+        "chunks": [
+          {
+            "rank": 1,
+            "ordinal": 0,
+            "cosine": 0.597142219543457,
+            "tokens": 192,
+            "start": 0,
+            "end": 1073,
+            "intersects": true
+          },
+          {
+            "rank": 6,
+            "ordinal": 1,
+            "cosine": 0.45614802837371826,
+            "tokens": 42,
+            "start": 1074,
+            "end": 1268,
+            "intersects": false
+          }
+        ],
+        "boundary": "rnet is a personal cost unless a written accommodation appli"
+      },
+      {
+        "evidence_number": 4,
+        "section": "AGT-03.4",
+        "canonical_found": false,
+        "legacy_found": false,
+        "kind": "text",
+        "span": [
+          1107,
+          1268
+        ],
+        "chunks": [
+          {
+            "rank": 1,
+            "ordinal": 0,
+            "cosine": 0.597142219543457,
+            "tokens": 192,
+            "start": 0,
+            "end": 1073,
+            "intersects": false
+          },
+          {
+            "rank": 6,
+            "ordinal": 1,
+            "cosine": 0.45614802837371826,
+            "tokens": 42,
+            "start": 1074,
+            "end": 1268,
+            "intersects": true
+          }
+        ],
+        "boundary": "rnet is a personal cost unless a written accommodation appli"
+      }
+    ]
+  },
+  "DEV-020": {
+    "fifth_score": 0.48116034269332886,
+    "missing": [
+      {
+        "evidence_number": 2,
+        "section": "AGT-09.2",
+        "canonical_found": false,
+        "legacy_found": false,
+        "kind": "text",
+        "span": [
+          978,
+          1121
+        ],
+        "chunks": [
+          {
+            "rank": 1,
+            "ordinal": 0,
+            "cosine": 0.6368847489356995,
+            "tokens": 192,
+            "start": 0,
+            "end": 1015,
+            "intersects": true
+          },
+          {
+            "rank": 6,
+            "ordinal": 1,
+            "cosine": 0.4489590525627136,
+            "tokens": 39,
+            "start": 1016,
+            "end": 1121,
+            "intersects": true
+          }
+        ],
+        "boundary": "on does not delay annual leave accrual under AGT-02 p.1. The"
+      }
+    ]
+  }
+}
