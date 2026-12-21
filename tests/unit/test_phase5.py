@@ -33,3 +33,11 @@ class Coverage(unittest.TestCase):
     def test_distribution(self):
         self.assertEqual(distribution(range(1, 21))["p95"], 19)
         self.assertEqual(PLAN["control"], ["fixed", 192, 0, "L6", False])
+
+    def test_repeated_tail(self):
+        from unittest.mock import patch
+        page = {"section_heading": "Rule", "blocks": [{"type":"paragraph","text":"days. five days."}]}
+        enc = type("Short", (), {"limit":224})()
+        pieces = [("Rule\ndays. five", []), ("Rule\ndays.", [])]
+        with patch("app.phase5.splitting.split_page", return_value=pieces):
+            self.assertEqual(list(windows(page, enc, 224, 0, "fixed")), [(0,10), (11,16)])

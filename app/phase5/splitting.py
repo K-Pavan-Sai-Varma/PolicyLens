@@ -34,10 +34,12 @@ def windows(page, enc, cap, overlap, method):
     prefix = page["section_heading"] + "\n"
     require(cap <= enc.limit and overlap in (0, 10, 20), "Unsupported budget")
     if method == "fixed" and not overlap:
+        cursor = 0
         for text, _ in split_page(page, enc, cap):
             part = text[len(prefix):]
-            a = body.index(part)
-            yield a, a + len(part)
+            a = body.index(part, cursor)
+            cursor = a + len(part)
+            yield a, cursor
         return
     words, blocks, sentences, groups = cuts(page, body, method)
     scores = {}
