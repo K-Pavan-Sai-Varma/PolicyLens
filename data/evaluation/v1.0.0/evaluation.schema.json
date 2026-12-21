@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "split",
+    "records"
+  ],
+  "properties": {
+    "version": {
+      "enum": [
+        "1.0.0"
+      ]
+    },
+    "split": {
+      "enum": [
+        "development",
+        "held_out"
+      ]
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "question",
+          "expected_behavior",
+          "intent",
+          "answerability",
+          "expected_answer",
+          "required_facts",
+          "clarification",
+          "evidence",
+          "review_note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "enum": [
+              "direct",
+              "semantic",
+              "eligibility",
+              "multi_document",
+              "exception",
+              "unanswerable",
+              "ambiguous",
+              "version"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_behavior": {
+            "enum": [
+              "answer",
+              "clarify",
+              "abstain"
+            ]
+          },
+          "intent": {
+            "type": "string",
+            "minLength": 1
+          },
+          "answerability": {
+            "enum": [
+              "answerable",
+              "ambiguous",
+              "unanswerable"
+            ]
+          },
+          "expected_answer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_facts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "clarification": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "document_id",
+                "version",
+                "page",
+                "section",
+                "kind",
+                "header",
+                "quote"
+              ],
+              "properties": {
+                "document_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "version": {
+                  "enum": [
+                    "2.0"
+                  ]
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "enum": [
+                    "table",
+                    "text"
+                  ]
+                },
+                "header": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "review_note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  }
+}

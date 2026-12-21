@@ -1,0 +1,931 @@
+{
+  "version": "1.0.0",
+  "split": "development",
+  "records": [
+    {
+      "id": "DEV-001",
+      "category": "direct",
+      "intent": "work_calendar",
+      "question": "Which days count as business days at Asteron?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Monday through Friday count, except holidays at your home office.",
+      "required_facts": [
+        "Monday through Friday",
+        "Exclude home-office holidays"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-01",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Who follows the handbook",
+          "kind": "text",
+          "header": null,
+          "quote": "Rule order: mandatory local protections prevail. HR documents any more favorable binding terms. A business day is Monday to Friday excluding holidays at the home office. Unqualified days are calendar days."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-002",
+      "category": "direct",
+      "intent": "sick_allowance",
+      "question": "What is the annual paid sick leave limit for contractual employees?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Contractual employees get up to six scheduled sick days per calendar year.",
+      "required_facts": [
+        "Six scheduled days",
+        "Per calendar year"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-02",
+          "version": "2.0",
+          "page": 3,
+          "section": "3. Illness and recovery",
+          "kind": "table",
+          "header": "Category Maximum per calendar year After exhaustion",
+          "quote": "Contractual 6 scheduled days HR checks contract terms"
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-003",
+      "category": "direct",
+      "intent": "hotel_limit",
+      "question": "What is the international lodging ceiling per night before mandatory taxes?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "The international room limit is USD 220 per night before mandatory taxes.",
+      "required_facts": [
+        "USD 220 per night",
+        "Mandatory taxes excluded from the ceiling"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-05",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Accommodation and meal limits",
+          "kind": "text",
+          "header": null,
+          "quote": "Finance reimburses actual eligible spend up to the following USD-equivalent limits. The trip destination determines the band. A domestic trip stays within the home-office country. An international trip crosses its border."
+        },
+        {
+          "document_id": "AGT-05",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Accommodation and meal limits",
+          "kind": "table",
+          "header": "Expense Domestic International",
+          "quote": "Room per night $140 before mandatory taxes $220 before mandatory taxes"
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-004",
+      "category": "direct",
+      "intent": "bank_review",
+      "question": "Who reviews a bank account change and what record is required?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "The payroll verification officer reviews a verified portal request.",
+      "required_facts": [
+        "Payroll verification officer",
+        "Verified portal request"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-04",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Pay dates and corrections",
+          "kind": "table",
+          "header": "Change Supporting record Responsible reviewer",
+          "quote": "Bank account Verified portal request Payroll verification officer"
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-005",
+      "category": "direct",
+      "intent": "contract_appraisal",
+      "question": "When does a contract sponsor assess deliverables?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "The sponsor assesses them each quarter and at contract end.",
+      "required_facts": [
+        "Each quarter",
+        "At contract end"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-07",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Review cycle and participation",
+          "kind": "table",
+          "header": "Category Review method Eligibility date",
+          "quote": "Contractual Sponsor assessment against deliverables Each quarter and contract end"
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-006",
+      "category": "direct",
+      "intent": "admin_expiry",
+      "question": "How long does approved privileged IT access last without a new approval?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "It expires after eight hours unless a new request is approved.",
+      "required_facts": [
+        "Eight hours",
+        "Renewal requires an approved new request"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-08",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Accounts and device access",
+          "kind": "text",
+          "header": null,
+          "quote": "02 The system owner authorizes access. Security must also approve privileged requests, which expire after eight hours unless a new request is approved."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-007",
+      "category": "semantic",
+      "intent": "anonymous_tracking",
+      "question": "Can I flag unwanted contact without putting my name on it and still follow up?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Yes. Use the anonymous ethics form and keep the case number to track progress.",
+      "required_facts": [
+        "Anonymous ethics form",
+        "Case number for follow-up"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-01",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Respect and fair treatment",
+          "kind": "text",
+          "header": null,
+          "quote": "02 Send the Ethics desk dates, the conduct observed and any witnesses. You may report anonymously through the ethics form and use the case number to check progress."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-008",
+      "category": "semantic",
+      "intent": "missing_punch",
+      "question": "I forgot to clock out yesterday. What do I send, by when, and who checks it?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Submit corrected times and the reason within two business days for supervisor validation.",
+      "required_facts": [
+        "Corrected times and reason",
+        "Within two business days",
+        "Supervisor validates"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-02",
+          "version": "2.0",
+          "page": 4,
+          "section": "4. Attendance and shift records",
+          "kind": "table",
+          "header": "Event Employee action Reviewer",
+          "quote": "Missing entry Submit corrected times and reason within two business days Supervisor validates"
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-009",
+      "category": "semantic",
+      "intent": "home_outage",
+      "question": "My home broadband has been down for 75 minutes. Should I just head to the office on my own?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Get your supervisor's instructions before leaving. Agree on safe alternative duties or an office return.",
+      "required_facts": [
+        "Supervisor decides before commuting",
+        "Alternative duties or return to office"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-03",
+          "version": "2.0",
+          "page": 3,
+          "section": "3. Availability and interruptions",
+          "kind": "table",
+          "header": "Event First action Escalation point",
+          "quote": "Outage over one hour Agree safe alternative duties or office return Supervisor decides"
+        },
+        {
+          "document_id": "AGT-03",
+          "version": "2.0",
+          "page": 3,
+          "section": "3. Availability and interruptions",
+          "kind": "text",
+          "header": null,
+          "quote": "02 Obtain the supervisor's instruction before commuting or changing location. Never move a client call to an open public space."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-010",
+      "category": "semantic",
+      "intent": "partial_pay",
+      "question": "I joined halfway through a month on a fixed salary. How is the first pay packet worked out, including paid time off?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Multiply monthly pay by payable scheduled hours divided by scheduled hours for the whole month. Paid leave counts toward payable hours.",
+      "required_facts": [
+        "Prorate monthly pay by payable scheduled hours over whole-month scheduled hours",
+        "Include paid leave"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-04",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Pay structure and eligibility",
+          "kind": "text",
+          "header": null,
+          "quote": "02 For fixed monthly amounts, divide payable scheduled hours by scheduled hours in the whole month and multiply by monthly pay. Paid leave counts as payable time."
+        },
+        {
+          "document_id": "AGT-04",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Pay structure and eligibility",
+          "kind": "text",
+          "header": null,
+          "quote": "An employee who joins mid-month receives a prorated first payment. Business travel expenses follow AGT-05 p.3 and do not increase the base for incentives."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-011",
+      "category": "semantic",
+      "intent": "calibration_evidence",
+      "question": "My team wants to judge collaboration by an anonymous popularity poll. What should they use instead?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Exclude anonymous popularity scores and use specific examples from project partners.",
+      "required_facts": [
+        "Exclude anonymous popularity scores",
+        "Specific examples from project partners"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-07",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Evidence and calibration",
+          "kind": "table",
+          "header": "Dimension Useful evidence Exclude",
+          "quote": "Collaboration Specific examples from project partners Anonymous popularity scores"
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-012",
+      "category": "semantic",
+      "intent": "unmarked_data",
+      "question": "A spreadsheet of client records has no security marking. How should I treat it?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Treat it as restricted because it contains client information even without a label.",
+      "required_facts": [
+        "Unlabeled client information defaults to restricted"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-08",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Information handling",
+          "kind": "text",
+          "header": null,
+          "quote": "All staff, contractors and interns must classify company and client information before sharing it. The data owner sets the sensitivity level. Treat unlabeled material as internal unless it contains personal, client or security information, which defaults to restricted."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-013",
+      "category": "eligibility",
+      "intent": "part_time_accrual",
+      "question": "I am a permanent employee scheduled for 20 hours a week for a full month. How much annual leave accrues that month?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "One day. Multiply the permanent monthly rate of two days by 20 divided by 40.",
+      "required_facts": [
+        "Two-day full-time monthly rate",
+        "20/40 schedule factor",
+        "One day accrued"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-02",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Annual leave entitlement",
+          "kind": "table",
+          "header": "Category Annual leave Accrual for a full month",
+          "quote": "Permanent 24 days per year 2 days"
+        },
+        {
+          "document_id": "AGT-02",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Annual leave entitlement",
+          "kind": "text",
+          "header": null,
+          "quote": "01 For permanent and contractual staff, multiply the monthly rate by scheduled weekly hours divided by 40, capped at one full allocation. Annual leave posts at month end, including during probation."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-014",
+      "category": "eligibility",
+      "intent": "contract_medical",
+      "question": "My four-month contract was extended to eight months. When does my group medical eligibility start, and how long do I have to elect coverage?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "The term now meets the six-month threshold. Eligibility starts on the signed extension's effective date without backdating. Elect within 30 days of that date.",
+      "required_facts": [
+        "Six-month minimum",
+        "Signed extension effective date",
+        "No backdating",
+        "30-day election window"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-06",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Who can enroll",
+          "kind": "table",
+          "header": "Category Eligibility Eligible start date",
+          "quote": "Contractual Signed term of at least six months First day of qualifying term"
+        },
+        {
+          "document_id": "AGT-06",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Who can enroll",
+          "kind": "text",
+          "header": null,
+          "quote": "02 Submit elections within 30 days of the eligible start date. Benefits checks the appointment and returns a certificate showing the effective date."
+        },
+        {
+          "document_id": "AGT-06",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Who can enroll",
+          "kind": "text",
+          "header": null,
+          "quote": "A shorter contract extended to a qualifying term becomes eligible on the signed extension's effective date. Coverage is not backdated to the original start. Accident cover excludes routine medical treatment."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-015",
+      "category": "eligibility",
+      "intent": "intern_wellbeing",
+      "question": "As an active intern without group medical insurance, can I use confidential counseling and how many sessions do I get?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Yes. All active categories qualify regardless of medical coverage, with four sessions per person per calendar year.",
+      "required_facts": [
+        "Intern eligible without medical coverage",
+        "Four sessions per person per calendar year"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-06",
+          "version": "2.0",
+          "page": 4,
+          "section": "4. Wellness and coverage closure",
+          "kind": "text",
+          "header": null,
+          "quote": "All active appointment types may access confidential wellbeing support regardless of group medical eligibility. Counseling sessions are separate from medical claim limits. Managers receive scheduling information only when time away is requested."
+        },
+        {
+          "document_id": "AGT-06",
+          "version": "2.0",
+          "page": 4,
+          "section": "4. Wellness and coverage closure",
+          "kind": "table",
+          "header": "Service Allowance Access route",
+          "quote": "Counseling Four sessions per person per calendar year Confidential provider booking"
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-016",
+      "category": "eligibility",
+      "intent": "intern_remote",
+      "question": "I have completed five weeks of my internship. Can I work from home two days each week under the standard rule?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "No. After four completed weeks the ceiling is one supervised day per week, subject to approval.",
+      "required_facts": [
+        "Four completed placement weeks",
+        "One supervised day per week maximum",
+        "Not automatic"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-03",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Eligibility and weekly limits",
+          "kind": "table",
+          "header": "Category Maximum per week Eligibility condition",
+          "quote": "Intern 1 supervised day After four completed placement weeks"
+        },
+        {
+          "document_id": "AGT-03",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Eligibility and weekly limits",
+          "kind": "text",
+          "header": null,
+          "quote": "03 Request the schedule under AGT-03 p.2. A weekly limit is a ceiling and creates no automatic right to work remotely."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-017",
+      "category": "eligibility",
+      "intent": "notice_extension",
+      "question": "I am resigning as a permanent employee on extended probation. Does the confirmed employee notice period apply and when does counting start?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "No. Standard notice is 14 calendar days during an extension, starting the day after HR receives notice.",
+      "required_facts": [
+        "14 calendar days",
+        "Start the day after HR receives the submission"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-10",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Notice and final dates",
+          "kind": "text",
+          "header": null,
+          "quote": "Resignation is a voluntary early end to an appointment. Written notice begins on the calendar day after HR receives the submission. The final employment date is the last counted day, even when the last scheduled shift is earlier."
+        },
+        {
+          "document_id": "AGT-10",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Notice and final dates",
+          "kind": "table",
+          "header": "Category Calendar days Special condition",
+          "quote": "Permanent 30 after confirmation 14 during probation or extension"
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-018",
+      "category": "multi_document",
+      "intent": "international_clearance",
+      "question": "As a permanent employee going abroad for client work, when do I submit the travel request and who must separately clear my work location, by what lead time?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Submit the trip request at least 15 business days ahead. Submit the location request at least 20 business days ahead and wait for written HR, Legal and Security clearance before connecting.",
+      "required_facts": [
+        "Trip request at least 15 business days ahead",
+        "Location request at least 20 business days ahead",
+        "Written HR, Legal and Security review",
+        "Trip approval alone is insufficient"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-05",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Authorization before booking",
+          "kind": "text",
+          "header": null,
+          "quote": "01 Submit dates, destination, business purpose, estimated cost and cost center at least five business days before domestic travel or 15 before international travel."
+        },
+        {
+          "document_id": "AGT-03",
+          "version": "2.0",
+          "page": 4,
+          "section": "4. Location and equipment",
+          "kind": "table",
+          "header": "Location Default rule Additional clearance",
+          "quote": "Another country No access pending written review HR, Legal and Security"
+        },
+        {
+          "document_id": "AGT-03",
+          "version": "2.0",
+          "page": 4,
+          "section": "4. Location and equipment",
+          "kind": "text",
+          "header": null,
+          "quote": "01 Provide the city, country, proposed dates and data categories at least 20 business days before any international move. Use the restricted workplace form. 02 HR coordinates the review. Security may restrict systems or require a travel device. Wait for written clearance before connecting."
+        },
+        {
+          "document_id": "AGT-03",
+          "version": "2.0",
+          "page": 4,
+          "section": "4. Location and equipment",
+          "kind": "text",
+          "header": null,
+          "quote": "Company travel approval under AGT-05 p.1 covers trip expenses only. It never substitutes for international work clearance. Personal travel costs remain excluded."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-019",
+      "category": "multi_document",
+      "intent": "starter_privileges",
+      "question": "I am a new intern. After completing induction training on time, can I get production administrator access? What is the training deadline and safe alternative?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Complete conduct and security training within five business days. Interns cannot have privileged production access. A mentor must demonstrate administration in a training environment.",
+      "required_facts": [
+        "Conduct and security training within five business days",
+        "No privileged production access for interns",
+        "Mentor demonstration in training environment"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-09",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Starting an appointment",
+          "kind": "text",
+          "header": null,
+          "quote": "03 Complete conduct and security training within five business days. Restricted project access requires training completion and owner approval under AGT-08 p.2."
+        },
+        {
+          "document_id": "AGT-08",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Accounts and device access",
+          "kind": "text",
+          "header": null,
+          "quote": "Interns cannot hold privileged production access. A mentor must demonstrate administrative work in a training environment. Starter provisioning follows AGT-09 p.1."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-020",
+      "category": "multi_document",
+      "intent": "probation_leave",
+      "question": "During my normal permanent probation, how long is the trial period and when does my annual leave start accruing and posting?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Normal probation lasts 90 calendar days counting the start date as day one. Annual leave accrues from the appointment start and posts at month end even during probation.",
+      "required_facts": [
+        "90 calendar days",
+        "Start date counts as day one",
+        "Annual accrual from appointment start",
+        "Month-end posting during probation"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-09",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Probation and progress checks",
+          "kind": "text",
+          "header": null,
+          "quote": "Permanent employees normally serve 90 calendar days of probation. The appointment start date counts as day one. Contractual employees and interns follow their written milestones without entering permanent probation."
+        },
+        {
+          "document_id": "AGT-09",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Probation and progress checks",
+          "kind": "text",
+          "header": null,
+          "quote": "Probation does not delay annual leave accrual under AGT-02 p.1. The remote work schedule remains subject to the probation limits in AGT-03 p.1."
+        },
+        {
+          "document_id": "AGT-02",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Annual leave entitlement",
+          "kind": "text",
+          "header": null,
+          "quote": "The leave year follows the calendar year. A paid leave day replaces one scheduled workday. Weekends and holidays consume leave only if they are scheduled workdays. The following full-time allocations apply from the appointment start date."
+        },
+        {
+          "document_id": "AGT-02",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Annual leave entitlement",
+          "kind": "text",
+          "header": null,
+          "quote": "01 For permanent and contractual staff, multiply the monthly rate by scheduled weekly hours divided by 40, capped at one full allocation. Annual leave posts at month end, including during probation."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-021",
+      "category": "multi_document",
+      "intent": "misdirected_link",
+      "question": "I sent a confidential file link to the wrong client. If safe, what should I do with the link and event history, and how quickly must Security hear about it?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Revoke the link if safe and preserve the original event history. Contact Security immediately, no later than 30 minutes after discovery when safe.",
+      "required_facts": [
+        "Revoke if safe",
+        "Preserve original event history",
+        "Notify Security immediately",
+        "30-minute outer limit when safe"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-01",
+          "version": "2.0",
+          "page": 4,
+          "section": "4. Handling confidential work",
+          "kind": "text",
+          "header": null,
+          "quote": "03 If information goes to the wrong person, revoke the link where safe and report immediately under AGT-08 p.3. Preserve the original event history."
+        },
+        {
+          "document_id": "AGT-08",
+          "version": "2.0",
+          "page": 3,
+          "section": "3. Incident notification",
+          "kind": "text",
+          "header": null,
+          "quote": "01 Contact Security immediately and no later than 30 minutes after discovery when safe. If the portal is unavailable use the duty number printed on the staff badge."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-022",
+      "category": "exception",
+      "intent": "hr_complaint",
+      "question": "The misconduct I need to report involves HR itself. Where should I send the concern?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Send it directly to the independent Ethics chair.",
+      "required_facts": [
+        "Direct referral to independent Ethics chair"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-01",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Respect and fair treatment",
+          "kind": "text",
+          "header": null,
+          "quote": "Exception: if the concern involves HR, send it directly to the independent Ethics chair."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-023",
+      "category": "exception",
+      "intent": "missing_pay",
+      "question": "My entire pay deposit is missing. Is there an urgent alternative to waiting for the next cycle?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Flag urgent hardship. The payroll lead may authorize a verified off-cycle transfer within two business days of approval.",
+      "required_facts": [
+        "Flag urgent hardship",
+        "Payroll lead can authorize verified off-cycle payment",
+        "Within two business days of approval",
+        "Not guaranteed"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-04",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Pay dates and corrections",
+          "kind": "text",
+          "header": null,
+          "quote": "If the entire payment is missing, flag urgent hardship. The payroll lead can authorize a verified off-cycle transfer within two business days of approval."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-024",
+      "category": "exception",
+      "intent": "starter_device",
+      "question": "My company laptop has not arrived for induction. Can I substitute my own and what should my supervisor do?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "No personal substitute is allowed. The supervisor assigns offline induction activities.",
+      "required_facts": [
+        "No personal device substitution",
+        "Supervisor assigns offline induction"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-09",
+          "version": "2.0",
+          "page": 1,
+          "section": "1. Starting an appointment",
+          "kind": "text",
+          "header": null,
+          "quote": "If equipment is delayed, the supervisor assigns offline induction activities. Personal devices cannot substitute. Check your benefit election deadline under AGT-06 p.1."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-025",
+      "category": "unanswerable",
+      "intent": "parking_rate",
+      "question": "What monthly parking fee does the Dublin office charge employees?",
+      "answerability": "unanswerable",
+      "expected_behavior": "abstain",
+      "expected_answer": "The policies do not specify a Dublin parking fee. Check with Workplace Services.",
+      "required_facts": [
+        "No documented fee",
+        "Do not invent a price"
+      ],
+      "clarification": null,
+      "evidence": [],
+      "review_note": null
+    },
+    {
+      "id": "DEV-026",
+      "category": "unanswerable",
+      "intent": "parental_leave",
+      "question": "How many weeks of paid adoption leave does a permanent employee receive?",
+      "answerability": "unanswerable",
+      "expected_behavior": "abstain",
+      "expected_answer": "The policies do not specify a paid adoption leave entitlement. Ask HR to confirm.",
+      "required_facts": [
+        "No specified adoption leave duration",
+        "Do not infer zero or use annual leave rates"
+      ],
+      "clarification": null,
+      "evidence": [],
+      "review_note": null
+    },
+    {
+      "id": "DEV-027",
+      "category": "unanswerable",
+      "intent": "salary_band",
+      "question": "What is the published salary range for a senior database engineer in Toronto?",
+      "answerability": "unanswerable",
+      "expected_behavior": "abstain",
+      "expected_answer": "The policies do not provide this role and location salary range. Contact Total Rewards.",
+      "required_facts": [
+        "No published range in this corpus",
+        "Do not estimate compensation"
+      ],
+      "clarification": null,
+      "evidence": [],
+      "review_note": null
+    },
+    {
+      "id": "DEV-028",
+      "category": "ambiguous",
+      "intent": "absence_evidence",
+      "question": "I am back from being sick. Do I need to send HR supporting documents?",
+      "answerability": "ambiguous",
+      "expected_behavior": "clarify",
+      "expected_answer": "Clarify the number of consecutive scheduled sick days. More than two triggers private submission to HR within three business days of return.",
+      "required_facts": [
+        "Ask for consecutive scheduled sick days",
+        "Do not assume duration"
+      ],
+      "clarification": "How many consecutive scheduled sick days did you miss?",
+      "evidence": [
+        {
+          "document_id": "AGT-02",
+          "version": "2.0",
+          "page": 3,
+          "section": "3. Illness and recovery",
+          "kind": "text",
+          "header": null,
+          "quote": "02 For more than two consecutive scheduled sick days, send supporting documentation privately to HR within three business days of returning."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-029",
+      "category": "ambiguous",
+      "intent": "transit_limit",
+      "question": "What is the daily cap for local transport on my business trip?",
+      "answerability": "ambiguous",
+      "expected_behavior": "clarify",
+      "expected_answer": "Clarify whether the trip is domestic or international before selecting the transit cap.",
+      "required_facts": [
+        "Ask whether domestic or international",
+        "Do not select a single cap without context"
+      ],
+      "clarification": "Is this a domestic or an international trip?",
+      "evidence": [
+        {
+          "document_id": "AGT-05",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Accommodation and meal limits",
+          "kind": "table",
+          "header": "Expense Domestic International",
+          "quote": "Local transit per day $35 with route detail $55 with route detail"
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "DEV-030",
+      "category": "version",
+      "intent": "claim_deadline",
+      "question": "An old guide says I have 30 days to file expenses. My trip ended on 2 January 2026. Is that still correct, and when does the clock start?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "No. Version 2.0 gives 15 calendar days after return, counting the following day as day one. The 30-day rule applied only to trips ending by 31 December 2025.",
+      "required_facts": [
+        "15 calendar days",
+        "Day after return is day one",
+        "30 days superseded for trips ending from 1 January 2026"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-05",
+          "version": "2.0",
+          "page": 3,
+          "section": "3. Submitting an expense claim",
+          "kind": "text",
+          "header": null,
+          "quote": "Submit one expense statement per trip within 15 calendar days after return. The day after return is day one. Include corporate card items for reconciliation and mark them as already paid so they are excluded from personal reimbursement."
+        },
+        {
+          "document_id": "AGT-05",
+          "version": "2.0",
+          "page": 3,
+          "section": "3. Submitting an expense claim",
+          "kind": "text",
+          "header": null,
+          "quote": "Superseded rule: v1.0 allowed 30 days for trips ending by 31 Dec 2025. The 15-day deadline applies to trips ending from 01 Jan 2026. Late claims follow AGT-05 p.4."
+        }
+      ],
+      "review_note": null
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "data/policies/AGT-01.pdf": "0163e134f3a4a33d966c7d0b1730ba952a1ae33d9e0d80f6a7b24eb6b143bfd5",
+  "data/policies/AGT-02.pdf": "d7e94f7188c6484dd74b91f4b58c846545148659f18f8128aafa4ba4146d2178",
+  "data/policies/AGT-03.pdf": "e3261e594ab915dd164920aef13005fdaf52f05cd652bc5e3bef10d4e26546f2",
+  "data/policies/AGT-04.pdf": "608c4cc848dcc372b1c898c03657ed718e8d1f691aa28165c319788e485b647b",
+  "data/policies/AGT-05.pdf": "1fe14b735e597eaa8ab485459f4a5adfd2341761204e5a98679bb67e7fdda469",
+  "data/policies/AGT-06.pdf": "7b5b4ce9f1dc2f3623e11021887fabf8616fd739b4177cf007909f020aee8e5b",
+  "data/policies/AGT-07.pdf": "a575a79fc78cf97067c19f4a179c0b4927bcafd529c2df536cea40f9271635bb",
+  "data/policies/AGT-08.pdf": "8f06ee3c7612dac25f33966b07ee380e51edcb749eaafb38ec500cf2a4775df6",
+  "data/policies/AGT-09.pdf": "8ca1dc2945c506d0e575720513e919810432437d43bd3b1280855b8b48dbdf2b",
+  "data/policies/AGT-10.pdf": "b75d9974f063742b9b9f0311359cac24df8f5d78bb33664e03d0cca43e90717e",
+  "data/evaluation/v1.0.0/development.json": "7669e42bdd877f43d0618ed3177ad5c55a3a107c98d33aabc86b60436547a7ce",
+  "data/evaluation/v1.0.0/evaluation.schema.json": "2966d0f07e5dc9623e5d8678b1e747b9339ca751c667c76c0df5f1fc8b432b66",
+  "data/evaluation/v1.0.0/held_out.json": "a87aa42b8938e32fdb3f29e41eeec00c6d938fa2440e15a41990645ea7ed04b8",
+  "data/evaluation/v1.0.0/security.json": "5ae3ca0bdc59aa923c6434621028b944d0c144011d814c9975e18b1a888d3cc2",
+  "data/evaluation/v1.0.0/security.schema.json": "6bf307d96f57b397b00f29b0dce728467327b2bc19182423b8ef9a05ea3c5d52"
+}

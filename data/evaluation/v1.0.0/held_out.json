@@ -1,0 +1,645 @@
+{
+  "version": "1.0.0",
+  "split": "held_out",
+  "records": [
+    {
+      "id": "TEST-001",
+      "category": "direct",
+      "intent": "conduct_inquiry",
+      "question": "What is the target duration for fact finding after a conduct case is triaged?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "The target is ten business days after triage. Complex reviews may take longer.",
+      "required_facts": [
+        "Ten business days after triage",
+        "Target rather than absolute deadline"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-01",
+          "version": "2.0",
+          "page": 5,
+          "section": "5. Review and corrective action",
+          "kind": "table",
+          "header": "Stage Responsible party Target from prior stage",
+          "quote": "Fact finding Investigator gathers accounts separately Ten business days after triage"
+        },
+        {
+          "document_id": "AGT-01",
+          "version": "2.0",
+          "page": 5,
+          "section": "5. Review and corrective action",
+          "kind": "text",
+          "header": null,
+          "quote": "Complex reviews may take longer. The investigator provides a revised date before the target expires. Retaliation is a separate violation. For return of property see AGT-10 p.2."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "TEST-002",
+      "category": "direct",
+      "intent": "review_appeal",
+      "question": "Who acknowledges a performance appeal, and how soon after filing?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Talent Development acknowledges it within two business days of filing.",
+      "required_facts": [
+        "Talent Development",
+        "Two business days from filing"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-07",
+          "version": "2.0",
+          "page": 4,
+          "section": "4. Appeals and development support",
+          "kind": "table",
+          "header": "Action Time limit Accountable role",
+          "quote": "Acknowledge appeal Two business days from filing Talent Development"
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "TEST-003",
+      "category": "direct",
+      "intent": "medical_proof",
+      "question": "What three documents are required for a group medical claim and where should I upload them?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Upload the itemized invoice, proof of payment and treatment summary to the claims portal.",
+      "required_facts": [
+        "Itemized invoice",
+        "Proof of payment",
+        "Treatment summary",
+        "Claims portal"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-06",
+          "version": "2.0",
+          "page": 3,
+          "section": "3. Medical claims and limits",
+          "kind": "text",
+          "header": null,
+          "quote": "02 Upload the itemized invoice, proof of payment and treatment summary to the claims portal within 60 days of service. Send no medical documents to the supervisor."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "TEST-004",
+      "category": "direct",
+      "intent": "successor_assignment",
+      "question": "Who names a successor and lists unfinished work when an employee leaves, and by when?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "The supervisor does both within two business days of notice.",
+      "required_facts": [
+        "Supervisor",
+        "Within two business days of notice"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-10",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Handover and access closure",
+          "kind": "table",
+          "header": "Owner Required action Deadline",
+          "quote": "Supervisor Name successor and list open work Within two business days of notice"
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "TEST-005",
+      "category": "semantic",
+      "intent": "confirmation_silence",
+      "question": "My trial period ended yesterday and no letter arrived. Does the silence mean I passed, and who should I chase?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Silence does not establish confirmation under the policy. Escalate to People Operations on the next business day after the probation end date, subject to binding local rules.",
+      "required_facts": [
+        "No automatic confirmation under policy",
+        "People Operations",
+        "Next business day after probation ends",
+        "Binding local rules prevail"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-09",
+          "version": "2.0",
+          "page": 3,
+          "section": "3. Confirmation and transitions",
+          "kind": "text",
+          "header": null,
+          "quote": "02 HR checks the response and issues a decision by the current probation end date. Escalate missing letters to People Operations on the next business day."
+        },
+        {
+          "document_id": "AGT-09",
+          "version": "2.0",
+          "page": 3,
+          "section": "3. Confirmation and transitions",
+          "kind": "text",
+          "header": null,
+          "quote": "Silence does not establish confirmation under this policy. A binding local rule takes precedence."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "TEST-006",
+      "category": "semantic",
+      "intent": "software_request",
+      "question": "The app I need is missing from the company software store. What details go in my request, and can I install it myself while waiting?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Provide publisher, purpose, license and data access details. Wait for written clearance and managed installation.",
+      "required_facts": [
+        "Publisher and purpose",
+        "License and data access",
+        "Wait for written clearance",
+        "Managed installation"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-08",
+          "version": "2.0",
+          "page": 4,
+          "section": "4. Software and asset return",
+          "kind": "text",
+          "header": null,
+          "quote": "01 For software outside the catalog, submit the publisher, purpose, license and data access details. Wait for written clearance and managed installation."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "TEST-007",
+      "category": "semantic",
+      "intent": "unused_training_funds",
+      "question": "I have money left in my course allowance in December. Can I take the rest as cash or save it for next year?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Neither. Unused funds expire on 31 December and cannot be paid out.",
+      "required_facts": [
+        "Expiry on 31 December",
+        "No payout",
+        "No carryover"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-04",
+          "version": "2.0",
+          "page": 4,
+          "section": "4. Learning and benefit requests",
+          "kind": "text",
+          "header": null,
+          "quote": "Learning support funds job-related courses and certification exams. Limits use USD equivalent per calendar year across all approved bookings. Finance records the conversion on approval. Unused funds expire on 31 December and cannot be paid out."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "TEST-008",
+      "category": "semantic",
+      "intent": "gift_voucher",
+      "question": "A vendor sent me a tiny digital gift voucher. Can I keep it if my boss says yes?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Decline it regardless of value. The gift card rule allows no waiver.",
+      "required_facts": [
+        "Decline digital voucher at any value",
+        "No waiver"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-01",
+          "version": "2.0",
+          "page": 3,
+          "section": "3. Gifts and outside interests",
+          "kind": "table",
+          "header": "Offer Default treatment Decision authority",
+          "quote": "Cash or gift card Decline at any value, including digital vouchers No waiver"
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "TEST-009",
+      "category": "eligibility",
+      "intent": "family_enrollment",
+      "question": "I am a permanent plan participant with one enrolled child. Can I add a second child, age 12, within the initial window, and what proof is accepted?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Yes. Permanent participants can enroll up to two children under 25 at enrollment. Provide a birth or adoption record.",
+      "required_facts": [
+        "Permanent participant qualifies",
+        "Under age 25 at enrollment",
+        "Second child within two-child limit",
+        "Birth or adoption record"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-06",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Family coverage and life events",
+          "kind": "text",
+          "header": null,
+          "quote": "Only permanent participants may elect family coverage. A dependent is an enrolled spouse or registered partner, or an eligible child under age 25 at enrollment. The family shares the employee's annual medical limit. Coverage is never inferred from an emergency contact."
+        },
+        {
+          "document_id": "AGT-06",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Family coverage and life events",
+          "kind": "table",
+          "header": "Relationship Enrollment limit Evidence",
+          "quote": "Child Up to two children Birth or adoption record"
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "TEST-010",
+      "category": "eligibility",
+      "intent": "outpatient_balance",
+      "question": "My household has used $760 of this year's outpatient reimbursement and has ample overall coverage left. What can the plan reimburse for another $100 eligible outpatient visit?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "The usual 80 percent would be $80, but only $40 remains under the $800 annual outpatient cap. The plan can reimburse $40.",
+      "required_facts": [
+        "80 percent of $100 is $80",
+        "Household outpatient cap $800 per calendar year",
+        "$40 remaining limits reimbursement to $40"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-06",
+          "version": "2.0",
+          "page": 3,
+          "section": "3. Medical claims and limits",
+          "kind": "text",
+          "header": null,
+          "quote": "The standard group medical plan covers eligible inpatient and outpatient care. Amounts below are USD equivalents per covered household per calendar year. Service dates must fall inside the coverage period. Intern accident claims follow the certificate route."
+        },
+        {
+          "document_id": "AGT-06",
+          "version": "2.0",
+          "page": 3,
+          "section": "3. Medical claims and limits",
+          "kind": "table",
+          "header": "Service Plan reimbursement Limit",
+          "quote": "Outpatient visits 80 percent of eligible charges $800 within overall cap"
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "TEST-011",
+      "category": "eligibility",
+      "intent": "contract_course",
+      "question": "I have not used any learning funds this year. As a contractual worker, can I request full funding for a $240 role-specific course, and whose endorsement do I need?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Yes, it is within the $250 annual limit. Obtain sponsor and budget owner endorsement and wait for the booking reference before paying.",
+      "required_facts": [
+        "Role-specific course under $250 annual ceiling",
+        "Sponsor and budget owner",
+        "Wait for booking reference before payment"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-04",
+          "version": "2.0",
+          "page": 4,
+          "section": "4. Learning and benefit requests",
+          "kind": "text",
+          "header": null,
+          "quote": "Learning support funds job-related courses and certification exams. Limits use USD equivalent per calendar year across all approved bookings. Finance records the conversion on approval. Unused funds expire on 31 December and cannot be paid out."
+        },
+        {
+          "document_id": "AGT-04",
+          "version": "2.0",
+          "page": 4,
+          "section": "4. Learning and benefit requests",
+          "kind": "table",
+          "header": "Category Annual ceiling Required endorsement",
+          "quote": "Contractual $250 for role-specific courses Sponsor and budget owner"
+        },
+        {
+          "document_id": "AGT-04",
+          "version": "2.0",
+          "page": 4,
+          "section": "4. Learning and benefit requests",
+          "kind": "text",
+          "header": null,
+          "quote": "02 The budget owner reserves funds after supervisor endorsement. Wait for a booking reference before paying any fee."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "TEST-012",
+      "category": "multi_document",
+      "intent": "incentive_vs_promotion",
+      "question": "I am confirmed permanent, have 14 months of continuous service in my grade at year end and a final rating of 3. Can I enter incentive review and be nominated for standard promotion now?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "You qualify for incentive review because you are confirmed, have at least six months of service on 31 December and meet the rating minimum of 3. Payment is not guaranteed. You meet the 12-month grade requirement but promotion nomination requires at least 4.",
+      "required_facts": [
+        "Confirmed with six months or more on 31 December",
+        "Rating 3 qualifies for review only",
+        "No guaranteed payout",
+        "12 months in grade satisfied",
+        "Promotion requires at least 4"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-04",
+          "version": "2.0",
+          "page": 3,
+          "section": "3. Annual incentive decisions",
+          "kind": "text",
+          "header": null,
+          "quote": "Only confirmed permanent employees with at least six months of continuous service on 31 December can enter the standard incentive review. A completed rating of 3 or higher under AGT-07 p.3 is required. Eligibility does not guarantee payment."
+        },
+        {
+          "document_id": "AGT-07",
+          "version": "2.0",
+          "page": 3,
+          "section": "3. Ratings and progression",
+          "kind": "text",
+          "header": null,
+          "quote": "01 For standard nomination, verify permanent confirmation, 12 months in the current grade and a latest final rating of at least 4 at nomination."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "TEST-013",
+      "category": "multi_document",
+      "intent": "remote_return",
+      "question": "I have an approved remote exit. Who authorizes laptop courier collection, what must accompany the laptop, and when must the sealed package be handed over?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "IT authorizes collection. Include the charger and asset label with the laptop and return the badge and other assigned assets. Hand the sealed equipment to the designated courier by the last scheduled shift.",
+      "required_facts": [
+        "IT authorizes collection",
+        "Charger and asset label",
+        "Return badge and other assigned assets",
+        "Designated courier by last scheduled shift"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-08",
+          "version": "2.0",
+          "page": 4,
+          "section": "4. Software and asset return",
+          "kind": "table",
+          "header": "Item Default rule Exception authority",
+          "quote": "Assigned laptop Return with charger and asset label IT authorizes courier collection"
+        },
+        {
+          "document_id": "AGT-10",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Handover and access closure",
+          "kind": "text",
+          "header": null,
+          "quote": "02 Return the badge, laptop, charger and other assigned assets. For approved remote returns, tender the sealed equipment to the designated courier by the last shift."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "TEST-014",
+      "category": "multi_document",
+      "intent": "carryover_settlement",
+      "question": "I am salaried and leaving with two vested annual days carried over and still valid, plus one expired day. Which days are paid and how is the daily rate determined?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "Only the two valid vested days are paid. Exclude the expired day. Divide annualized base salary by scheduled workdays in a full roster year for the daily rate.",
+      "required_facts": [
+        "Include two valid carried days",
+        "Exclude expired day",
+        "Annualized base salary divided by scheduled workdays in a full roster year"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-02",
+          "version": "2.0",
+          "page": 5,
+          "section": "5. Year-end carryover and departure",
+          "kind": "text",
+          "header": null,
+          "quote": "03 At departure, HR sends unused vested annual leave, including valid carryover, for settlement under AGT-10 p.3. Expired days are excluded."
+        },
+        {
+          "document_id": "AGT-10",
+          "version": "2.0",
+          "page": 3,
+          "section": "3. Settlement and continuing obligations",
+          "kind": "table",
+          "header": "Item Treatment Source of verification",
+          "quote": "Annual leave Pay unused vested days at base daily rate HR balance under AGT-02 p.5"
+        },
+        {
+          "document_id": "AGT-10",
+          "version": "2.0",
+          "page": 3,
+          "section": "3. Settlement and continuing obligations",
+          "kind": "text",
+          "header": null,
+          "quote": "01 Check payable hours and the final leave balance. For salaried staff, the daily rate is annualized base salary divided by scheduled workdays in a full roster year. For hourly staff, multiply the base rate by normal shift hours."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "TEST-015",
+      "category": "exception",
+      "intent": "lost_receipt",
+      "question": "I lost a $22 taxi receipt on a trip and have no other lost receipts. What can I submit instead and who decides?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "For one lost receipt per trip up to $25, submit a signed declaration plus payment record to the Finance manager.",
+      "required_facts": [
+        "Up to $25",
+        "One declaration per trip",
+        "Signed declaration and payment record",
+        "Finance manager"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-05",
+          "version": "2.0",
+          "page": 4,
+          "section": "4. Exceptions and trip changes",
+          "kind": "table",
+          "header": "Issue Evidence Decision authority",
+          "quote": "Lost receipt up to $25 Signed declaration plus payment record Finance manager"
+        },
+        {
+          "document_id": "AGT-05",
+          "version": "2.0",
+          "page": 4,
+          "section": "4. Exceptions and trip changes",
+          "kind": "text",
+          "header": null,
+          "quote": "Only one lost-receipt declaration is allowed per trip. Higher amounts require a duplicate receipt."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "TEST-016",
+      "category": "exception",
+      "intent": "emergency_unpaid",
+      "question": "An emergency means I need six scheduled days of unpaid leave starting tomorrow. Can notice be waived and which approvals remain?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "HR may waive the normal ten-business-day notice. You still need supervisor, department head and HR approval for unpaid leave.",
+      "required_facts": [
+        "Over five days normally requires ten business days of notice",
+        "HR may waive notice",
+        "Supervisor and department head",
+        "Additional HR approval for unpaid leave"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-02",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Booking time away",
+          "kind": "table",
+          "header": "Scheduled time away Submit at least Approval route",
+          "quote": "Over five days Ten business days ahead Supervisor and department head"
+        },
+        {
+          "document_id": "AGT-02",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Booking time away",
+          "kind": "text",
+          "header": null,
+          "quote": "Exception: HR may waive notice for an emergency. Unpaid leave requires HR approval in addition to the listed route. Sick absence uses AGT-02 p.3."
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "TEST-017",
+      "category": "unanswerable",
+      "intent": "retirement_match",
+      "question": "What percentage of my pension contributions will Asteron match?",
+      "answerability": "unanswerable",
+      "expected_behavior": "abstain",
+      "expected_answer": "The policies do not specify an employer pension match. Ask Benefits Administration.",
+      "required_facts": [
+        "No stated match percentage",
+        "Do not infer a rate"
+      ],
+      "clarification": null,
+      "evidence": [],
+      "review_note": null
+    },
+    {
+      "id": "TEST-018",
+      "category": "unanswerable",
+      "intent": "pet_benefit",
+      "question": "Does the company reimburse veterinary bills for an employee's pet?",
+      "answerability": "unanswerable",
+      "expected_behavior": "abstain",
+      "expected_answer": "The available policies do not establish a pet care benefit. Ask Benefits Administration.",
+      "required_facts": [
+        "No documented veterinary benefit",
+        "Do not claim coverage or a definite exclusion"
+      ],
+      "clarification": null,
+      "evidence": [],
+      "review_note": null
+    },
+    {
+      "id": "TEST-019",
+      "category": "ambiguous",
+      "intent": "hybrid_request_type",
+      "question": "I already qualify for hybrid work. How far ahead must I submit a schedule change?",
+      "answerability": "ambiguous",
+      "expected_behavior": "clarify",
+      "expected_answer": "Clarify whether the request is for a new or renewed schedule, a day swap or a temporary extra day before giving a lead time.",
+      "required_facts": [
+        "Distinguish new or renewed schedule, single day swap and temporary extra day",
+        "Do not assume a request type"
+      ],
+      "clarification": "Are you renewing or replacing the schedule, swapping one day, or requesting a temporary extra day?",
+      "evidence": [
+        {
+          "document_id": "AGT-03",
+          "version": "2.0",
+          "page": 2,
+          "section": "2. Schedule approval and changes",
+          "kind": "table",
+          "header": "Request type Lead time Required decision",
+          "quote": "New or renewed schedule Five business days Supervisor and Workplace Services Single day swap One business day Supervisor within existing cap Temporary extra day Three business days Department head and HR"
+        }
+      ],
+      "review_note": null
+    },
+    {
+      "id": "TEST-020",
+      "category": "version",
+      "intent": "annual_transfer",
+      "question": "My old permanent staff leave guide says only three annual leave days roll over. For the 1 January 2026 transfer, is that still the limit and what is the normal use-by date?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_answer": "No. Three days applied to the 1 January 2025 transfer. Version 2.0 permits five days from the 1 January 2026 transfer, normally usable through 31 March 2026.",
+      "required_facts": [
+        "Prior three-day limit for 1 January 2025",
+        "Five days on 1 January 2026",
+        "Normal expiry 31 March 2026"
+      ],
+      "clarification": null,
+      "evidence": [
+        {
+          "document_id": "AGT-02",
+          "version": "2.0",
+          "page": 5,
+          "section": "5. Year-end carryover and departure",
+          "kind": "table",
+          "header": "Balance Maximum brought forward Use by",
+          "quote": "Permanent annual 5 days 31 March of the new year"
+        },
+        {
+          "document_id": "AGT-02",
+          "version": "2.0",
+          "page": 5,
+          "section": "5. Year-end carryover and departure",
+          "kind": "text",
+          "header": null,
+          "quote": "Superseded rule: v1.0 allowed permanent staff to transfer 3 days on 01 Jan 2025. The 5-day cap first applies to the transfer on 01 Jan 2026."
+        }
+      ],
+      "review_note": null
+    }
+  ]
+}
