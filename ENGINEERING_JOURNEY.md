@@ -1,18 +1,197 @@
 # PolicyLens engineering journey
 
-PolicyLens answers questions about the fictional Asteron Global Technologies HR policies. The central engineering question is how to tell whether an error entered during PDF extraction, retrieval or answer generation. These notes tie each conclusion to a check that someone else can inspect.
+PolicyLens answers questions about fictional Asteron Global Technologies HR policies. Start with a challenge below, then follow its evidence to the underlying benchmark. Trace each failure from the source PDF to the final claim.
 
-**Resolved** means a check demonstrated the fix within the stated scope. **Mitigated** means a safeguard or workaround exists. **Open** means the symptom is documented and a cause or remedy remains unverified. All Phase 4 quality figures below are development results on synthetic policies.
+## Engineering challenges index
 
-## Phase 0 — Selecting the right Python environment
+| Phase | Challenge | Status |
+|---|---|---|
+| 0 | [Windows interpreter isolation](#windows-interpreter-isolation) | Partially resolved |
+| 0 | [Git checkout ownership](#git-checkout-ownership) | Partially resolved |
+| 1 | [PDF pagination and byte integrity](#pdf-pagination-and-byte-integrity) | Resolved |
+| 2 | [False rejection during PDF evidence validation](#false-rejection-during-pdf-evidence-validation) | Resolved |
+| 2 | [Evaluation leakage and semantic independence](#evaluation-leakage-and-semantic-independence) | Partially resolved |
+| 3 | [False table detection and reading order](#false-table-detection-and-reading-order) | Resolved |
+| 4 | [Repeatable dense retrieval](#repeatable-dense-retrieval) | Resolved |
+| 4 | [Page recall concealed missing conditions](#page-recall-concealed-missing-conditions) | Partially resolved |
+| 4 | [Strict answer correctness](#strict-answer-correctness) | Unresolved |
+| 4 | [Claims without supporting citations](#claims-without-supporting-citations) | Unresolved |
+| 4 | [Missing clarification questions](#missing-clarification-questions) | Unresolved |
+| 4 | [Rejected responses and abstention](#rejected-responses-and-abstention) | Partially resolved |
+| 5 | [Numbered steps and scoring integrity](#numbered-steps-and-scoring-integrity) | Resolved |
+| 5 | [Repeated text and source offsets](#repeated-text-and-source-offsets) | Resolved |
+| 5 | [Fair comparison across encoder limits](#fair-comparison-across-encoder-limits) | Resolved |
+| 5 | [Recovering five incomplete evidence sets](#recovering-five-incomplete-evidence-sets) | Resolved |
+| 5 | [Counting expanded parents as retrieval gains](#counting-expanded-parents-as-retrieval-gains) | Rejected approach |
+| 6 | [Precision and context efficiency](#precision-and-context-efficiency) | Resolved |
+| 6 | [Sparse and fused ranking regressions](#sparse-and-fused-ranking-regressions) | Rejected approach |
+| 6 | [When metadata can safely narrow retrieval](#when-metadata-can-safely-narrow-retrieval) | Unresolved |
 
-**Mitigated.** The Windows launcher listed no registered interpreters even though Python ran from the shell. The project already had an isolated environment. Activation resolved to the project’s own `.venv\Scripts\python.exe` running CPython 3.13.5 x64. The prefix differed from the base interpreter, user site packages were disabled and pip reported no broken requirements. Only bundled pip was present at that point.
+**Resolved** means verified within the stated scope. **Partially resolved** means a safeguard works but an issue remains. **Unresolved** means the cause, remedy or effectiveness is still open. **Rejected approach** records a tested alternative that did not meet the selection criterion.
 
-The [Windows setup](README.md#windows-powershell) checks the interpreter path and isolation before installing anything. Later phases resolved wheels and pinned hashes incrementally. The original launcher discovery problem remains unexplained. A separate Git ownership mismatch required process-scoped trust for the verified checkout after Windows denied an ownership change.
+## Cumulative phase comparison
 
-**Interview lesson.** Checking the executable and package boundary establishes where code will run. A clean dependency check in an empty environment says little about compatibility with a future ML stack.
+| Phase | Verified result | Interpretation |
+|---|---|---|
+| 0 | Isolated CPython 3.13.5 x64 | Environment verification only |
+| 1 | 10 reproducible PDFs, 40 pages, 56 reference destinations | Stable source locations |
+| 2 | 50 evaluation questions, 76 excerpts, 12 separate security cases | Frozen v1.0.0 release, no retrieval measurement |
+| 3 | Exact matrices 0/40 → 40/40 | Median corpus extraction 8,663.81 → 166.05 ms |
+| 4 | 22/27 complete (81.48%), strict answers 15/25 (60%) | Only phase with measured live generation |
+| 5 | 27/27 complete (100%), +18.52 percentage points | Five additional complete cases from retrieval, none from rescoring |
+| 6 | 27/27 retained, Precision@K 22.96% at Top-5 → 28.70% at Top-4 | Mean context 1,178.17 → 938.03 tokens, down 20.38% |
 
-## Phase 1 — Keeping evidence on reproducible PDF pages
+### Comparable retrieval measurements
+
+| Run | K | Hit | Recall | Precision | MRR | nDCG | Excerpts | Complete | Mean context tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [4 historical](experiments/results/EX-004-01.json) | 5 | 100% | 100% | 22.96% | .9074 | .9317 | 39/45 | 22/27 | 720.20 reconstructed |
+| [4 corrected replay](experiments/results/phase5/integrity.json) | 5 | 100% | 100% | 22.96% | .9074 | .9317 | 40/45 | 22/27 | 720.20 |
+| [5 fixed 256](experiments/results/phase5/larger.json) | 5 | 100% | 100% | 22.96% | .9321 | .9418 | 45/45 | 27/27 | 1,178.17 |
+| [6 dense-4](experiments/results/phase6/comparison.json) | 4 | 100% | 100% | 28.70% | .9321 | .9418 | 45/45 | 27/27 | 938.03 |
+
+**Scope.** These are synthetic development results. No held-out performance is reported. Retrieval optimization did not establish higher generation accuracy. All tests and timings cited here are historical. [Experiment log](EXPERIMENT_LOG.md) · [Evaluation protocol](EVALUATION.md) · [Known limitations](KNOWN_ISSUES.md).
+
+**Scoring.** Macro-average over 27 prompts with evidence, including two ambiguous prompts. DEV-025 through DEV-027 have no positive page and count only in operational retrieval figures. A document and physical page pair earns gain at its first occurrence only. Hit means any gain, recall divides gains by required pages, precision divides by K, reciprocal rank uses the first gain and binary nDCG divides log₂(rank + 1) discounted gain by ideal gain at K. A duplicate still consumes a slot.
+
+**Passages and cost.** Count 45 labeled excerpts and 31 question-page requirements. Complete means every required excerpt is covered for a question. A quote-bearing chunk intersects at least one non-whitespace character of a reference span. This is a proxy for relevance. Context sums encoder tokens including repeated headings and special tokens over all 30 requests, independent of provider billing. Percent changes use the earlier value and unrounded totals where available. Percentage points compare rates. An unmeasured result is never zero.
+
+**Reading the cases.** Each title supplies field 1. Fields 2–15 separate observation, evidence, decisions and interview answers. When no retest exists, the table records that absence. Alternative columns represent controlled comparisons, not deployment history.
+
+## Phase 0 — Environment
+
+### Windows interpreter isolation
+
+**1. Phase 0 · Partially resolved**
+
+**2. Problem** Install only into the project environment.
+
+**3. Initial approach** Discover Python with the Windows launcher.
+
+**4. Observed failure or limitation** No registered interpreter appeared, although the shell ran Python.
+
+**5. Verified root cause** Launcher discovery remains unexplained.
+
+**6. Alternatives evaluated** Check the active executable, prefixes and user-site setting directly.
+
+**7. Selected solution** Use the verified project interpreter and pinned wheel hashes.
+
+**8. Selection rationale** The interpreter path identifies the actual package destination.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| Runtime verification | Launcher found none | CPython 3.13.5 x64 in .venv |
+
+**10. Absolute and relative change** No measured speed or compatibility gain.
+
+**11. Validation and automated tests** Activation and pip checks passed. No automated launcher repair test was recorded.
+
+**12. Limitations and trade-offs** Future Windows wheel availability remains uncertain.
+
+**13. Engineering lesson** Validate the execution boundary before resolving dependencies.
+
+**14. Interview question and answer**
+
+*How did you avoid global installs?*
+
+I checked the active executable and isolated prefixes, then resolved dependencies in that environment only.
+
+**15. Implementation and evidence** [README.md](README.md) · [DECISIONS.md](DECISIONS.md)
+
+#### Technical evidence for Windows interpreter isolation
+
+**Mitigated.** The Windows launcher listed no registered interpreters even though Python ran from the shell. An isolated environment already existed. Activation resolved to the project’s own `.venv\Scripts\python.exe` running CPython 3.13.5 x64. The prefix differed from the base interpreter, user site packages were disabled and pip reported no broken requirements. Only bundled pip was present at that point.
+
+The [Windows setup](README.md#windows-powershell) checks the interpreter path and isolation before installing anything. Later phases resolved wheels and pinned hashes incrementally. The original launcher discovery problem remains unexplained.
+
+**Practical implication.** Checking the executable and package boundary establishes where code will run. A clean dependency check in an empty environment says little about compatibility with a future ML stack.
+
+### Git checkout ownership
+
+**1. Phase 0 · Partially resolved**
+
+**2. Problem** Work in the verified Windows checkout without broadly disabling Git safeguards.
+
+**3. Initial approach** Use normal repository discovery.
+
+**4. Observed failure or limitation** Git reported dubious ownership and Windows denied the ownership change.
+
+**5. Verified root cause** Git metadata belonged to another account. The reason for the Windows denial is unknown.
+
+**6. Alternatives evaluated** Changing ownership failed. Process-scoped trust worked.
+
+**7. Selected solution** Trust only the verified checkout for the current process.
+
+**8. Selection rationale** This limits the exception to the intended directory.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| Repository access | Ownership check blocked access | Scoped Git commands succeeded |
+
+**10. Absolute and relative change** Operational workaround only. No performance measurement.
+
+**11. Validation and automated tests** Successful status checks and synchronized commits verified access. No ownership repair test.
+
+**12. Limitations and trade-offs** Windows denied the ownership change. Use process-scoped trust only for the verified checkout. The mismatch can recur in another process.
+
+**13. Engineering lesson** Separate repository identity checks from filesystem permissions.
+
+**14. Interview question and answer**
+
+*Why avoid a global exception?*
+
+A scoped exception leaves unrelated repositories subject to normal checks.
+
+**15. Implementation and evidence** [KNOWN_ISSUES.md](KNOWN_ISSUES.md) · [AGENTS.md](AGENTS.md)
+
+## Phase 1 — Source policies
+
+### PDF pagination and byte integrity
+
+**1. Phase 1 · Resolved**
+
+**2. Problem** Keep citations stable between editable sources, rendered pages and Git.
+
+**3. Initial approach** Generate invariant PDFs with explicit section breaks.
+
+**4. Observed failure or limitation** Git proposed text conversion for binary PDFs, risking shifted byte offsets.
+
+**5. Verified root cause** Text classification exposed the files to newline normalization. Actual corruption was not established.
+
+**6. Alternatives evaluated** Compare rebuilt files and independently inspect rendered text. Check Git staging separately.
+
+**7. Selected solution** Use binary attributes, overflow checks and physical page verification.
+
+**8. Selection rationale** The checks cover both rendering and storage.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| Storage | Text conversion proposed | Staged bytes matched |
+| Rebuild | No prior rate | 10 documents and 40 pages reproduced |
+
+**10. Absolute and relative change** No measured error-rate reduction. All 56 reference destinations verified.
+
+**11. Validation and automated tests** Builder and pypdf checks passed. The later ingestion suite covers the approved source files.
+
+**12. Limitations and trade-offs** Valid destinations cannot prove semantic correctness. Font coverage is limited.
+
+**13. Engineering lesson** Check what a reviewer actually opens.
+
+**14. Interview question and answer**
+
+*How did you protect citation stability?*
+
+I fixed page boundaries, rejected overflow and checked generated bytes against the Git copy.
+
+**15. Implementation and evidence** [build_policies.py](scripts/build_policies.py) · [.gitattributes](.gitattributes) · [test_ingestion.py](tests/integration/test_ingestion.py)
+
+#### Technical evidence for PDF pagination and byte integrity
 
 **Resolved for the approved corpus.** A citation depends on the physical page staying aligned with the editable source. [The PDF builder](scripts/build_policies.py) starts a new page at each numbered section, wraps table cells, checks bounds and rejects overflow. ReportLab’s invariant output supports a byte comparison on rebuild. An independent pypdf check compares rendered text with the content sent to the PDF writer.
 
@@ -20,19 +199,147 @@ Git initially treated the PDFs as text and proposed Windows newline conversion. 
 
 **Limitation.** Poppler warned about unavailable fallback fonts. The Helvetica and ASCII corpus passed text and visual checks. Other scripts and layouts remain untested.
 
-**Interview lesson.** Verify the artifact that readers receive. A deterministic writer still needs a storage format that preserves its bytes. See commits `59e4f82` and `872a7e6`.
+**Practical implication.** Verify the artifact that readers receive. A deterministic writer still needs a storage format that preserves its bytes. See commits `59e4f82` and `872a7e6`.
 
-## Phase 2 — Preventing a verification error and limiting leakage
+## Phase 2 — Evaluation release
+
+### False rejection during PDF evidence validation
+
+**1. Phase 2 · Resolved**
+
+**2. Problem** Verify table evidence without rejecting valid rows.
+
+**3. Initial approach** Find the first procedure number anywhere in the text.
+
+**4. Observed failure or limitation** DEV-005 failed validation on a valid table.
+
+**5. Verified root cause** The date contained the same digits as the first step.
+
+**6. Alternatives evaluated** Compare the substring match with a line-start marker against the original PDF.
+
+**7. Selected solution** Anchor the procedure delimiter at the beginning of a line.
+
+**8. Selection rationale** It distinguishes the actual step from a date for this template.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| DEV-005 | Valid table rejected | Verified in release audit |
+
+**10. Absolute and relative change** One identified false rejection corrected. No false-positive rate estimated.
+
+**11. Validation and automated tests** The historical audit verified 76 excerpts. Release tests cover schema, checksums, duplicates and misattributed quotes.
+
+**12. Limitations and trade-offs** A different numbering convention requires another check.
+
+**13. Engineering lesson** Debug the verifier before editing reference answers.
+
+**14. Interview question and answer**
+
+*How did you distinguish a bad label from a parser error?*
+
+I traced the delimiter to the page and found the date collision. The parser needed correction.
+
+**15. Implementation and evidence** [verify_evaluation.py](scripts/verify_evaluation.py) · [test_release.py](tests/unit/test_release.py) · [EVALUATION.md](EVALUATION.md)
+
+#### Technical evidence for false rejection during PDF evidence validation
 
 **Resolved for this template.** During PDF evidence validation, a search for the first procedure number also matched the date “01 January.” The check rejected a valid table for DEV-005. [The release verifier](scripts/verify_evaluation.py) now looks for a line beginning with the numbered step marker. The corrected release audit verified 76 excerpts across the 40 original pages, including table evidence for 27 questions. This delimiter assumes the controlled numbering style.
 
+**Practical implication.** A verifier has its own failure modes. Trace a rejected record to its original page before changing a reference answer. See the [evaluation protocol](EVALUATION.md) and release commit `9767123`.
+
+### Evaluation leakage and semantic independence
+
+**1. Phase 2 · Partially resolved**
+
+**2. Problem** Keep development decisions independent of final evaluation.
+
+**3. Initial approach** Separate intents, source pages and data files.
+
+**4. Observed failure or limitation** Distinct pages alone cannot rule out paraphrased questions.
+
+**5. Verified root cause** Shared policy concepts create a plausible risk. No specific leak was established.
+
+**6. Alternatives evaluated** The authorized historical audit added similarity screening of wording and required facts.
+
+**7. Selected solution** Freeze versioned splits and restrict routine checks to development.
+
+**8. Selection rationale** This protects the evaluation boundary while preserving historical audit evidence.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| Split evidence | Structural separation | 0 of 600 pairs flagged in either similarity pass |
+
+**10. Absolute and relative change** No measured decrease in leakage. Zero flags cannot prove independence.
+
+**11. Validation and automated tests** Default release tests block protected files. The historical audit checked separate page sets and release hashes.
+
+**12. Limitations and trade-offs** No new independent semantic sign-off is claimed.
+
+**13. Engineering lesson** Keep split screening separate from model selection.
+
+**14. Interview question and answer**
+
+*Does a low cosine score prove independence?*
+
+No. It prioritizes pairs for review and can miss shared decision logic.
+
+**15. Implementation and evidence** [audit_independence.py](scripts/audit_independence.py) · [test_release.py](tests/unit/test_release.py) · [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md)
+
+#### Technical evidence for evaluation leakage and semantic independence
+
 **Mitigated, independent review pending.** Version 1.0.0 separates 30 development questions, 20 held-out questions and 12 adversarial cases. Development evidence covers 24 pages and held-out evidence covers the other 16. [Release tests](tests/unit/test_release.py) check that the default audit never opens the held-out or security files. Unsupported questions have no positive passages.
 
-During the authorized Phase 4 [split audit](scripts/audit_independence.py), the highest cosine similarity across 600 cross-split pairs was 0.560 for question wording and 0.608 for required facts. Neither crossed the 0.65 review flag. The closest pairs examined concerned different decisions. Related policies can still express overlapping ideas. The screen cannot prove independence, and independent review remains required before optimization.
+During the authorized Phase 4 [split audit](scripts/audit_independence.py), the highest cosine similarity across 600 cross-split pairs was 0.560 for question wording and 0.608 for required facts. Neither crossed the 0.65 review flag. The closest pairs examined concerned different decisions. Related policies can still express overlapping ideas. The screen cannot prove independence, and no independent human sign-off is claimed. Subsequent development comparisons were separately authorized.
 
-**Interview lesson.** A verifier has its own failure modes. Trace a rejected record to its original page before changing a reference answer. See the [evaluation protocol](EVALUATION.md) and release commit `9767123`.
+## Phase 3 — Document extraction
 
-## Phase 3 — Why finding 40 tables concealed 40 failures
+### False table detection and reading order
+
+**1. Phase 3 · Resolved**
+
+**2. Problem** Recover approval conditions and their correct headers from wrapped PDF cells.
+
+**3. Initial approach** Use PyMuPDF native table detection.
+
+**4. Observed failure or limitation** Every candidate was a decorative note despite perfect table counts.
+
+**5. Verified root cause** The note and accent formed a false grid. The actual table used shaded rows without vertical rules.
+
+**6. Alternatives evaluated** Compare native detection with drawing coordinates against authored matrices. Docling was deferred untested.
+
+**7. Selected solution** Reconstruct row bands and aligned text columns, validate before publishing.
+
+**8. Selection rationale** Only the geometry path restored all authored relationships in source order.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| Exact matrices | 0/40 | 40/40 |
+| Median corpus time | 8,663.81 ms | 166.05 ms |
+| Largest peak working set | 47.86 MiB | 44.89 MiB |
+
+**10. Absolute and relative change** +40 matrices and +100 percentage points. Relative accuracy change from zero is undefined. Median time fell 8,497.76 ms (98.08%). Peak fell 2.97 MiB (6.20% using raw bytes).
+
+**11. Validation and automated tests** Five paired runs, source comparison, independent pypdf order checks and wrapped-cell integration tests passed. All five corrected snapshots had the same hash.
+
+**12. Limitations and trade-offs** These are whole extraction paths on one template. No general OCR benchmark.
+
+**13. Engineering lesson** Test exact relationships, not counts alone.
+
+**14. Interview question and answer**
+
+*Why did a detector finding 40 tables still fail?*
+
+It found 40 notes. I compared each matrix and reconstructed the real tables from their row fills and text origins.
+
+**15. Implementation and evidence** [layout.py](app/ingestion/layout.py) · [benchmark_extraction.py](scripts/benchmark_extraction.py) · [EX-003-01.json](experiments/results/EX-003-01.json)
+
+#### Technical evidence for false table detection and reading order
 
 **Resolved for Asteron v2.** PyMuPDF’s default table detector returned one candidate per page. All 40 were the colored note and its accent bar. The actual tables used shaded rows without vertical rules. Normalized body text was available on every page, so text presence and table counts both looked healthy. Comparison with the authored matrices exposed the error.
 
@@ -55,15 +362,99 @@ On [AGT-02, page 2](data/policies/AGT-02.pdf#page=2), “More than two to five d
 
 **Limitation.** This profile expects born-digital pages with four shaded bands including the header, three columns, three steps and a note. Scans, merged cells and multi-page tables have no demonstrated coverage. Docling was deferred because geometry sufficed here. Its compatibility and comparative performance were never measured.
 
-**Interview lesson.** Count the relationships a downstream answer depends on. A table count cannot distinguish an approval matrix from a decorative box.
+**Practical implication.** Count the relationships a downstream answer depends on. A table count cannot distinguish an approval matrix from a decorative box.
 
-## Phase 4 — Separating page retrieval, usable evidence and answer quality
+## Phase 4 — Baseline retrieval and generation
 
-### Reproducible baseline controls
+### Repeatable dense retrieval
+
+**1. Phase 4 · Resolved**
+
+**2. Problem** Keep chunk identities and ranks stable across restarts.
+
+**3. Initial approach** Build a CPU index with explicit normalized vectors.
+
+**4. Observed failure or limitation** A repeat run can have identical ranks but different timing.
+
+**5. Verified root cause** Vector reuse was verified. The cause of timing variability was not isolated.
+
+**6. Alternatives evaluated** Compare cached-model build, restart and repeated search.
+
+**7. Selected solution** Verify the collection before reuse and check lengths before encoding.
+
+**8. Selection rationale** This avoids unnecessary embeddings while making drift detectable.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| Build or restart | 16.60 s build | 12.17 s restart |
+| New vectors | 80 | 0 |
+| Median search | 18.76 ms | 20.69 ms |
+| p95 search | 24.19 ms | 89.72 ms |
+
+**10. Absolute and relative change** Restart took 4.43 s less (26.69%). Median query time rose 1.93 ms (10.29%). These observations compare different cache conditions.
+
+**11. Validation and automated tests** The offline integration test covers reuse and the 256/257 boundary. All 30 ranked lists repeated.
+
+**12. Limitations and trade-offs** The 1,347,748-byte index and timings describe this machine and sample only.
+
+**13. Engineering lesson** Separate reproducibility from speed.
+
+**14. Interview question and answer**
+
+*What demonstrated repeatability?*
+
+All 150 ranked positions matched even though the latency distribution changed.
+
+**15. Implementation and evidence** [dense.py](app/baseline/dense.py) · [test_local_rag.py](tests/integration/test_local_rag.py) · [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md)
+
+#### Technical evidence for repeatable dense retrieval
 
 **Verified safeguards.** [The encoder](app/baseline/encoder.py) checks the actual MiniLM tokenizer and model limit. Tests accepted 256 tokens and rejected 257 before encoding. [The chunker and index](app/baseline/dense.py) use a fixed 192-token cap including heading and special tokens, no overlap and intact rows with repeated headers. The [baseline configuration](experiments/configs/baseline.json) uses CPU all-MiniLM-L6-v2, persistent Chroma and cosine Top-5. The repeated run reused 80 vectors and reproduced all 30 ranked lists. Median search time was 18.76 ms on the first measured run and 20.69 ms on repeat. Reproducible rankings do not guarantee identical timing.
 
-### Open observation — the same page can contain the wrong passage
+### Page recall concealed missing conditions
+
+**1. Phase 4 · Partially resolved**
+
+**2. Problem** Determine whether returned chunks contain the required rules.
+
+**3. Initial approach** Score relevant document and page pairs at five.
+
+**4. Observed failure or limitation** All pages appeared but five prompts lacked complete excerpts.
+
+**5. Verified root cause** The page metric credits any chunk from a required page. The exact internal reasons for rank preferences remain unknown.
+
+**6. Alternatives evaluated** Check quotations, inspect rank boundaries and compare claims with retrieved text.
+
+**7. Selected solution** Retain page metrics and add complete evidence scoring. Phase 5 addressed the five development misses.
+
+**8. Selection rationale** These measures answer different questions.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| Historical recall | 31/31 page requirements | 31/31 after rescoring |
+| Complete cases | 22/27 original | 22/27 corrected |
+
+**10. Absolute and relative change** No change in completeness from rescoring. The original 18.52-point gap compares different measures.
+
+**11. Validation and automated tests** Rank replay and interval tests reproduced the gap. First-page misses were DEV-005, 008, 011, 015 and 029.
+
+**12. Limitations and trade-offs** A quotation can include incidental text. Its absence need not invalidate every decision.
+
+**13. Engineering lesson** Examine qualifiers at the passage level.
+
+**14. Interview question and answer**
+
+*Why was 100% recall insufficient?*
+
+DEV-008 retrieved the attendance page but missed the row for a forgotten clock-out.
+
+**15. Implementation and evidence** [evaluate_baseline.py](scripts/evaluate_baseline.py) · [check_support.py](scripts/check_support.py) · [EX-004-01.json](experiments/results/EX-004-01.json)
+
+#### Technical evidence for page recall concealed missing conditions
 
 The [rankings](experiments/results/EX-004-01.json) and [excerpt checks](experiments/results/EX-004-01-support.json) answer three different questions. The 27 judged prompts include two ambiguous questions. Three unsupported requests have no relevant page and are excluded here.
 
@@ -73,15 +464,55 @@ The [rankings](experiments/results/EX-004-01.json) and [excerpt checks](experime
 | How many full reference excerpts appeared? | 39/45, **86.67%** |
 | How many prompts had every reference excerpt? | 22/27, **81.48%** |
 
-The 18.52 percentage-point gap compares page recall and complete evidence by question. [Page scoring](scripts/evaluate_baseline.py) credits each distinct relevant page once. A repeated page consumes a rank. [Passage scoring](scripts/check_support.py) checks full normalized quotations across adjacent retrieved chunks and requires the matching table headers and values.
+The historical 18.52 percentage-point gap compares page recall and complete evidence by question. [Page scoring](scripts/evaluate_baseline.py) credits each distinct relevant page once. A repeated page consumes a rank. [Passage scoring](scripts/check_support.py) checks full normalized quotations across adjacent retrieved chunks and requires the matching table headers and values.
 
 - **DEV-008.** The returned chunk from AGT-02 page 4 was ordinal 1. The missing-entry row was in ordinal 0. The response gave payroll correction instructions for a missed clock-out. Retrieving the correct page did not supply the applicable row.
 - **DEV-020.** A full reference excerpt was missing, yet the retrieved text supported the probation period, accrual start and posting schedule. The answer passed.
 - **DEV-012.** The retrieved evidence contained the client-data exception. The answer still recommended internal handling for client records while stating that such information defaults to restricted.
 
-**Interview lesson.** Trace a failure through the exact ranked text and returned claims. The first case establishes a missing row. It does not establish why the ranker preferred the other chunk or whether changing chunk size would improve the system.
+**Practical implication.** Trace a failure through the exact ranked text and returned claims. The first case establishes a missing row. It does not establish why the ranker preferred the other chunk or whether changing chunk size would improve the system.
 
-### Open observation — strict correctness was 60%
+### Strict answer correctness
+
+**1. Phase 4 · Unresolved**
+
+**2. Problem** Determine whether answers include all required facts without contradictory advice.
+
+**3. Initial approach** Generate from five passages using the frozen prompt.
+
+**4. Observed failure or limitation** Only 15 of 25 answerable prompts passed.
+
+**5. Verified root cause** Omissions and contradictions explain rubric failures. Their underlying causes have not been isolated.
+
+**6. Alternatives evaluated** Compare complete and incomplete evidence groups. No alternative generator was evaluated here.
+
+**7. Selected solution** Keep the strict rubric and recorded failures. No verified generation fix.
+
+**8. Selection rationale** It exposes answers that sound plausible but omit decision-critical facts.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| Strict correctness | 15/25 (60%) | No subsequent generation measurement |
+
+**10. Absolute and relative change** No generation improvement measured.
+
+**11. Validation and automated tests** Manual claim judgments and deterministic score checks. Historical Phase 4 tests passed, including mock provider tests.
+
+**12. Limitations and trade-offs** One manual assessment and small groups cannot establish causation.
+
+**13. Engineering lesson** Separate evidence availability from reasoning.
+
+**14. Interview question and answer**
+
+*Would perfect excerpt coverage guarantee correctness?*
+
+Six answers failed despite complete evidence. I would inspect the returned claims separately.
+
+**15. Implementation and evidence** [score_generation.py](scripts/score_generation.py) · [EX-004-01-judgments.json](experiments/results/EX-004-01-judgments.json) · [EVALUATION.md](EVALUATION.md)
+
+#### Technical evidence for strict answer correctness
 
 [Manual judgments](experiments/results/EX-004-01-judgments.json) required all specified facts and no material contradiction. Only the 25 answerable questions enter this denominator. Joining their IDs to the excerpt checks yields the following breakdown.
 
@@ -92,8 +523,6 @@ The 18.52 percentage-point gap compares page recall and complete evidence by que
 | Total | 15 | 10 | 25 |
 
 Six failures occurred with complete evidence. DEV-013 returned the correct one-day result but omitted the required two-day rate and 20/40 calculation. DEV-017 opened with “Yes” to the wrong notice rule before explaining the correct 14-day period. Missing facts and contradictory advice both fail this rubric for different reasons. These small groups cannot establish a causal effect of retrieval coverage.
-
-### Open observations — citations, clarification and rejected responses
 
 The [live runner](scripts/live_phase4.py) attempted all 30 development questions with Groq `openai/gpt-oss-20b`. The [recorded responses](experiments/results/EX-004-01-generation.json) include 26 policy answers, two insufficient-evidence responses and two unavailable results. Median end-to-end latency across the 28 delivered responses was 1,125 ms. All attempts together used 33,648 input and 2,590 completion tokens.
 
@@ -106,52 +535,530 @@ The [live runner](scripts/live_phase4.py) attempted all 30 development questions
 | Appropriate abstention | 2/3 | Unsupported requests receiving an explicit insufficient-evidence response |
 | Targeted clarification | 0/2 | Neither missing detail was requested |
 
+### Claims without supporting citations
+
+**1. Phase 4 · Unresolved**
+
+**2. Problem** Make each material claim traceable to its evidence.
+
+**3. Initial approach** Validate citation IDs against the returned context.
+
+**4. Observed failure or limitation** A valid reference could leave an individual claim unsupported.
+
+**5. Verified root cause** DEV-021 cited two ranks while a required instruction appeared only at rank five. The cause of citation choice is unknown.
+
+**6. Alternatives evaluated** Score support anywhere, reference accuracy and claim coverage separately.
+
+**7. Selected solution** Keep trusted link construction and claim-level review. No automatic entailment fix was verified.
+
+**8. Selection rationale** The checks expose different failure modes.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| Faithfulness | 54/65 claims | No retest |
+| Citation accuracy | 31/33 references | No retest |
+| Citation completeness | 53/65 claims | No retest |
+
+**10. Absolute and relative change** One fewer supported claim under the citation requirement. This is a metric distinction, not a performance change.
+
+**11. Validation and automated tests** Response validation tests and manual annotations support separate checks.
+
+**12. Limitations and trade-offs** Identifier validation cannot prove entailment.
+
+**13. Engineering lesson** Audit citations against individual claims.
+
+**14. Interview question and answer**
+
+*Can a faithful claim still lack a citation?*
+
+Yes. The relevant text can be in the context without being among the cited passages.
+
+**15. Implementation and evidence** [generation.py](app/baseline/generation.py) · [verify_phase4.py](scripts/verify_phase4.py) · [EX-004-01-generation.json](experiments/results/EX-004-01-generation.json)
+
+#### Technical evidence for claims without supporting citations
+
 **Citation gap.** DEV-021 cited ranks 1 and 2. The instruction to preserve event history was supported at rank 5 alone. A claim can be faithful and still lack a supporting citation. The [response validator](app/baseline/generation.py) checks IDs and builds links from trusted metadata. It cannot determine whether a cited passage entails each claim.
+
+**Practical implication.** Describe the denominator before citing a percentage. A reference can support one claim while another goes uncited. A safe rejection can still be a failed user outcome. The [scoring code](scripts/score_generation.py) and [verification checks](scripts/verify_phase4.py) separate these measures. The [rubric](EVALUATION.md#phase-4-live-scoring-protocol) reflects one manual assessment and no held-out generation results.
+
+### Missing clarification questions
+
+**1. Phase 4 · Unresolved**
+
+**2. Problem** Ask for the missing detail that determines which rule applies.
+
+**3. Initial approach** Use the grounded baseline prompt on ambiguous questions.
+
+**4. Observed failure or limitation** Both answers supplied rules without asking the required question.
+
+**5. Verified root cause** The missing questions are observable. No general prompt or model cause was isolated.
+
+**6. Alternatives evaluated** Compare targeted clarification with conditional information under the rubric.
+
+**7. Selected solution** Retain both failures. No replacement behavior has been evaluated.
+
+**8. Selection rationale** A correct conditional rule alone does not meet the required interaction.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| Targeted clarification | 0/2 | No retest |
+
+**10. Absolute and relative change** No measured improvement.
+
+**11. Validation and automated tests** The recorded answers were judged manually. Automated review checks do not establish live behavior.
+
+**12. Limitations and trade-offs** Two examples cannot estimate production reliability.
+
+**13. Engineering lesson** Score interaction behavior separately from factual grounding.
+
+**14. Interview question and answer**
+
+*Why did these answers fail despite relevant rules?*
+
+The employee still needed to supply duration or trip type to determine applicability.
+
+**15. Implementation and evidence** [EVALUATION.md](EVALUATION.md) · [EX-004-01-judgments.json](experiments/results/EX-004-01-judgments.json) · [test_live_review.py](tests/unit/test_live_review.py)
+
+#### Technical evidence for missing clarification questions
 
 **Clarification failures.** DEV-028 supplied a conditional sick-leave rule without asking how many scheduled days were missed. DEV-029 gave the domestic transit cap without asking if the trip was domestic or international. The observed behavior fails the rubric even when the quoted rule is correct. The two examples do not identify a general cause.
 
+### Rejected responses and abstention
+
+**1. Phase 4 · Partially resolved**
+
+**2. Problem** Withhold invalid responses while accounting for failed requests.
+
+**3. Initial approach** Validate generated output before delivery.
+
+**4. Observed failure or limitation** Two unavailable results lacked diagnostic detail.
+
+**5. Verified root cause** Both recorded invalid_response. The exact triggering checks and rejected text are unknown.
+
+**6. Alternatives evaluated** Compare delivery, abstention and claim denominators. No alternative retry policy was tested.
+
+**7. Selected solution** Keep the validation safeguard. Leave diagnosis open.
+
+**8. Selection rationale** Withholding prevents delivery of unvalidated content but cannot count as a successful answer.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| Delivery | 28/30 delivered | No retest |
+| Appropriate abstention | 2/3 | No retest |
+
+**10. Absolute and relative change** No measured improvement. Two rejections consumed quota.
+
+**11. Validation and automated tests** Historical status and token accounting were checked. Mock tests cannot recover discarded responses.
+
+**12. Limitations and trade-offs** Sanitized records limit diagnosis. Unavailability earns no abstention credit.
+
+**13. Engineering lesson** Account for every attempt even when no text is delivered.
+
+**14. Interview question and answer**
+
+*What would you investigate next?*
+
+Whether safe validation categories could identify the failing check without retaining sensitive response text.
+
+**15. Implementation and evidence** [live_phase4.py](scripts/live_phase4.py) · [score_generation.py](scripts/score_generation.py) · [EX-004-01-generation.json](experiments/results/EX-004-01-generation.json)
+
+#### Technical evidence for rejected responses and abstention
+
 **Rejected responses.** DEV-010 was answerable and DEV-025 was unsupported. Both recorded `invalid_response`. The application withheld both answers. The exact rejected content and triggering validation checks were not retained, so their causes are unknown. Both count against the applicable question-level measures. Neither contributes claims or citations, and both contribute token usage. Unavailability earns no abstention credit.
-
-**Interview lesson.** Describe the denominator before citing a percentage. A reference can support one claim while another goes uncited. A safe rejection can still be a failed user outcome. The [scoring code](scripts/score_generation.py) and [verification checks](scripts/verify_phase4.py) separate these measures. The [rubric](EVALUATION.md#phase-4-live-scoring-protocol) reflects one manual assessment and no held-out generation results.
-
-### Questions reserved for later authorized investigation
 
 Which missed excerpts remove a decision-changing condition? Which answers fail despite sufficient context? Can rejection categories be diagnosed without retaining sensitive text? These remain open. The recorded baseline and frozen evaluation release are the comparison points for future work.
 
-## Phase 5 — Establishing comparable evidence judgments
+## Phase 5 — Chunking and embeddings
+
+### Numbered steps and scoring integrity
+
+**1. Phase 5 · Resolved**
+
+**2. Problem** Separate measurement error from retrieval gains.
+
+**3. Initial approach** Normalize a leading numbered marker in each quote.
+
+**4. Observed failure or limitation** DEV-018 lost credit for a present passage.
+
+**5. Verified root cause** An internal second step retained its PDF marker.
+
+**6. Alternatives evaluated** Compare literal matching with canonical source intervals on identical ranks.
+
+**7. Selected solution** Map all verified step markers and union retrieved offsets.
+
+**8. Selection rationale** Overlapping spans get credit once without bridging missing words.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| Excerpts | 39/45 (86.67%) | 40/45 (88.89%) |
+| Complete | 22/27 | 22/27 |
+
+**10. Absolute and relative change** +1 excerpt, +2.22 points, +2.56% relative. Zero additional complete cases.
+
+**11. Validation and automated tests** All 80 historical chunk identities and 150 ranked positions matched. The integrity suite passed 41 tests.
+
+**12. Limitations and trade-offs** Exact spans still measure labeled evidence rather than semantic sufficiency.
+
+**13. Engineering lesson** Freeze predictions when evaluating a scorer change.
+
+**14. Interview question and answer**
+
+*How much of the apparent gain was a correction?*
+
+One of six additional excerpts and none of the five newly complete questions.
+
+**15. Implementation and evidence** [scoring.py](app/phase5/scoring.py) · [review_phase5.py](scripts/review_phase5.py) · [integrity.json](experiments/results/phase5/integrity.json)
+
+#### Technical evidence for numbered steps and scoring integrity
 
 **Resolved measurement error.** DEV-018 contains a quotation covering two numbered steps. The original check translated only a leading PDF number such as 01 to the serialized 1. form. It missed the internal 02 marker despite the complete passage being present. The [new scorer](app/phase5/scoring.py) matches actual procedure text, maps verified evidence to exact source character intervals and checks the union of returned intervals without bridging absent words. This handles overlaps without duplicating words. The historical 39/45 stays frozen. Rescoring gives 40/45, still 22/27 complete because another passage for the same question was absent.
 
-**Diagnosed baseline misses.** All five cases reproduced the original Top-5 IDs using exhaustive cosine scores. Four missing chunks ranked sixth and one seventh. DEV-008 had an intact but lower-ranked table row. DEV-016 and DEV-020 split a required quote at the 192-token boundary. DEV-010 and DEV-018 stranded notes separately from the main rule. The [diagnostic](experiments/results/phase5/diagnosis.json) shows ordering and cut points, not why an encoder assigns a particular score. No evidence of silent truncation was found.
-
-**Interview lesson.** Verify measurement invariants before ranking alternatives. A formatting error can look like a retrieval miss. Score page hits, complete source spans and answer correctness independently.
-
-### Phase 5 — When a model comparison also changes the input
-
-**Resolved design problem.** The pinned all-MiniLM-L12-v2 Sentence Transformer limits input to 128 tokens. Reusing the baseline's 192-token cap could truncate evidence. [CPU runner](scripts/run_phase5.py) checks each model's actual sequence and tokenizer limits, including special tokens, and rejects overlength inputs before embedding. Compare 93 identical chunk IDs at 128 tokens. BGE alone receives its retrieval instruction on queries. L6 and L12 recovered 23/27 complete, BGE 24/27. L12 missed one required page even with Hit@5 of 100%. The relevant question retained another matching page. Hit rate cannot certify multi-page coverage.
-
-**Attribution lesson.** Parent expansion made every required quote available because a whole section equals one page here. [Rank checks](scripts/verify_phase4.py) and direct comparison of the 30 child rankings show unchanged retrieval. The extra evidence comes from fetching more text. Report raw and expanded scores separately, especially for templates where section boundaries and page breaks coincide.
-
-### Phase 5 — Repeated text and safe offsets
-
-**Solved.** The 224-token fixed run failed the completeness guard before indexing. The final fragment “excluded.” in AGT-05.1 was found at the first occurrence (118) instead of its actual start (1231). The [splitter](app/phase5/splitting.py) now searches forward from the previous end for disjoint chunks. A [regression test](tests/unit/test_phase5.py) exercises a repeated suffix. The rerun retained the correct offset. No such ambiguity appeared in the saved 128, 192 or 256 fixed boundaries. Enforce coverage and forward progress before trusting provenance.
-
-**Measured improvement with a limitation.** At 256 tokens L6 covered all 45 excerpts in 27 judged development cases with 44 vectors. [Source checks](tests/integration/test_phase5.py) verify spans and table boundaries. With 40 pages, most sections now fit in one chunk. Average Top-5 text grew about 64%. More complete evidence on this template does not establish that the generator uses it correctly. Clarification and response rejection issues from Phase 4 remain open.
-
-### Phase 5 integrity replay — separating measurement and retrieval
+**Practical implication.** Verify measurement invariants before ranking alternatives. A formatting error can look like a retrieval miss. Score page hits, complete source spans and answer correctness independently.
 
 [Replay checks](scripts/review_phase5.py) recovered the original chunk hashes by removing the three new offset fields before hashing metadata and text. This verified exact ordered matches even where two chunks shared a page. DEV-018 gained credit for its third excerpt but still lacked its fourth. Corrected baseline completeness therefore stayed 22/27. The 256-token retrieval change alone brought it to 27/27 with 457.97 additional mean tokens. Higher coverage has a context cost.
 
+### Repeated text and source offsets
+
+**1. Phase 5 · Resolved**
+
+**2. Problem** Locate a short suffix on the right part of its page.
+
+**3. Initial approach** Search from the beginning for each disjoint fragment.
+
+**4. Observed failure or limitation** The 224-token run stopped before indexing.
+
+**5. Verified root cause** The same suffix appeared twice in AGT-05.1.
+
+**6. Alternatives evaluated** Compare the first occurrence with the next occurrence after the previous chunk.
+
+**7. Selected solution** Advance the search cursor for disjoint windows.
+
+**8. Selection rationale** It preserves source order and prevents accidental reuse.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| Suffix start | 118 incorrect | 1231 verified |
+| 224-token run | Guard stopped indexing | 23/27 complete |
+
+**10. Absolute and relative change** The offset moved 1,113 characters. There was no valid earlier score for a percentage comparison.
+
+**11. Validation and automated tests** Repeated-suffix regression and page coverage tests passed. The control and selected ranks were unchanged.
+
+**12. Limitations and trade-offs** Overlapping windows require explicit offsets rather than a disjoint cursor.
+
+**13. Engineering lesson** Validate forward progress before indexing.
+
+**14. Interview question and answer**
+
+*Why did a valid fragment fail validation?*
+
+The content was right but its first occurrence belonged to an earlier chunk.
+
+**15. Implementation and evidence** [splitting.py](app/phase5/splitting.py) · [test_phase5.py](tests/unit/test_phase5.py) · [mid.json](experiments/results/phase5/mid.json)
+
+#### Technical evidence for repeated text and source offsets
+
+**Solved.** The 224-token fixed run failed the completeness guard before indexing. The final fragment “excluded.” in AGT-05.1 was found at the first occurrence (118) instead of its actual start (1231). The [splitter](app/phase5/splitting.py) now searches forward from the previous end for disjoint chunks. A [regression test](tests/unit/test_phase5.py) exercises a repeated suffix. The rerun retained the correct offset. No such ambiguity appeared in the saved 128, 192 or 256 fixed boundaries. Enforce coverage and forward progress before trusting provenance.
+
+### Fair comparison across encoder limits
+
+**1. Phase 5 · Resolved**
+
+**2. Problem** Avoid changing text silently while changing models.
+
+**3. Initial approach** Consider reusing the 192-token control everywhere.
+
+**4. Observed failure or limitation** The pinned L12 model accepts only 128 tokens.
+
+**5. Verified root cause** The model-specific sequence limit is lower than the proposed budget. No actual silent truncation was observed.
+
+**6. Alternatives evaluated** Compare L6, L12 and BGE on identical 128-token chunks. Also compare L6 and BGE at 256.
+
+**7. Selected solution** Use 128 for the three-way comparison and retain L6 for the selected run.
+
+**8. Selection rationale** The common cap isolates the encoder and its required preprocessing.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| At 128 | L6 23/27 | L12 23/27 and BGE 24/27 |
+| Median query at 128 | L6 33.4 ms | L12 72.6 ms and BGE 81.5 ms |
+| At 256 | BGE 25/27 | L6 27/27 |
+
+**10. Absolute and relative change** At 128 BGE gained one complete case over L6 (+3.70 points, +4.35% relative) without exceeding 41/45 excerpts. At 256 L6 gained two over BGE (+7.41 points, +8% relative).
+
+**11. Validation and automated tests** All 93 common chunk IDs matched. The reconstructed input audit compared 2,396 sequences.
+
+**12. Limitations and trade-offs** Timings are single-run observations. BGE supports 512 but wider windows were not needed.
+
+**13. Engineering lesson** Inspect token IDs as well as configured caps.
+
+**14. Interview question and answer**
+
+*Why not reuse the same nominal baseline budget?*
+
+L12 would risk losing the tail. I matched the actual input text first.
+
+**15. Implementation and evidence** [prepare_phase5.py](scripts/prepare_phase5.py) · [run_phase5.py](scripts/run_phase5.py) · [review_phase5.py](scripts/review_phase5.py) · [phase5.json](experiments/configs/phase5.json)
+
+#### Technical evidence for fair comparison across encoder limits
+
+**Resolved design problem.** The pinned all-MiniLM-L12-v2 Sentence Transformer limits input to 128 tokens. Reusing the baseline's 192-token cap could truncate evidence. [CPU runner](scripts/run_phase5.py) checks each model's actual sequence and tokenizer limits, including special tokens, and rejects overlength inputs before embedding. Compare 93 identical chunk IDs at 128 tokens. BGE alone receives its retrieval instruction on queries. L6 and L12 recovered 23/27 complete, BGE 24/27. L12 missed one required page even with Hit@5 of 100%. The relevant question retained another matching page. Hit rate cannot certify multi-page coverage.
+
 The [audit](experiments/results/phase5/integrity.json) records count and maximum length pairs. Compared non-padding Sentence Transformer token IDs against untruncated encodings for 1,161 chunk inputs, 450 query instances including BGE instructions and 785 semantic boundary inputs. All matched within the loaded model limits, including L12 at 128 and L6 at 256. Query maxima were 36 for MiniLM and 44 for BGE. These are reconstructed inputs, not historical model traces. Checking the exact token sequence catches losses a configured length alone cannot rule out.
 
-## Phase 6 — Why page precision did not move
+**Window comparisons.** The [15-case log](EXPERIMENT_LOG.md#ex-005-follow-ups-and-selection) separates context expansion from raw support. At 192 tokens both 10% and 20% overlap reached 25/27, missing DEV-008 and DEV-018. MRR fell to .8765 at 20%. At 224 tokens, 10% overlap raised coverage from 23 to 26, still missing DEV-024. Recursive and sentence cuts tied at .9444 MRR and .9590 nDCG but reached 24 and 23 complete. Section cuts reached 24. Semantic cuts reached 26 using 639 mean tokens, missing DEV-008 and taking 19.42 s to build versus 5.12 s for the control.
+
+**Timing conditions.** Fresh process measurements in the main comparison gave control and larger medians of 32.1 and 28.0 ms. The integrity replay observed 26.29 and 27.62 ms. These single runs do not establish a speed advantage. [Quality chart](experiments/results/phase5/quality.svg) · [Resource chart](experiments/results/phase5/cost.svg).
+
+### Recovering five incomplete evidence sets
+
+**1. Phase 5 · Resolved**
+
+**2. Problem** Improve raw evidence coverage without changing the encoder or K.
+
+**3. Initial approach** Use 192-token disjoint windows.
+
+**4. Observed failure or limitation** Four missing pieces ranked sixth and one seventh.
+
+**5. Verified root cause** Two quotes straddled cuts, two notes were separate and one intact row ranked too low. The ranker's internal cause remains unknown.
+
+**6. Alternatives evaluated** Compare windows, overlap, structural boundaries, semantic splitting and parent expansion across 15 cases.
+
+**7. Selected solution** Use 256 tokens, no overlap, L6 and cosine Top-5.
+
+**8. Selection rationale** Only this run delivered every excerpt directly in five retrieved chunks.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| Complete evidence | 22/27 (81.48%) | 27/27 (100%) |
+| Corrected excerpts | 40/45 | 45/45 |
+| Vectors | 80 | 44 |
+| Mean tokens | 720.20 | 1,178.17 |
+
+**10. Absolute and relative change** +5 complete, +18.52 points and +22.73% relative. +5 excerpts (+12.50% relative). 36 fewer vectors (45%). Mean context grew 457.97 tokens (+63.59%).
+
+**11. Validation and automated tests** The paired replay matched all saved ranked IDs and support flags. Span and row checks passed.
+
+**12. Limitations and trade-offs** Most sections fit in one chunk here. Transfer and generation benefit remain unverified.
+
+**13. Engineering lesson** Prefer the least complex strategy meeting the evidence target.
+
+**14. Interview question and answer**
+
+*What changed after correcting the scorer?*
+
+The larger windows alone recovered the remaining five cases, at a substantial context cost.
+
+**15. Implementation and evidence** [diagnosis.json](experiments/results/phase5/diagnosis.json) · [larger.json](experiments/results/phase5/larger.json) · [test_phase5.py](tests/integration/test_phase5.py)
+
+#### Technical evidence for recovering five incomplete evidence sets
+
+**Diagnosed baseline misses.** All five cases reproduced the original Top-5 IDs using exhaustive cosine scores. Four missing chunks ranked sixth and one seventh. DEV-008 had an intact but lower-ranked table row. DEV-016 and DEV-020 split a required quote at the 192-token boundary. DEV-010 and DEV-018 stranded notes separately from the main rule. The [diagnostic](experiments/results/phase5/diagnosis.json) shows ordering and cut points, not why an encoder assigns a particular score. No evidence of silent truncation was found.
+
+**Measured improvement with a limitation.** At 256 tokens L6 covered all 45 excerpts in 27 judged development cases with 44 vectors. [Source checks](tests/integration/test_phase5.py) verify spans and table boundaries. With 40 pages, most sections now fit in one chunk. Average Top-5 text grew about 64%. More complete evidence on this template does not establish that the generator uses it correctly. Clarification and response rejection issues from Phase 4 remain open.
+
+### Counting expanded parents as retrieval gains
+
+**1. Phase 5 · Rejected approach**
+
+**2. Problem** Determine whether fetching complete sections improves child ranking.
+
+**3. Initial approach** Expand each unique returned page to its full section.
+
+**4. Observed failure or limitation** Expanded coverage appeared perfect despite unchanged raw ranks.
+
+**5. Verified root cause** One section equals one page here. Full page recall guarantees the expansion result.
+
+**6. Alternatives evaluated** Compare the same ranked children before and after loading parents.
+
+**7. Selected solution** Report raw and expanded scores separately. Reject parent expansion as the selected retrieval change.
+
+**8. Selection rationale** The extra text explains the gain without a rank improvement.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| Raw complete | 22/27 | 22/27 |
+| Delivered context complete | 22/27 | 27/27 |
+| Mean tokens | 720.20 | 995.53 |
+
+**10. Absolute and relative change** Zero raw gain. Expanded coverage gained 18.52 points for 275.33 more tokens (+38.23%).
+
+**11. Validation and automated tests** All 30 child rankings matched the control in integration checks.
+
+**12. Limitations and trade-offs** Expansion costs less context than the selected 256-token run here, but requires a second lookup and template-specific mapping.
+
+**13. Engineering lesson** Measure the stage that changed.
+
+**14. Interview question and answer**
+
+*Did parent retrieval improve page ranking?*
+
+No. Expanding already located pages supplied the missing passages.
+
+**15. Implementation and evidence** [parent.json](experiments/results/phase5/parent.json) · [run_phase5.py](scripts/run_phase5.py) · [test_phase5.py](tests/integration/test_phase5.py)
+
+#### Technical evidence for counting expanded parents as retrieval gains
+
+**Attribution lesson.** Parent expansion made every required quote available because a whole section equals one page here. [Rank checks](scripts/verify_phase4.py) and direct comparison of the 30 child rankings show unchanged retrieval. The extra evidence comes from fetching more text. Report raw and expanded scores separately, especially for templates where section boundaries and page breaks coincide.
+
+## Phase 6 — Retrieval optimization
+
+### Precision and context efficiency
+
+**1. Phase 6 · Resolved**
+
+**2. Problem** Reduce context without dropping a required condition.
+
+**3. Initial approach** Return five fixed 256-token dense chunks.
+
+**4. Observed failure or limitation** Precision stayed at 22.96% despite the Phase 5 coverage gain.
+
+**5. Verified root cause** The numerator stayed at 31 distinct required page matches. The denominator stayed at 135 slots.
+
+**6. Alternatives evaluated** Compare final K of 3, 4, 5, 8, 10 and 20 on paired searches.
+
+**7. Selected solution** Keep dense cosine, candidate depth 20 and final Top-4.
+
+**8. Selection rationale** Smallest mean context with every excerpt in the 32 comparisons.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| Precision@K | 22.96% at Top-5 | 28.70% at Top-4 |
+| Mean tokens | 1,178.17 | 938.03 |
+| p95 tokens | 1,242 | 997 |
+| Quote-bearing chunks | 32/135 | 32/108 |
+
+**10. Absolute and relative change** Precision +5.74 points (+25% relative) from fewer slots. Mean context fell 240.13 tokens (20.38% using unrounded totals), p95 fell 245 (19.73%).
+
+**11. Validation and automated tests** All 150 Top-5 positions reproduced. Replay verified all 32 configurations and category summaries. The full suite passed 48 tests.
+
+**12. Limitations and trade-offs** K=3 reached 37.04% precision but lost two excerpts. No demonstrated speed or answer-quality gain.
+
+**13. Engineering lesson** Compare coverage and total text before celebrating precision.
+
+**14. Interview question and answer**
+
+*Did Top-4 rank pages better?*
+
+No. It removed one slot per query and preserved all 31 page matches. DEV-020 made rank four necessary.
+
+**15. Implementation and evidence** [run_phase6.py](scripts/run_phase6.py) · [test_phase6.py](tests/integration/test_phase6.py) · [comparison.json](experiments/results/phase6/comparison.json)
+
+#### Technical evidence for precision and context efficiency
 
 **Verified accounting.** Across 27 judged questions, the corrected 192-token and selected 256-token controls each covered 31 distinct required question-page pairs in 135 slots. This fixes macro Precision@5 at 22.96% even at perfect recall. Counting every hit on an annotated page instead yields 48 and 32 chunks. Counting only chunks intersecting a verified quote yields 34 and 32. More pieces can reflect fragmented evidence. The bigger chunks recovered 45 rather than 40 excerpts, while all 30 prompts together went from 21,606 to 35,345 context tokens. The labels do not establish the relevance of every other sentence. Neither a duplicate page nor an unannotated chunk is automatically useless.
 
 **Resolved context trade-off on development.** [Paired results](experiments/results/phase6/comparison.json) show that removing rank five preserved all 32 quote-bearing pieces and saved 7,204 tokens over 30 queries. Rank four contains the annual leave page for DEV-020. Cutting it lost two excerpts even though the probation page still earned a hit. K=4 is the smallest tested dense context preserving full evidence. Ranking deeper consumed more tokens without recovering more labels. No improvement in generated answers has been established.
+
+### Sparse and fused ranking regressions
+
+**1. Phase 6 · Rejected approach**
+
+**2. Problem** Test whether lexical matches improve ranking without losing qualifiers.
+
+**3. Initial approach** Compare dense search with BM25 and reciprocal rank fusion.
+
+**4. Observed failure or limitation** The strongest tested fusion ranking still missed a pay-policy note.
+
+**5. Verified root cause** The second DEV-010 chunk was outside the sparse candidate list. A single contribution left it below the final cutoff.
+
+**6. Alternatives evaluated** Vary BM25 saturation and length normalization, fusion constants, depth and dense weight.
+
+**7. Selected solution** Retain dense alone and preserve the alternatives for comparison.
+
+**8. Selection rationale** Complete evidence took priority over higher average nDCG.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| MRR at four | Dense .9321 | Fusion-b2 .9537 |
+| nDCG at four | .9418 | .9646 |
+| Complete at four | 27/27 | 26/27 |
+
+**10. Absolute and relative change** Fusion gained .0216 MRR (2.32%) and .0228 nDCG (2.42%) but lost one complete case (3.70 points).
+
+**11. Validation and automated tests** Fusion tests check ranks, duplicate votes, ties and weights. Per-query replay confirmed the loss.
+
+**12. Limitations and trade-offs** BM25 was faster in this sample. Larger corpora and unjudged supporting details may change the trade-off.
+
+**13. Engineering lesson** Inspect the tail of multi-part evidence before choosing a ranking strategy.
+
+**14. Interview question and answer**
+
+*Why reject a higher nDCG?*
+
+Both chunks came from one page. The metric credited the first, while fusion buried the second.
+
+**15. Implementation and evidence** [rank.py](app/phase6/rank.py) · [search.json](experiments/results/phase6/search.json) · [phase6.json](experiments/configs/phase6.json)
+
+#### Technical evidence for sparse and fused ranking regressions
 
 **Unresolved ranking trade-off.** DEV-010 needs two chunks from AGT-04.1. The second was third in dense, 26th in BM25 and outside the sparse candidate depth of 20. [RRF](app/phase6/rank.py) gave it only one contribution. It landed 14th while the first piece ranked first. Dense weighting by two did not restore it at five. Retain this counterexample when comparing rank metrics with full support. A page deduplication rule could discard essential evidence.
 
 **Category review at K=5.** All three default methods completed all six direct, five eligibility, three exception, two ambiguous and one version case. Fusion improved DEV-015 eligibility from rank two to one and DEV-024 equipment exception from three to two. DEV-030 retained both excerpts at rank one. One version question cannot establish general temporal reasoning. Ambiguous cases measure evidence availability only. Three unsupported questions have no relevance denominator.
 
 Dense completed 6/6 paraphrases versus BM25 4/6 and hybrid 5/6. DEV-008 attendance ranked third dense, outside five sparse and fourth fused. Both alternatives missed the DEV-010 note. Dense and hybrid completed 4/4 multi-document cases. BM25 completed 3/4 because DEV-018 returned the travel page fifth without the required remote-work section. Fusion recovered both pages but moved the first hit from rank one to two. These observations describe ranks, not the encoder's internal reasoning. The [scoring code](scripts/run_phase6.py) retains per-question flags, overlap indicators and category aggregates for independent review.
+
+**Candidate depth versus context.** The runner ranks all 44 chunks, breaks score ties by chunk hash, limits candidates per input list and then selects K. At K=5, BM25 reached 24/27, equal-weight fusion 26/27 and dense 27/27. Candidate depth 20 and reciprocal rank constant 60 define the default fusion. Constants 10 and 30 or depth 10 lost DEV-008 and DEV-010. Depth 5 recovered DEV-010 but lost DEV-008. Fusion-b2 uses BM25 k1 of 2 and b of .75. No page deduplication was applied.
+
+**Paired costs.** Median search at five was about 0.38 ms sparse, 36.71 ms dense and 37.24 ms hybrid. The sequential hybrid estimate adds measured legs and selection overhead. K comparisons reuse those searches. Dense-4 p95 search was 47.81 ms. These timings exclude generation and do not measure larger indexes. [Ranking chart](experiments/results/phase6/ranking.svg) · [Context chart](experiments/results/phase6/context.svg).
+
+### When metadata can safely narrow retrieval
+
+**1. Phase 6 · Unresolved**
+
+**2. Problem** Avoid losing valid cross-policy or historical evidence.
+
+**3. Initial approach** Allow only explicit exclusive policy restrictions.
+
+**4. Observed failure or limitation** No development question activated the filter.
+
+**5. Verified root cause** No supported scope prefix appeared. Every document shared version 2.0 and effective date 2026-01-01.
+
+**6. Alternatives evaluated** Compare scoped and ordinary dense Top-5. Exercise matching, conflicting and empty scopes on synthetic inputs.
+
+**7. Selected solution** Keep scoping disabled by default.
+
+**8. Selection rationale** There is no measured benefit. Event dates and historical clauses cannot reliably select releases.
+
+**9. Before and after**
+
+| Measure | Before or reference | After or alternative |
+|---|---|---|
+| Active scopes | Disabled | 0/30 triggered |
+| Complete | 27/27 | 27/27 |
+
+**10. Absolute and relative change** Zero observed score change. Effectiveness for genuinely scoped requests is unknown.
+
+**11. Validation and automated tests** Synthetic tests passed. All 30 scoped rankings matched dense-5.
+
+**12. Limitations and trade-offs** Only explicit document ID, section, version and exact effective date are recognized. No broad language understanding was demonstrated.
+
+**13. Engineering lesson** Separate absence of exposure from evidence of effectiveness.
+
+**14. Interview question and answer**
+
+*Why not filter DEV-030 by trip date?*
+
+The date describes travel. Historical and current provisions can coexist in the same policy.
+
+**15. Implementation and evidence** [rank.py](app/phase6/rank.py) · [test_phase6.py](tests/unit/test_phase6.py) · [comparison.json](experiments/results/phase6/comparison.json)
