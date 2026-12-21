@@ -130,3 +130,17 @@ Windows 10 build 19045, Intel64 family 6 model 142. All rank metrics at five. Ra
 | mid | 1.0000 | 1.0000 | 0.2296 | 0.8870 | 0.9122 | 23 | 23 | 41 | 77 | 9/221/224/224 | 875 | 5.38 | 0.59 | 25.9/37.4 | 564 | 014, 018, 019, 024 |
 | mid10 | 1.0000 | 1.0000 | 0.2296 | 0.9333 | 0.9470 | 26 | 26 | 44 | 77 | 29/221/224/224 | 879 | 5.93 | 0.56 | 25.2/61.3 | 561 | 024 |
 | bge256 | 0.9630 | 0.9630 | 0.2222 | 0.9259 | 0.9356 | 25 | 25 | 43 | 44 | 12/236.0/256/256 | 1177 | 8.56 | 0.57 | 45.6/91.9 | 614 | 008, 010 |
+
+## EX-005 integrity replay at 500ab30
+
+[Separate corrected baseline and selected rerun](experiments/results/phase5/integrity.json) with full ranks, scores and timing. In the activated Windows environment run `python -m scripts.run_phase5 control --repeat`, then `python -m scripts.run_phase5 larger --repeat`, then `python -m scripts.review_phase5`. Fresh local indexes, same CPU settings, input snapshot, 30 development questions, corrected intervals and query order. Only the fixed cap changes. No provider calls or expenditure.
+
+| Run | Hit@5 | Recall@5 | Precision@5 | MRR | nDCG@5 | Complete | Quotes | Mean tokens |
+|---|---|---|---|---|---|---|---|---|
+| Historical EX-004-01 | 1 | 1 | .229630 | .907407 | .931654 | 22/27 | 39/45 | 720.20 reconstructed |
+| Corrected 192 | 1 | 1 | .229630 | .907407 | .931654 | 22/27 | 40/45 | 720.20 |
+| Selected 256 | 1 | 1 | .229630 | .932099 | .941773 | 27/27 | 45/45 | 1178.17 |
+
+All 80 original chunk identities and 150 ordered results matched after removing only additional provenance fields. Scoring recovered one of six additional excerpts (16.67% of the apparent excerpt gain), no complete cases and no rank gains. Forward offset handling changed neither compared ranking. The cap change contributed five excerpts (83.33%), all five additional complete cases (+18.52 percentage points), +.024691 MRR and +.010119 nDCG. Mean context over all 30 grew by 457.97 encoder tokens (+63.59%). Median query times were 26.29 and 27.62 ms in this replay.
+
+Rebuilt all 15 chunk sets and checked their IDs. The full suite independently rescored saved rankings and coverage. Only larger attained 27 raw complete. Recursive and sentence had higher MRR but 24 and 23 complete. Parent required expansion. Semantic and mid10 offered lower context at 26. The other 13 searches were audited from saved results, not timed again. All 41 tests across eight modules passed with protected file reads and network connections blocked. No unseen or generation inference follows.
