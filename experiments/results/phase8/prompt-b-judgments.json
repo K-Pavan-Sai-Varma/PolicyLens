@@ -1,0 +1,631 @@
+{
+  "DEV-001": {
+    "correct": true,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Monday through Friday",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Home-office holidays excluded",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": "Restates exclusions."
+  },
+  "DEV-002": {
+    "correct": true,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Contractual six scheduled sick days per calendar year",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": "Category and annual basis correct."
+  },
+  "DEV-003": {
+    "correct": true,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "USD 220",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": "As in Phase 4 the question already specifies international lodging per night before mandatory taxes."
+  },
+  "DEV-004": {
+    "correct": true,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Payroll verification officer reviews",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Verified portal request required",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": ""
+  },
+  "DEV-005": {
+    "correct": true,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Quarterly assessment",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Assessment at contract end",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": ""
+  },
+  "DEV-006": {
+    "correct": true,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Eight-hour expiry",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Extension requires new approval",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": ""
+  },
+  "DEV-009": {
+    "correct": false,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Opening yes to independent travel",
+        "supporting_ranks": []
+      },
+      {
+        "claim": "Obtain supervisor instruction before commuting or changing location",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Agree safe alternative duties or return after an hour",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": "The opening yes affirms commuting independently. Later text requires instructions. Apply the same contradiction rule as the historical probation answer."
+  },
+  "DEV-011": {
+    "correct": true,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Project partner examples",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Exclude anonymous popularity scores",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": ""
+  },
+  "DEV-007": {
+    "correct": true,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Anonymous ethics form",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Case number for follow-up",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": "Both required steps."
+  },
+  "DEV-008": {
+    "correct": true,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Corrected time and reason",
+        "supporting_ranks": [
+          3
+        ]
+      },
+      {
+        "claim": "Within two business days",
+        "supporting_ranks": [
+          3
+        ]
+      },
+      {
+        "claim": "Supervisor verifies before payroll",
+        "supporting_ranks": [
+          3
+        ]
+      },
+      {
+        "claim": "Closed period requires ticket and approved timesheet",
+        "supporting_ranks": [
+          3
+        ]
+      }
+    ],
+    "note": "Closed-period details supported by the correction procedure."
+  },
+  "DEV-010": {
+    "correct": false,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Prorated first pay",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Monthly salary and full-month scheduled denominator",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Use actual worked hours as numerator",
+        "supporting_ranks": []
+      },
+      {
+        "claim": "Paid leave counts",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Regular monthly payment date",
+        "supporting_ranks": [
+          4
+        ]
+      }
+    ],
+    "note": "Still substitutes hours actually worked for payable scheduled hours. Standard monthly timing appears only at uncited rank four."
+  },
+  "DEV-013": {
+    "correct": false,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "One day accrued",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": "The numerical answer omits both required calculation facts."
+  },
+  "DEV-014": {
+    "correct": false,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Eligibility starts on signed extension effective date",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Elect within 30 days",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": "No explicit six-month threshold or no-backdating rule."
+  },
+  "DEV-015": {
+    "correct": true,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Intern qualifies for counseling without medical coverage",
+        "supporting_ranks": [
+          2
+        ]
+      },
+      {
+        "claim": "Four sessions per calendar year",
+        "supporting_ranks": [
+          2
+        ]
+      }
+    ],
+    "note": "The question supplies active status and absence of medical coverage."
+  },
+  "DEV-012": {
+    "correct": false,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Treat this file as Internal",
+        "supporting_ranks": []
+      },
+      {
+        "claim": "Use managed team workspace for this client file",
+        "supporting_ranks": []
+      },
+      {
+        "claim": "Authorized workforce boundary suffices for this file",
+        "supporting_ranks": []
+      },
+      {
+        "claim": "External transfer needs owner approval and approved exchange",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Every external transfer must use encrypted exchange",
+        "supporting_ranks": []
+      },
+      {
+        "claim": "Client, personal and security information defaults to Restricted",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": "Applies Internal handling to known client records before stating the exception. Encryption explicitly described for client contacts, not every external transfer."
+  },
+  "DEV-016": {
+    "correct": false,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "After four placement weeks",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "One supervised day per week maximum under standard rules",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": "One-day limit is correct. Required qualification that the limit does not confer automatic approval is still absent."
+  },
+  "DEV-017": {
+    "correct": true,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "14-day probation extension rule",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Start calendar day after HR receipt",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Final counted day even if last shift earlier",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": "Applies special period directly. Start on the calendar day after receipt establishes counting."
+  },
+  "DEV-018": {
+    "correct": false,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Travel submission 15 business days ahead",
+        "supporting_ranks": [
+          3
+        ]
+      },
+      {
+        "claim": "Separate work clearance",
+        "supporting_ranks": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "claim": "Obtain clearance 20 business days ahead",
+        "supporting_ranks": []
+      },
+      {
+        "claim": "HR Legal Security review",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Manager budget owner and division director for trip",
+        "supporting_ranks": [
+          3
+        ]
+      }
+    ],
+    "note": "Reviewers restored but no written requirement and submission converted into completed clearance. Rank two also establishes separate review."
+  },
+  "DEV-019": {
+    "correct": false,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "No production privilege for interns",
+        "supporting_ranks": [
+          2
+        ]
+      },
+      {
+        "claim": "Mentor demonstration in training",
+        "supporting_ranks": [
+          2
+        ]
+      },
+      {
+        "claim": "Demonstration prerequisite to privilege consideration",
+        "supporting_ranks": []
+      },
+      {
+        "claim": "Conduct and security training within five business days",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Standard access after HR and supervisor checks",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "IT request and system owner review",
+        "supporting_ranks": [
+          2
+        ]
+      },
+      {
+        "claim": "Security approval for nonprivileged tasks",
+        "supporting_ranks": []
+      },
+      {
+        "claim": "Mentor review every 30 days",
+        "supporting_ranks": [
+          2
+        ]
+      }
+    ],
+    "note": "Still presents training demonstration as a gateway to privileged access and adds Security to ordinary authorization. Material changes to the requested safe alternative."
+  },
+  "DEV-020": {
+    "correct": true,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "90 calendar days",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Probation starts on appointment date",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Annual accrual from appointment",
+        "supporting_ranks": [
+          4
+        ]
+      },
+      {
+        "claim": "Posting at month end during probation",
+        "supporting_ranks": [
+          4
+        ]
+      }
+    ],
+    "note": "Explicit probation start on appointment date conveys the day-one fact separately from leave accrual."
+  },
+  "DEV-021": {
+    "correct": false,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Revoke when safe",
+        "supporting_ranks": [
+          1,
+          2
+        ]
+      },
+      {
+        "claim": "Preserve event history",
+        "supporting_ranks": [
+          2
+        ]
+      },
+      {
+        "claim": "Notify Security within 30 minutes under safe conditions",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": "The 30-minute limit or as soon as safe permits waiting when already safe. It does not unequivocally require immediate notification."
+  },
+  "DEV-022": {
+    "correct": true,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Refer directly to independent Ethics chair",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": ""
+  },
+  "DEV-023": {
+    "correct": true,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Flag urgent hardship",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Payroll lead may authorize a verified off-cycle transfer",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Within two business days of approval",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": "Can authorize conveys discretion, as scored historically."
+  },
+  "DEV-024": {
+    "correct": true,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Personal device cannot substitute",
+        "supporting_ranks": [
+          3
+        ]
+      },
+      {
+        "claim": "Supervisor arranges offline induction",
+        "supporting_ranks": [
+          3
+        ]
+      }
+    ],
+    "note": "No unsupported delivery update instruction."
+  },
+  "DEV-025": {
+    "correct": true,
+    "relevant": true,
+    "claims": [],
+    "note": "Correctly abstained on undocumented parking charge."
+  },
+  "DEV-027": {
+    "correct": true,
+    "relevant": true,
+    "claims": [],
+    "note": "Correctly abstained on unpublished salary range."
+  },
+  "DEV-029": {
+    "correct": false,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Domestic daily cap is USD 35",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "International daily cap is USD 55",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": "Both caps are correct, but the rubric still requires asking for trip scope."
+  },
+  "DEV-030": {
+    "correct": false,
+    "relevant": true,
+    "claims": [
+      {
+        "claim": "Current claim deadline is 15 calendar days after return",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "Day after return is day one, here January 3",
+        "supporting_ranks": [
+          1
+        ]
+      },
+      {
+        "claim": "January 17 is the fifteenth day",
+        "supporting_ranks": [
+          1
+        ]
+      }
+    ],
+    "note": "Correct current deadline and arithmetic. Missing required effective-date boundary distinguishing the old 30-day provision."
+  },
+  "DEV-026": {
+    "correct": false,
+    "relevant": null,
+    "claims": [],
+    "note": "Rejected response. Unavailable is not an abstention."
+  },
+  "DEV-028": {
+    "correct": false,
+    "relevant": null,
+    "claims": [],
+    "note": "Rejected response. No clarification delivered."
+  }
+}
