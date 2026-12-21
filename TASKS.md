@@ -12,3 +12,5 @@ Stop at each gate for owner review. Only Phase 0 is authorized.
 - [ ] M8 · Phase 13 · Audit portfolio claims, diagrams and reproducibility against actual results.
 
 For each change inspect status and diff, run applicable checks, review secrets, stage explicit paths, review staged diff and commit conventionally. Push only approved work to a verified remote.
+
+- [ ] After every phase, plan, experiment or significant task, publish the full report in Git and chat, pause for independent review and wait for owner instructions. Reissue after corrections.

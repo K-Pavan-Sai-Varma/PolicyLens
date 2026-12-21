@@ -6,3 +6,4 @@
 4. **Proposed ranking.** Phase 7 starts with Sentence Transformers CrossEncoder cross-encoder/ms-marco-MiniLM-L-6-v2 on CPU. Retain only if ranking gains justify measured overhead.
 5. **Required generation.** Groq free tier primary, Gemini free tier selectable. No local LLM, GPU, billing, paid fallback or automatic overages. Verify terms and limits at integration. Defer calls when free access cannot be confirmed.
 6. **Proposed structure.** Local ChromaDB and direct Python interfaces simplify baseline measurement. Add orchestration libraries only for a demonstrated need. No frontend selection before backend approval.
+7. **Owner requirement.** Apply the mandatory reporting protocol in AGENTS.md throughout the lifecycle. Independent review and explicit owner direction govern progress even between milestone gates.
