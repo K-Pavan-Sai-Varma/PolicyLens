@@ -1,6 +1,9 @@
 """Vercel ASGI application. Cold functions share only the PostgreSQL state."""
 
 import json
+import os
+import sys
+from time import perf_counter
 from pathlib import Path
 from tempfile import mkdtemp
 from threading import Lock
@@ -79,5 +82,37 @@ def build(settings=None, ledger=None, instance=None):
     @api.get("/", include_in_schema=False)
     def home():
         return RedirectResponse("/index.html")
+
+    @api.get("/favicon.ico", include_in_schema=False)
+    def favicon():
+        return RedirectResponse("/mark.svg")
+
+    # Standard Protection authenticates Preview requests before dispatch.
+    if os.getenv("VERCEL_ENV") == "preview" and not settings.policylens_live:
+
+        @api.get("/api/preview/check", include_in_schema=False)
+        def preview_check():
+            ledger.verify_read_only()
+            cold = instance.engine is None
+            start = perf_counter()
+            engine = instance.load()
+            hits = engine.search("How do I report a lost laptop?")
+            elapsed = round((perf_counter() - start) * 1000)
+            count = engine.collection.count()
+            if count != 44 or len({hit["id"] for hit in hits}) != 4:
+                raise Problem(503, "runtime_failed", "Policy search is unavailable.")
+            peak = None
+            if sys.platform == "linux":
+                import resource
+
+                peak = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
+            return dict(
+                database="read_only_ok",
+                vectors=count,
+                hits=len(hits),
+                cold_index=cold,
+                retrieval_ms=elapsed,
+                process_peak_mib=peak,
+            )
 
     return api

@@ -90,6 +90,21 @@ class Ledger:
             raise LedgerUnavailable()
         return row[0]
 
+    def verify_read_only(self):
+        """Check identity, ledger consistency and session access in one snapshot."""
+        with self.connect() as db:
+            db.execute("SET TRANSACTION READ ONLY")
+            db.execute("SET LOCAL statement_timeout = '5s'")
+            row = db.execute(
+                "SELECT current_database(), current_user, "
+                "current_setting('transaction_read_only'), "
+                "last_id = (SELECT count(*) FROM policylens.usage) "
+                "FROM policylens.guard WHERE singleton"
+            ).fetchone()
+            if row != ("policylens", "policylens_runtime", "on", True):
+                raise LedgerUnavailable()
+            db.execute("SELECT 1 FROM policylens.pending, policylens.turns LIMIT 0")
+
     def ready(self):
         with self.connect() as db:
             self.state(db)

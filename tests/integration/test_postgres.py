@@ -201,6 +201,10 @@ class Database(unittest.TestCase):
                     db.execute(Path("deploy/schema.sql").read_text())
                 with connect("owner") as db:
                     db.execute(Path("deploy/sessions.sql").read_text())
+                ledger.verify_read_only()
+                self.assertRaises(
+                    LedgerUnavailable, Ledger(lambda: connect("owner")).verify_read_only
+                )
                 cross_instance(connect)
                 session = uuid4()
                 day = datetime.now(timezone.utc).date().isoformat()
