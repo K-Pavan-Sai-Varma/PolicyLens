@@ -36,6 +36,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 8 | [Separating invalid responses from missing evidence](#separating-invalid-responses-from-missing-evidence) | Partially resolved |
 | 8 | [Clarifying only material policy conditions](#clarifying-only-material-policy-conditions) | Partially resolved |
 | 8 | [Passing a clarification back to generation](#passing-a-clarification-back-to-generation) | Resolved in offline integration |
+| 8 | [Choosing a model with identical requests](#choosing-a-model-with-identical-requests) | Partially resolved |
 
 **Resolved** means verified within the stated scope. **Partially resolved** means a safeguard works but an issue remains. **Unresolved** means the cause, remedy or effectiveness is still open. **Rejected approach** records a tested alternative that did not meet the selection criterion.
 
@@ -55,6 +56,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 8 prompt B | 15/25 (60%) strict, 28/30 (93.33%) delivered, 0/2 (0%) clarified | Rejected for conflicting client handling advice |
 | 8 offline clarification | 30/30 (100%) development routes, 34/36 (94.44%) synthetic | Experimental, no generation retest |
 | 8 selected flow | 30/30 (100%) expected response types, 3/3 (100%) abstentions | Offline replay only |
+| 8 model only | 17/25 (68%) strict, 21/30 (70%) overall | Select 120B for future evaluation |
 
 ### Cumulative generation results
 
@@ -63,6 +65,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | Phase 4 Top-5 | 22/27 (81.48%) | 15/25 (60%) | 28/30 (93.33%) | 2/3 (66.67%) | 0/2 (0%) | 54/65 (83.08%) | 31/33 (93.94%) | 53/65 (81.54%) |
 | Phase 8 control | 27/27 (100%) | 14/25 (56%) | 30/30 (100%) | 3/3 (100%) | 0/2 (0%) | 63/72 (87.5%) | 30/30 (100%) | 61/72 (84.72%) |
 | Phase 8 B rejected | 27/27 (100%) | 15/25 (60%) | 28/30 (93.33%) | 2/3 (66.67%) | 0/2 (0%) | 64/73 (87.67%) | 31/31 (100%) | 63/73 (86.3%) |
+| Phase 8 120B | 27/27 (100%) | 17/25 (68%) | 30/30 (100%) | 3/3 (100%) | 1/2 (50%) | 65/71 (91.55%) | 30/31 (96.77%) | 64/71 (90.14%) |
 
 The offline review adds no live measurements. Complete evidence is a primary retrieval metric. The three unsupported questions are excluded from it and scored separately for abstention.
 
@@ -1610,3 +1613,53 @@ I checked whether the missing detail could change the outcome in the retrieved p
 I replayed the original questions through a small wrapper around retrieval results and generation. When the policy needed a missing attribute, the wrapper asked for it before contacting the provider. I then inspected the mocked request for the selected value and verified that unrelated session text stayed out. All 30 development requests returned the expected response type in replay. That measures routing. The previously generated answers still scored 56% on strict correctness, and the follow-up answers need separate validation.
 
 **15. Implementation and evidence** [Flow](app/phase8/flow.py) · [Integration tests](tests/unit/test_demo_flow.py) · [Frozen control](experiments/results/phase8/generation.json) · [Routing evidence](experiments/results/phase8/clarification.json)
+
+### Choosing a model with identical requests
+
+**1. Phase 8 · Partially resolved** EX-008E. Model selection is complete. Eight answerable cases still fail.
+
+**2. Problem** Complete evidence did not prevent missing qualifications, contradictory instructions or incomplete version explanations.
+
+**3. Initial approach** Keep the original prompt and pre-router control. Change only the Groq model ID for the same 30 serialized development requests.
+
+**4. Observed failure or limitation** The candidate restored four strict answers and lost one. It asked two questions but only one met the full clarification rubric.
+
+**5. Verified cause** The lost time correction answer borrowed the duty lead from a delay row. The sick-leave question omitted scheduled days. Both distinctions exist in the evidence. Model internals and the reasons for timing differences remain unknown.
+
+**6. Alternatives evaluated** Compare the original 20B control with 120B. Exclude the rejected prompt and local clarification decisions from both arms.
+
+**7. Selected solution** Use the separate 120B lock with the existing input, clarification and citation checks. Retain the original 20B artifacts.
+
+**8. Selection rationale** Three net strict gains exceed the proposed two. Abstention and delivery held. The citation loss concerns a reference on a question without a factual claim. No invented document or new high-severity unsafe instruction was identified in manual review. The new workflow error remains consequential.
+
+**9. Before and after** Live development outputs, single manual review.
+
+| Role | Metric | 20B | 120B |
+|---|---|---:|---:|
+| Primary | Complete retrieval | 27/27 (100%) | 27/27 (100%) |
+| Primary | Strict | 14/25 (56%) | 17/25 (68%) |
+| Primary | Overall | 17/30 (56.67%) | 21/30 (70%) |
+| Primary | Faithful claims | 63/72 (87.50%) | 65/71 (91.55%) |
+| Primary | Citation completeness | 61/72 (84.72%) | 64/71 (90.14%) |
+| Primary | Targeted clarification | 0/2 (0%) | 1/2 (50%) |
+| Preserved | Abstention | 3/3 (100%) | 3/3 (100%) |
+| Preserved | Valid responses | 30/30 (100%) | 30/30 (100%) |
+| Trade-off | Citation accuracy | 30/30 (100%) | 30/31 (96.77%) |
+| Trade-off | Total tokens | 42,080 | 42,595 |
+| Trade-off | Median end-to-end ms | 1,402.14 | 870.69 |
+
+**10. Change** Strict +12 percentage points (+21.43% relative), overall +13.33 points (+23.53% relative), faithful claims +4.05 points, citation completeness +5.42 points, citation accuracy −3.23 points. Tokens rose 515 (+1.22%). Median end-to-end fell 531.46 ms (37.90%) from unrounded values.
+
+**11. Validation** All 90 offline tests passed. Checked lock inheritance, normalized output replay, ordered hits and request parity. Integrated replay uses 28 recorded answers or abstentions and two local clarifications. It adds no live measurements.
+
+**12. Limitations** Historical comparison across different service windows, small synthetic sample, no live attack suite or protected evaluation. Counting the incident timing more strictly would remove one gain. Selection remains development-only.
+
+**13. Lesson** Inspect regressions individually. A lower citation score can reflect the claim denominator, and valid references can still accompany incorrect advice.
+
+**14. Interview question and answer**
+
+*How did you decide whether a larger hosted model was worth using?*
+
+I kept retrieval, the original prompt and the validator fixed and checked all 30 request pairs before sending them. The larger model improved strict answers from 14 to 17 of 25, with all three appropriate abstentions preserved. It also directed one time correction to the wrong role. I reviewed that error alongside the safety cases and kept the larger model because it improved grounding and policy decisions without adding infrastructure. The measured latency advantage came from separate runs, so I would avoid promising that speedup to users.
+
+**15. Implementation and evidence** [Selection](app/phase8/selected.py) · [Lock](experiments/configs/selected-120b.json) · [Paired results](experiments/results/phase8/model-120b.json) · [Chart](experiments/results/phase8/model-120b.svg) · [Case analysis](EXPERIMENT_LOG.md#ex-008e-completed-model-comparison)

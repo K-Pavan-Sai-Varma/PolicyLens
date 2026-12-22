@@ -33,3 +33,5 @@
 21. Under the revised portfolio scope supersede decision 19 for the demo flow only. Reuse EX-008D unchanged because it resolved both material conditions and interrupted 0/28 (0%) other development cases. Accept the documented two synthetic errors for this limited use. Keep the historical entry points unchanged. Use the original Groq prompt, no reranker or fallback switch. Defer new safeguards and oracle trials.
 
 22. Preserve the original Phase 9 lock. Compare 120B only against the historical pre-router 20B control. Keep application safeguards unchanged. See EX-008E for the proposed decision criteria. No candidate adoption before review.
+
+23. Select 120B for the portfolio flow via selected_generator() and the separate selected-120b.json lock at c5b7236. All prior configurations remain reproducible. Only the generation model changes. No automatic switching, additional live use or Phase 9 resumption authorized.

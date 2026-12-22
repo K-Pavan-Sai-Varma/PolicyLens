@@ -25,3 +25,5 @@ Post-decode failures lose the specific reason. A valid citation can accompany un
 EX-008D misses some transport paraphrases and can interrupt multi-band comparisons. Session scoping is a caller responsibility. The duration question resolves the decision threshold without eliciting the exact count. The two EX-008B rejection causes remain unknown beyond post-decode localization.
 
 The selected demo flow inherits EX-008D's two synthetic routing errors. The caller must supply same-event choices and isolate generator caches per session. Canonical citations prove provenance only. Grounding, policy interpretation and injection resistance are imperfect. No live follow-up answer quality has been measured.
+
+EX-008E introduced a time correction routing error and retained incomplete approval qualifications and ambiguity about scheduled absence days. Review the paired cases before citing development results. Model-only outputs precede local clarification. Live attack resistance remains unmeasured.

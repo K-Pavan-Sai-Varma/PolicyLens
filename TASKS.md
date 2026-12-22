@@ -11,4 +11,4 @@ Phases 0–7 and milestones 1–4 are complete. Preserve their history. The Phas
 
 Each phase needs separate approval. Live inference requires separate approval even within an approved phase. Keep GitHub private pending authorized publication review. Follow AGENTS.md sections 31, 37 and 39.
 
-- [ ] EX-008E only · Obtain approval for the [model comparison](EXPERIMENT_LOG.md#ex-008e-model-only-comparison-awaiting-authorization), compare, select and confirm the final lock before any Phase 9 evaluation. The existing protected-data gate remains in force.
+- [x] EX-008E · Selected and locked 120B. Phase 9 requires fresh approval.
