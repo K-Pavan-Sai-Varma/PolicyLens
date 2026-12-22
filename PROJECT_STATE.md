@@ -73,3 +73,9 @@ The demo used all ten attempts. Its allowance is closed. Owner approved implemen
 ## Vercel implementation complete locally · Cloud approval pending
 
 Owner approved preparation at e44c618. Vercel release work through b4916e8 covers a shared conversation store, native entrypoint and private delivery workflow. [Operator instructions](DEPLOYMENT.md) include preflight checks, dedicated Neon setup and approval boundaries. No resources created or credentials changed. No hosted build, Actions run, production release or generation. Milestone 7 remains open.
+
+### Neon runtime compatibility at 7382026
+
+The dedicated Neon database was initialized separately. A read-only pooled check confirmed `policylens_runtime` grants and empty initial state. The backend and bootstrap now require that identity. No migration or bootstrap rerun is needed. See [cleanup and preview gates](DEPLOYMENT.md#outstanding-elevated-role-cleanup). No hosted release was tested or authorized.
+
+Local validation passed 88 unit and 32 integration tests, four frontend tests, the production build and mocked browser checks against both builds. The Vercel package matched the committed connection module. Local smoke testing covered 10 PDFs and 44 vectors with 15.60 s cold load plus retrieval and 0.023 s warm search. The tokenizer emitted a 272/256 length warning during initialization. These local checks do not establish hosted performance or live generation readiness.
