@@ -63,3 +63,7 @@ The owner confirmed Free without overages and 49 requests using 68,951 tokens ac
 [Quota-aware chat](API.md#chat-quota-behavior) verified offline. Both API launchers now use rolling reservations. No evaluation change. Phase 12 still requires explicit approval.
 
 The [React client](frontend/README.md) checks availability silently and shows connection help only when needed. Phase 12 remains pending.
+
+## Phase 12 · Preparation authorized, actual deployment pending
+
+The demo used all ten attempts. Its allowance is closed. Owner approved implementation from 62e1e21 only. [Deployment gate](DEPLOYMENT.md) records isolated PostgreSQL, release packaging, workflow, resource checks and outstanding approvals. GitHub recognizes the manual workflow. No runs, cloud provisioning, deployment, billing changes or additional inference. Do not enable the demo launcher for hosting. The measured Windows peak exceeds Render Free capacity. Keep the application local until free Linux capacity, account safeguards and owner approvals are confirmed. Milestone 7 remains open.

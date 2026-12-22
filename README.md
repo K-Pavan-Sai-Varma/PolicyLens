@@ -3,6 +3,8 @@
 
 A local [React chat interface](frontend/README.md) and FastAPI policy assistant for fictional Asteron Global Technologies. [Start the backend and explore Swagger](API.md). Generation is disabled by default. Held-out overall correctness was 10/20 (50%). Verify guidance against the original PDFs.
 
+[Phase 12 deployment guide](DEPLOYMENT.md) · Local release checks passed. No public service is deployed. The measured cold startup exceeds the Render Free memory budget.
+
 ## Windows PowerShell
 
 Run from the checkout. Use 64-bit CPython 3.13.5 to reproduce the initial environment. Skip creation when the environment exists.

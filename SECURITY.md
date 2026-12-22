@@ -14,3 +14,7 @@ No real HR data is authorized. Residual risks include prompt manipulation, inacc
 ## Local backend scope
 
 [Phase 10 limits](API.md#operational-limits) are process-local. Treat session tokens as temporary bearer secrets. They authorize no HR action. Serve only startup-verified PDF bytes by exact catalog ID. The application logs request ID, method, route template, HTTP status, outcome and duration. Disable separate access logs as documented. Never log bodies, session tokens or provider payloads. CORS does not authenticate users. Free quota and proxy trust require separate checks before any public demo.
+
+## Hosted release boundary
+
+Use the [allowlisted deployment process](DEPLOYMENT.md) and restricted PostgreSQL runtime role. The application never provisions a database. TLS certificate and hostname verification and channel binding are mandatory. Browser session identifiers are client-controlled and provide only lightweight throttling. Global reservations are independent of that identifier. Preserve usage history across releases. Do not enable paid fallback, automatic publication or live tests.

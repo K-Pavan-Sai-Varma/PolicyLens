@@ -45,3 +45,7 @@
 ## Phase 11 · Browser integration
 
 Use a separate locked Vite project, React state in memory and the existing FastAPI contract. Keep all inference and document authorization on the backend. Use locally served Inter, Markdown with GFM and installed Chrome for browser checks. See [integration guide](frontend/README.md).
+
+## Phase 12 · Private delivery and accounting
+
+Use a short PostgreSQL guard-row transaction per reservation and settlement. Local SQLite history stays intact. Hosted inference requires an existing dedicated ledger. Keep Chroma reconstructible from the pinned snapshot and local encoder. Package React and FastAPI in one CPU container with explicit source selection. [Deployment gate](DEPLOYMENT.md) records why Render Free and automatic deployment were withheld. The separate Ubuntu and Windows dependency locks target CPython 3.13 x64.

@@ -31,3 +31,7 @@ EX-008E introduced a time correction routing error and retained incomplete appro
 EX-009 exposed missing qualifications and both unnecessary and missed clarification. Treat answers as fallible even when citations are valid. See the [complete failure review](EXPERIMENT_LOG.md#ex-009-final-integrated-results). No remaining independent evaluation claim for future configurations tuned on these observations.
 
 Phase 10 is a single-worker local demo. Readiness checks configuration without validating provider capacity. Address limits are approximate behind proxies. Clarification tokens expire, are single-use and do not survive restarts. The API inherits the frozen evaluation limitations. TestClient currently emits an httpx deprecation warning. See [API notes](API.md).
+
+## Phase 12 · Hosting remains unresolved
+
+[Windows startup measurements](ENGINEERING_JOURNEY.md#durable-accounting-and-cold-start-capacity) exceed Render Free capacity. No Docker engine or Linux distribution was available locally. The GitHub usage endpoint returned HTTP 404 with missing user scope. Hosted Actions, Neon account headroom, TLS connection, deployment and provider access remain unverified. Recheck before any authorized cloud work.

@@ -41,6 +41,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 10 | [Serving the frozen pipeline safely](#serving-the-frozen-pipeline-safely) | Resolved locally |
 | 11 | [Quota-aware chat](#quota-aware-chat) | Resolved locally |
 | 11 | [One-use follow-ups in the browser](#one-use-follow-ups-in-the-browser) | Resolved locally |
+| 12 | [Durable accounting and cold start capacity](#durable-accounting-and-cold-start-capacity) | Local verification only |
 
 **Resolved** means verified within the stated scope. **Partially resolved** means a safeguard works but an issue remains. **Unresolved** means the cause, remedy or effectiveness is still open. **Rejected approach** records a tested alternative that did not meet the selection criterion.
 
@@ -66,6 +67,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 10 FastAPI | 30/30 (100%) development rankings matched | Mocked generation only |
 | 11 local demo | 112/112 (100%) Python tests and 4/4 (100%) client tests passed | Mocked throttling only |
 | 11 React | 4/4 (100%) client unit checks and Chrome scenarios passed | Disabled local generation, no rescoring |
+| 12 preparation | 117/117 (100%) Python tests · 4/4 (100%) client tests | Windows release cold peak 586.84 MiB, no live generation |
 
 ### Cumulative generation results
 
@@ -1856,3 +1858,49 @@ I inspected the API contract and found that each clarification token works once,
 I traced a mandatory delay to a timestamp check shared by all questions regardless of size. I replaced it in the application with transactional reservations for both requests and tokens. The browser shows the remaining wait and keeps the pending reply available for manual submission. Mocked tests admitted consecutive requests with sufficient capacity and rejected oversized bursts without spending another slot. This eliminated the fixed delay, while conservative estimates and a single active chat turn still constrain throughput.
 
 **15. Evidence** [Quota adapter](app/api/quota.py) · [Mock ledger](tests/unit/test_manual_demo.py) · [HTTP](tests/integration/test_http.py) · [Chrome](frontend/tests/browser.js)
+
+## Durable accounting and cold start capacity
+
+**1. Phase and challenge** Phase 12 · Accounting verified locally. Hosting feasibility unresolved.
+
+**2. Problem** Losing a local disk could reset usage while the provider still counts earlier calls. The frozen CPU pipeline must also fit the host on a cold start.
+
+**3. Initial approach** Measure the single-worker FastAPI runtime on Windows CPython 3.13.5 x64, first with an empty Chroma folder and then in a new process with retained vectors. Check the same conditions on the standalone release.
+
+**4. Observed limitation** The original cold process peaked at 583.19 MiB after search. The release, including the same-origin UI, all PDF routes and a local clarification, peaked at 586.84 MiB. Both exceed Render Free's published 512 MB. The first packaging check also matched credential detector literals. Scanning for credential-shaped values allowed the approved security module without removing it.
+
+**5. Verified cause** The host's ephemeral filesystem cannot guarantee a local counter survives replacement. Process working-set data establishes a capacity risk. It does not isolate the memory cost of any single library or prove Linux would terminate.
+
+**6. Alternatives evaluated** Restart with retained Chroma vectors and with a rebuild. Review Neon Free for durable counters. Exclude paid persistent disks and plans requiring paid compute creation. No model changes.
+
+**7. Solution** Use a dedicated database with a locked guard row and counted journal. Commit the full reservation before dispatch. Charge uncertain calls, then settle known results once. Rebuild vectors from verified PDF extraction and cached CPU assets. Keep hosting gated.
+
+**8. Rationale** A new worker can reopen the journal without a reset. A lost index is reproducible. An exhausted account must never gain capacity from lost storage.
+
+**9. Comparison** Each measurement is a single observation with Windows native working-set counters. Retained means a fresh process reopening a local index.
+
+| Role | Measurement | Cold | Retained |
+|---|---|---:|---:|
+| Primary | Original startup seconds | 18.43 | 14.02 |
+| Primary | Original peak MiB | 583.19 | 477.10 |
+| Primary | Release smoke peak MiB | 586.84 | 483.64 |
+| Operational | Release smoke elapsed seconds | 24.02 | 17.71 |
+| Preserved | Release vectors and PDFs | 44 and 10 | 44 and 10 |
+| Preserved | Original held-out complete evidence, strict correctness and abstention | 18/18 (100%), 8/17 (47.06%), 2/2 (100%) | No retest |
+| Trade-off | Durable quota | Local file previously | Hosted external dependency |
+
+**10. Change** The release process with retained vectors peaked 103.20 MiB lower (17.59%). This comparison cannot justify a cold-start memory guarantee or a generation quality claim.
+
+**11. Validation** 86 unit and 31 integration tests passed. A separate clean Windows test environment passed 41 workflow tests. Four frontend tests, mocked Chrome scenarios, build, Ruff and release smoke checks passed. In PostgreSQL 16.13, five concurrent 3,000-token reservations admitted two under the 8,000-token minute limit. An unsettled reservation survived restart. Missing tables and a deleted row stopped access. A simulated UTC rollover preserved history. A Linux checkout simulation identified a frozen CRLF digest mismatch and verified the Git checkout rule. No benchmark content was edited.
+
+**12. Limitations** No actual Neon account or Linux container run. The test ledger used a disposable database. Session IDs are replaceable. Single-worker sessions remain transient. Startup still logs a tokenizer length warning during preprocessing. No change to truncation handling. No inference or new ranking experiment.
+
+**13. Lesson** Make the budget durable and the retrieval cache replaceable. Test the expensive startup path before selecting a free host.
+
+**14. Interview question and answer**
+
+*How would you prevent a restart from creating extra inference quota?*
+
+I separated usage accounting from the local vector index. PostgreSQL locks one guard row, checks rolling and daily limits, and commits a conservative token reservation before contacting the provider. A crash leaves that reservation charged. I tested competing requests against a temporary database and restarted it with an unfinished request. The charge survived. I also measured a cold release peak of 586.84 MiB on Windows, so I withheld approval for a 512 MB host. A Linux build and real hosting capacity still need verification.
+
+**15. Evidence** [Ledger](app/api/postgres.py) · [Schema](deploy/schema.sql) · [Restart test](tests/integration/test_postgres.py) · [Smoke](deploy/smoke.py) · [Deployment decisions](DEPLOYMENT.md) · [Workflow](.github/workflows/verify.yml)
