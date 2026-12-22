@@ -1,0 +1,80 @@
+{
+  "base": "20406e8e2503f5d881e63fc5e0c57029318e61df",
+  "release": "v1.0.0",
+  "manifest_sha256": "f0a3042e81be437528d161146518a43bee24c63e75c5344f22e8a8554b277326",
+  "protected_expected_sha256": "a87aa42b8938e32fdb3f29e41eeec00c6d938fa2440e15a41990645ea7ed04b8",
+  "protected_count": 20,
+  "retrieval": {
+    "chunk": [
+      "fixed",
+      256,
+      0,
+      "L6"
+    ],
+    "encoder": [
+      "sentence-transformers/all-MiniLM-L6-v2",
+      "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      ""
+    ],
+    "metric": "cosine",
+    "database": "Chroma CPU",
+    "candidates": 20,
+    "final_k": 4,
+    "tie": "ascending chunk hash",
+    "reranker": null,
+    "snapshot": "c4ccb122c94c1f0b6925062bdbb22b83f1d02200706dedbed287e7157c8577e7",
+    "catalog": "00444a064ee6a80d07a20e3fdb3274e4ce908a4c3244465d0c6642d7615f1037",
+    "corpus": "3c91285fdd16cca71fdb6a786ed0eaa6bc8c6bae233c3e8e58481e818404344c"
+  },
+  "generation": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "prompt": "ground-v1",
+    "max_output": 512,
+    "temperature": 0,
+    "daily_calls": 30,
+    "prompt_utf8_sha256": "54d2f42ac71ccf70098e47bc5cfa78881d3551dee7d4bb846549d0ff614000b4",
+    "reasoning": "low",
+    "format": "json_object",
+    "fallback": false
+  },
+  "flow": [
+    "gate",
+    "route",
+    "Generator.answer",
+    "validate and match citations"
+  ],
+  "scoring": "first turn, no session, no retries, frozen EVALUATION.md",
+  "files_lf_sha256": {
+    "app/baseline/generation.py": "c4bf5bc0ecfd5e0d2aacd527a778ab1d37eb0aa4e9403fc3b4f6eaeb57303220",
+    "app/baseline/dense.py": "060284230527a5fcb5e9e027bc020fa5ac0b5b9d093ed5125c2effbc07a81c6b",
+    "app/baseline/encoder.py": "c3c0d9d646114cd9fc5aae5c4565b7e4cbfaa81d753b02b73f36acbcbc1ac5d5",
+    "app/phase5/scoring.py": "6bc2bd0d23c5b4bc29384c423568acda052f07d8ee7ac3cd70bd359752b5cfb2",
+    "app/phase5/splitting.py": "fbea40a6bc66cf92dff871234a51b7f18c9283fde183fa1c6790cf1024b47dad",
+    "app/phase6/rank.py": "90c003874a5d25d79f8ea136feb31c2ad4916b933ca1704b58741e7d0df28a6c",
+    "app/phase8/flow.py": "a9e430227097d86b5ba5d9371584f74362a2a2464e68626416d5869e57f210c5",
+    "app/phase8/clarification.py": "bf1cf63509804b3d98c0e6324135260b88d1e6f1297358ce71c8fae8d2bfca10",
+    "app/phase8/sources.py": "816980053adce8c5526c9244b26d409a6e6de39b77405026f3ebd052ae8e0b38",
+    "app/phase8/boundary.py": "45139227139bbe10caf5c1a14c1cad2fa1e0225efbaae0d27b992e49ababbe89",
+    "scripts/live_phase8.py": "f4b430029deefff449f372c4f1a349171adac558757df9bf7621fcc6a387a128",
+    "scripts/run_phase5.py": "0f640d5e6eb495335a7619394a075544c32f249ea31c698dccff0141b60633e9",
+    "scripts/run_phase6.py": "42ceb49d816ddb415c26b5a378b0cc20b8efdeb703f504b851bbe75bd268bec9",
+    "scripts/control_phase8.py": "415e5c20e3da4e724c8fd65bb51bab9f34b22ee05794679a5212c3a717f93f7c",
+    "scripts/evaluate_baseline.py": "feb3dacb01d58dc4516892dac6bbb612eae59b3392e040fdabe3fea15a0edb2f",
+    "scripts/score_generation.py": "fc4fb7e0105fde1a2a6187a8b01bef21179326ccdb51e2bc1aff8f8fb721a621",
+    "scripts/score_phase8.py": "349fcad46293c42d2c0dfa40f8d1ea491864db90c313bc98453fd9217586758f",
+    "experiments/configs/baseline.json": "519add5ecedafd6c8da94672e72e8dd1d2ed710006c9925670d75fc3db2f1f0a",
+    "experiments/configs/phase5.json": "8709cb3e128ce8585bc9f073a1a1d2c76b5d5fec1facceb00b5baf42de73ed8a",
+    "experiments/configs/phase6.json": "e1a59e189a82584e39a1d0a9ca042df4813bf93c3406e9b0f1b2e7b490e18be5",
+    "experiments/configs/phase7.json": "d09fd675bc3a849fa2b099e721c3bc00954161a168e3dfd8f73051187b39ca57",
+    "experiments/results/phase6/search.json": "b6c1b0d0b6b22d649c0c7e1ddd76776dbfe458003986dc4203b6f982fe1a349d",
+    "experiments/results/phase8/control-inputs.json": "91a309ac0079fcee9b99f2a7b460d4374516ade40833a93a45f13bab72cd81e1",
+    "requirements-baseline.lock": "ad0ed29261738280f399b034af51680c9f1ca956ace1bc2d356ef3ecb978abdd",
+    "EVALUATION.md": "fd25fbfde7dd1d80de8722f9a7a5f9d708cef9e99bbe34977880dbed58df9bb4"
+  },
+  "parent_lock_sha256": "72da4d612ceded52d6d656583947aaa319eab8a4d80a16dded1efa89b906f36e",
+  "selection": "EX-008E",
+  "comparison_commit": "f2ff657",
+  "comparison_sha256_lf": "16f4071cabfaaf137e8c70b13740c94c70bf149c2e908e9890c81bbc23ac41f8"
+}
