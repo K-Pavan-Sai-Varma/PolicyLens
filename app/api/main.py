@@ -16,7 +16,7 @@ from starlette.exceptions import HTTPException
 
 from app.baseline.generation import ROOT, confirmed
 from app.phase8.flow import CHOICES, answer
-from app.phase8.selected import selected_generator
+from .quota import Limited, api_generator
 from .models import ChatResponse, Citation, Error, FollowUp, Health, Question
 from .runtime import QuestionTooLong, Runtime
 from .state import Pending, RateLimit, Sessions
@@ -61,12 +61,12 @@ def error(request, status, code, message):
     return JSONResponse(data.model_dump(), status_code=status)
 
 
-def create_app(settings=None, runtime_factory=Runtime, generator_factory=selected_generator):
+def create_app(settings=None, runtime_factory=Runtime, generator_factory=api_generator):
     settings = settings or Settings()
     sessions = Sessions(ttl=settings.policylens_session_seconds)
     chat_limit = RateLimit(settings.policylens_chat_rpm)
     pdf_limit = RateLimit(60)
-    busy = BoundedSemaphore(2)
+    busy = BoundedSemaphore(1)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -111,7 +111,15 @@ def create_app(settings=None, runtime_factory=Runtime, generator_factory=selecte
     api.add_middleware(CORSMiddleware,
                        allow_origins=[str(x).rstrip("/") for x in settings.policylens_origins],
                        allow_methods=["GET", "POST"], allow_headers=["Content-Type"],
-                       expose_headers=["X-Request-ID", "Content-Disposition"])
+                       expose_headers=["Retry-After", "X-Request-ID", "Content-Disposition"])
+
+    @api.exception_handler(Limited)
+    async def limited(request, exc):
+        if exc.seconds is None:
+            return error(request, 429, "quota_exhausted", "Insufficient generation budget.")
+        response = error(request, 429, "rate_limit", f"Try again in {exc.seconds} seconds.")
+        response.headers["Retry-After"] = str(exc.seconds)
+        return response
 
     @api.exception_handler(Problem)
     async def problem(request, exc):
@@ -131,8 +139,9 @@ def create_app(settings=None, runtime_factory=Runtime, generator_factory=selecte
         return api.state.runtime
 
     def limit(request, limiter):
-        if not limiter.allow(request.client.host if request.client else "unknown"):
-            raise Problem(429, "rate_limit", "Try again in one minute.")
+        delay = limiter.wait(request.client.host if request.client else "unknown")
+        if delay:
+            raise Limited(delay)
 
     @api.get("/health", tags=["Operations"])
     def health() -> Health:
@@ -153,14 +162,14 @@ def create_app(settings=None, runtime_factory=Runtime, generator_factory=selecte
         limit(request, chat_limit)
         engine = runtime()
         if not busy.acquire(blocking=False):
-            raise Problem(429, "busy", "Try again shortly.")
+            raise Limited(1)
         try:
             selections = {}
             if isinstance(body, FollowUp):
                 pending = sessions.take(body.session_id)
                 if not pending:
                     raise Problem(409, "session_expired", "Please submit the original question again.")
-                question, selections = pending.question, pending.selections
+                question, selections = pending.question, pending.selections.copy()
                 if pending.field:
                     if body.reply not in CHOICES[pending.field]:
                         raise Problem(422, "invalid_choice", "Restart and select one of the offered choices.")
@@ -179,7 +188,12 @@ def create_app(settings=None, runtime_factory=Runtime, generator_factory=selecte
             enabled = settings.enabled()
             if not enabled:
                 generator.authorize = lambda: None
-            result = answer(question, hits, engine.catalog, generator, session=selections)
+            try:
+                result = answer(question, hits, engine.catalog, generator, session=selections)
+            except Limited:
+                if isinstance(body, FollowUp):
+                    sessions.put(pending, body.session_id)
+                raise
             request.state.outcome = status = result["status"]
             if status == "unavailable":
                 if not enabled:

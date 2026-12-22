@@ -73,6 +73,19 @@ class HTTP(unittest.TestCase):
         self.assertEqual(self.ask(**follow).status_code, 409)
         self.assertEqual(self.ask(question=question).json()["status"], "clarify")
 
+    def test_temporary_limit_preserves_choice(self):
+        from app.api.quota import Limited
+        self.engine.search.return_value = next(h for h in self.hits if h[0]["metadata"]["section_id"]=="AGT-05.2")
+        first = self.ask(question="What is my hotel limit?").json()
+        follow = dict(session_id=first["session_id"], reply="domestic")
+        self.transport.side_effect = Limited(3.1)
+        blocked = self.ask(**follow)
+        self.assertEqual(blocked.status_code, 429)
+        self.assertEqual(blocked.headers["retry-after"], "4")
+        self.transport.side_effect = None
+        self.assertEqual(self.ask(**follow).json()["status"], "answer")
+        self.assertEqual(self.ask(**follow).status_code, 409)
+
     def test_model_follow_up(self):
         self.transport.side_effect = [
             (dict(status="clarify", answer="Which office?", citations=[]), 0, 0),
