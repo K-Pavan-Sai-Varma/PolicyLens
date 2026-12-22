@@ -20,3 +20,5 @@ Follow AGENTS.md section 39 for a single 100–150 word chat paragraph whenever 
 - [x] Compare prompt B once on development. Reject adoption and close the 30-attempt allowance.
 
 - [x] Trace frozen Phase 8 outcomes offline. Further safeguards remain proposals subject to approval.
+
+- [x] Evaluate the isolated clarification safeguard offline. Leave disabled pending broader review.

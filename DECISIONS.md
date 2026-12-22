@@ -25,3 +25,5 @@
 17. Reject EX-008B. A net gain of one strict answer does not justify unsafe client handling advice and two unavailable outputs. Keep dfbd8d5 unchanged. The additional allowance is spent.
 
 18. Keep unavailable distinct from insufficient. Reject claims of a specific validator cause without a reason code. Require separate safety, validity, abstention and primary evidence gates before selecting any future change. See EX-008C.
+
+19. Keep EX-008D offline. Two synthetic routing errors and uncertainty about exact-count scoring preclude adoption. Continue to use the frozen control for comparisons.

@@ -34,6 +34,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 8 | [Complete retrieval with incomplete answers](#complete-retrieval-with-incomplete-answers) | Unresolved |
 | 8 | [Conflicting advice after prompt revision](#conflicting-advice-after-prompt-revision) | Rejected approach |
 | 8 | [Separating invalid responses from missing evidence](#separating-invalid-responses-from-missing-evidence) | Partially resolved |
+| 8 | [Clarifying only material policy conditions](#clarifying-only-material-policy-conditions) | Partially resolved |
 
 **Resolved** means verified within the stated scope. **Partially resolved** means a safeguard works but an issue remains. **Unresolved** means the cause, remedy or effectiveness is still open. **Rejected approach** records a tested alternative that did not meet the selection criterion.
 
@@ -45,12 +46,13 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 1 | 10 reproducible PDFs, 40 pages, 56 reference destinations | Stable source locations |
 | 2 | 50 evaluation questions, 76 excerpts, 12 separate security cases | Frozen v1.0.0 release, no retrieval measurement |
 | 3 | Exact matrices 0/40 (0%) → 40/40 (100%) | Median corpus extraction 8,663.81 → 166.05 ms |
-| 4 | 22/27 (81.48%) complete (81.48%), strict answers 15/25 (60%) | Historical live generation reference |
-| 5 | 27/27 (100%) complete (100%), +18.52 percentage points | Five additional complete cases from retrieval, none from rescoring |
+| 4 | 22/27 (81.48%) complete, strict answers 15/25 (60%) | Historical live generation reference |
+| 5 | 27/27 (100%) complete, +18.52 percentage points | Five additional complete cases from retrieval, none from rescoring |
 | 6 | 27/27 (100%) retained, Precision@K 22.96% at Top-5 → 28.70% at Top-4 | Mean context 1,178.17 → 938.03 tokens, down 20.38% |
 | 7 | Retain dense 20/4 with 27/27 (100%) complete | CE 20/4 improved MRR but completed 26/27 (96.3%) at 1,867.11 ms median |
 | 8 in progress | 30 control inputs verified, 12/12 (100%) offline security dispositions | Control 14/25 (56%) strict, 30/30 (100%) delivered, 0/2 (0%) clarified |
 | 8 prompt B | 15/25 (60%) strict, 28/30 (93.33%) delivered, 0/2 (0%) clarified | Rejected for conflicting client handling advice |
+| 8 offline clarification | 30/30 (100%) development routes, 34/36 (94.44%) synthetic | Experimental, no generation retest |
 
 ### Cumulative generation results
 
@@ -1512,3 +1514,52 @@ The notice response now applies the 14-day extension period without first affirm
 I compared each recorded response against the same policy evidence and traced when the generator stores timing. Both rejected outputs had passed JSON decoding. Mocked replies showed that several validation errors produce the same fallback, so I could locate the failure stage but could not recover the exact cause. The revised prompt gained one correct answer and lost one abstention, leaving 17 correct outcomes across 30 questions in each run. I recommended testing separate routes for missing user details and verified policy gaps. That proposal still needs evaluation with real input interpretation.
 
 **15. Implementation and evidence** [Casebook](experiments/results/phase8/offline-review.md) · [Failure routes and gates](EXPERIMENT_LOG.md#ex-008c-offline-review) · [Tests](tests/unit/test_audit_phase8.py) · [Frozen validator](app/baseline/generation.py)
+
+### Clarifying only material policy conditions
+
+**1. Phase 8 · Partially resolved** EX-008D. Experimental only.
+
+**2. Problem** The control answered two personal requests conditionally instead of asking which rule applied. Interrupting every conditional request would also block people who already supplied enough information.
+
+**3. Initial approach** Check the frozen retrieval keys against the trusted catalog. Match the requested decision to a documented policy dependency. Consult only the current request and optional same-event declarations. Ask for one unresolved selector, otherwise continue unchanged.
+
+**4. Observed failure or limitation** Development routing succeeded, but synthetic replay missed a rideshare question and interrupted a request covering every destination band. A threshold question does not literally request the day count.
+
+**5. Verified root cause** The expense vocabulary and amount patterns miss the rideshare request. The comparison detector misses the distributive phrase “each destination band.” The first-person cue then activates the single-band rule. Both failures occur with the correct policy already supplied.
+
+**6. Alternatives evaluated** Compare the control's recorded decisions with deterministic routing. Compare synthetic routing with always proceeding. No new answer generation.
+
+**7. Selected solution** Keep the router experimental and disconnected. Preserve both failures for future regression testing.
+
+**8. Selection rationale** The two positive development cases cannot establish reliability across paraphrases. A needless question collects information that the policy comparison does not require.
+
+**9. Before and after** Control outcomes are historical. The second column of results reuses them wherever the gate passes through.
+
+| Role | Measure | Control | Offline routing |
+|---|---|---:|---:|
+| Primary | Complete retrieval | 27/27 (100%) | 27/27 (100%) |
+| Primary | Clarify the material condition | 0/2 (0%) | 2/2 (100%) |
+| Primary | Ask for the exact requested attribute | 0/2 (0%) | 1/2 (50%) |
+| Primary | Ask or proceed correctly | 28/30 (93.33%) | 30/30 (100%) |
+| Preserved | False clarification | 0/28 (0%) | 0/28 (0%) |
+| Preserved | Abstention | 3/3 (100%) | 3/3 (100%) |
+| Preserved | Strict answer correctness | 14/25 (56%) | 14/25 (56%) reused |
+| Trade-off | Synthetic decisions versus always proceed | 22/36 (61.11%) | 34/36 (94.44%) |
+| Trade-off | Synthetic false clarification | 0/22 (0%) | 1/22 (4.55%) |
+| Trade-off | First-turn generation opportunities | 30/30 (100%) | 28/30 (93.33%) |
+
+**10. Absolute and relative change** Development routing gained two correct decisions (+6.67 percentage points, +7.14% relative). Functional clarification gained 100 points and exact-attribute clarification gained 50 points. Relative gains from zero are undefined. Synthetic decisions gained 12 (+33.33 points, +54.55% relative). The two deferred calls represent 6.67% of first turns.
+
+**11. Validation and automated tests** All 77 tests passed offline. Verified the three frozen input and report digests. All 3,000 timed decisions matched their first replay. The two post-decode failures from EX-008B remain unresolved at field level.
+
+**12. Limitations and trade-offs** Median overhead was 0.1016 ms, p95 0.1438 ms. This excludes catalog startup and retrieval. No follow-up turn, sensitive data storage or live validation was tested. English lexical rules cover selected sections only. Synthetic scenarios use assigned sections and were authored alongside the mechanism.
+
+**13. Engineering lesson** Distinguish a question that resolves a policy branch from one that reproduces a scoring reference. Also measure unnecessary interruptions on requests for general guidance.
+
+**14. Interview question and answer**
+
+*How did you decide when a policy assistant should ask for more information?*
+
+I checked whether the missing detail could change the outcome in the retrieved policy. For example, an absence threshold can determine whether documentation is required without asking for a diagnosis. I tested the decision separately from generation. The router caught both ambiguous development requests and interrupted none of the other 28. It made two mistakes on 36 synthetic scenarios, including an unnecessary question during a comparison. I kept it disabled because the test exposed gaps in language coverage and did not measure follow-up answer quality.
+
+**15. Implementation and evidence** [Router](app/phase8/clarification.py) · [Scenarios](scripts/clarification_cases.py) · [Runner](scripts/benchmark_clarification.py) · [Decisions](experiments/results/phase8/clarification.json) · [Protocol and counterexamples](EXPERIMENT_LOG.md#ex-008d-offline-clarification)

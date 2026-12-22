@@ -21,3 +21,5 @@ The owner confirmed sufficient unused free quota for that control only. Strict f
 EX-008B introduced conflicting client handling instructions and lost a correct abstention. Two invalid responses have no verified specific cause. Clarification remains 0/2. Review the paired evidence before considering another experiment.
 
 Post-decode failures lose the specific reason. A valid citation can accompany unsafe advice. The test-only routing example assumes trusted scope and selectors, with no verified natural-language mapping. No live improvement established.
+
+EX-008D misses some transport paraphrases and can interrupt multi-band comparisons. Session scoping is a caller responsibility. The duration question resolves the decision threshold without eliciting the exact count. The two EX-008B rejection causes remain unknown beyond post-decode localization.
