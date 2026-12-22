@@ -1,0 +1,3 @@
+-r requirements-api.lock
+psycopg==3.3.10 --hash=sha256:a0c6910e905c0bf28ece8a5c6374ecacdb21c32938dc376090add4b59b433440
+psycopg-binary==3.3.10 --hash=sha256:9ecd91797ec702aaa67004f96255493ff13e0cc8f1bdcc86f57f19143eb43402
