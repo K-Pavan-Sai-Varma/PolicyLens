@@ -29,3 +29,5 @@
 19. Keep EX-008D offline. Two synthetic routing errors and uncertainty about exact-count scoring preclude adoption. Continue to use the frozen control for comparisons.
 
 20. Follow the owner-approved portfolio scope in AGENTS.md section 37. Finish the simplest reliable demonstration within ₹0. Reuse prior engineering evidence and avoid speculative safeguards or research. React follows validated FastAPI. CI/CD belongs with deployment. Require approval for each new phase, live generation and protected evaluation. Keep repository publication separate from the demo.
+
+21. Under the revised portfolio scope supersede decision 19 for the demo flow only. Reuse EX-008D unchanged because it resolved both material conditions and interrupted 0/28 (0%) other development cases. Accept the documented two synthetic errors for this limited use. Keep the historical entry points unchanged. Use the original Groq prompt, no reranker or fallback switch. Defer new safeguards and oracle trials.

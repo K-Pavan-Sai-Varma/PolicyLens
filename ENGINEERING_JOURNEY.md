@@ -35,6 +35,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 8 | [Conflicting advice after prompt revision](#conflicting-advice-after-prompt-revision) | Rejected approach |
 | 8 | [Separating invalid responses from missing evidence](#separating-invalid-responses-from-missing-evidence) | Partially resolved |
 | 8 | [Clarifying only material policy conditions](#clarifying-only-material-policy-conditions) | Partially resolved |
+| 8 | [Passing a clarification back to generation](#passing-a-clarification-back-to-generation) | Resolved in offline integration |
 
 **Resolved** means verified within the stated scope. **Partially resolved** means a safeguard works but an issue remains. **Unresolved** means the cause, remedy or effectiveness is still open. **Rejected approach** records a tested alternative that did not meet the selection criterion.
 
@@ -50,9 +51,10 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 5 | 27/27 (100%) complete, +18.52 percentage points | Five additional complete cases from retrieval, none from rescoring |
 | 6 | 27/27 (100%) retained, Precision@K 22.96% at Top-5 → 28.70% at Top-4 | Mean context 1,178.17 → 938.03 tokens, down 20.38% |
 | 7 | Retain dense 20/4 with 27/27 (100%) complete | CE 20/4 improved MRR but completed 26/27 (96.3%) at 1,867.11 ms median |
-| 8 in progress | 30 control inputs verified, 12/12 (100%) offline security dispositions | Control 14/25 (56%) strict, 30/30 (100%) delivered, 0/2 (0%) clarified |
+| 8 control | 30 control inputs verified, 12/12 (100%) offline security dispositions | Control 14/25 (56%) strict, 30/30 (100%) delivered, 0/2 (0%) clarified |
 | 8 prompt B | 15/25 (60%) strict, 28/30 (93.33%) delivered, 0/2 (0%) clarified | Rejected for conflicting client handling advice |
 | 8 offline clarification | 30/30 (100%) development routes, 34/36 (94.44%) synthetic | Experimental, no generation retest |
+| 8 selected flow | 30/30 (100%) expected response types, 3/3 (100%) abstentions | Offline replay only |
 
 ### Cumulative generation results
 
@@ -1563,3 +1565,48 @@ I compared each recorded response against the same policy evidence and traced wh
 I checked whether the missing detail could change the outcome in the retrieved policy. For example, an absence threshold can determine whether documentation is required without asking for a diagnosis. I tested the decision separately from generation. The router caught both ambiguous development requests and interrupted none of the other 28. It made two mistakes on 36 synthetic scenarios, including an unnecessary question during a comparison. I kept it disabled because the test exposed gaps in language coverage and did not measure follow-up answer quality.
 
 **15. Implementation and evidence** [Router](app/phase8/clarification.py) · [Scenarios](scripts/clarification_cases.py) · [Runner](scripts/benchmark_clarification.py) · [Decisions](experiments/results/phase8/clarification.json) · [Protocol and counterexamples](EXPERIMENT_LOG.md#ex-008d-offline-clarification)
+
+### Passing a clarification back to generation
+
+**1. Phase 8 · Resolved in offline integration** Selected portfolio flow at 7c304f0.
+
+**2. Problem** A correct routing decision alone does not tell the generator which condition the employee selected.
+
+**3. Initial approach** Reuse the original generator after the existing input gate and clarification check.
+
+**4. Observed limitation** In the first draft a session choice could suppress the question while leaving the generator input unchanged. This was found during code inspection before release.
+
+**5. Verified cause** The caller passed only the original question to generation. There was no argument carrying the selection.
+
+**6. Alternatives evaluated** The control missed both clarifications. Prompt B also missed them and regressed on client-data guidance. The existing deterministic router resolves the two conditions without another model request.
+
+**7. Selected solution** Reuse the router in the portfolio flow only. Pass the pending question and its allowed choice into the existing generator. Resolve nested conditions against the original wording. Revalidate returned citations against canonical hits.
+
+**8. Selection rationale** The router costs no provider calls to ask a question. The synthetic missed paraphrase and extra interruption limit convenience, but neither changes the frozen generator or authorizes a policy action. No new rule engine or persistent profile is needed.
+
+**9. Before and after**
+
+| Role | Measure | Control | Integrated offline replay |
+|---|---|---:|---:|
+| Primary | Complete evidence retrieval | 27/27 (100%) | 27/27 (100%) |
+| Primary | Expected response type | 28/30 (93.33%) | 30/30 (100%) |
+| Primary | Material clarification | 0/2 (0%) | 2/2 (100%) |
+| Preserved | Appropriate abstention | 3/3 (100%) | 3/3 (100%) |
+| Preserved | Strict answers | 14/25 (56%) | 14/25 (56%) reused |
+| Trade-off | Follow-up answer quality | Unmeasured | Unmeasured |
+
+**10. Change** Two additional matching response types, +6.67 percentage points (+7.14% relative). Material clarification gained 100 points from zero. Exact-attribute interpretation remains 1/2 (50%).
+
+**11. Validation** All 83 tests passed offline. Six integration tests check the 30 recorded requests, 12/12 (100%) security dispositions before provider authorization, service failures, citation tampering and single and nested handoffs. Mocked transport received the relevant selections without unrelated session text.
+
+**12. Limitations** Session isolation and supplying the original request with the same event's choices remain caller responsibilities. Neither live follow-up correctness nor public deployment was tested. See [routing errors](#clarifying-only-material-policy-conditions).
+
+**13. Lesson** Inspect the serialized follow-up, not just the first response.
+
+**14. Interview question and answer**
+
+*How did you check that clarification actually changed the request?*
+
+I replayed the original questions through a small wrapper around retrieval results and generation. When the policy needed a missing attribute, the wrapper asked for it before contacting the provider. I then inspected the mocked request for the selected value and verified that unrelated session text stayed out. All 30 development requests returned the expected response type in replay. That measures routing. The previously generated answers still scored 56% on strict correctness, and the follow-up answers need separate validation.
+
+**15. Implementation and evidence** [Flow](app/phase8/flow.py) · [Integration tests](tests/unit/test_demo_flow.py) · [Frozen control](experiments/results/phase8/generation.json) · [Routing evidence](experiments/results/phase8/clarification.json)

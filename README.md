@@ -154,3 +154,7 @@ With the activated Windows environment, verified extraction and frozen results, 
 The [completed Phase 8 control](experiments/results/phase8/generation.json) uses the private local checkpoint and [reviewed labels](experiments/results/phase8/judgments.json). With that checkpoint, reproduce the comparison offline using `python -B -m scripts.score_phase8`. This writes generation.json and generation.svg only. The control allowance is spent. No live calls are required to inspect the saved results.
 
 [Phase 8 prompt comparison](experiments/results/phase8/prompt-b.svg) · [Results](experiments/results/phase8/prompt-b.json). Prompt B was rejected. With both the local checkpoint and reviewed annotations, run `python -B -m scripts.score_prompt_phase8` in the activated environment to regenerate only the B comparison offline. Both live allowances are spent.
+
+### Selected portfolio flow
+
+[Phase 8 integration](app/phase8/flow.py) uses the control prompt and existing clarification router. To inspect the behavior offline in PowerShell, activate with `. .\.venv\Scripts\Activate.ps1` and run `python -B -m unittest tests.unit.test_demo_flow`. This uses recorded and mocked responses. See [results and limitations](ENGINEERING_JOURNEY.md#passing-a-clarification-back-to-generation). The web application and public demo remain planned.

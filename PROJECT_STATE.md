@@ -1,6 +1,6 @@
 # PolicyLens — AI-Powered Enterprise HR Policy Assistant
 
-Read AGENTS.md and TASKS.md. Milestone 3 approved. Phase 5 integrity review approved. Phase 7 approved. Milestone 4 approved. Phase 8 resumed from eb8b1ce for practical offline completion. No Phase 9 authorization.
+Read AGENTS.md and TASKS.md. Milestone 3 approved. Phase 5 integrity review approved. Phase 7 approved. Milestone 4 approved. Phase 8 completed offline. See the current checkpoint below. No Phase 9 authorization.
 
 The approved Asteron corpus, v1.0.0 evaluation files, baseline configuration and original Top-5 results are unchanged. Keep held-out data closed. The owner approved development comparisons. No new independent split review is claimed. The [baseline](EXPERIMENT_LOG.md) uses 80 MiniLM vectors from the validated 40-page snapshot. All 30 development rankings matched the frozen run.
 
@@ -25,3 +25,7 @@ EX-008D offline replay complete. Development routing 30/30 (100%), synthetic dec
 ## Current delivery plan
 
 Follow [the simplified checklist](TASKS.md) and AGENTS.md section 37. Prioritize a finished portfolio demonstration. Close generation and security using existing evidence, then separately approve final evaluation, FastAPI, React, free public deployment and portfolio preparation. Keep the repository private and retain historical measurements. Earlier proposals are deferred. No live generation or held-out access authorized.
+
+## Current checkpoint · Phase 8 complete
+
+Planning commit 6768338, selected [flow](app/phase8/flow.py) at 7c304f0. Fixed 256 tokens, zero overlap, MiniLM-L6, dense cosine 20/4, no reranking, canonical gate, EX-008D clarification and original Groq openai/gpt-oss-20b generation. All 83 tests passed offline. [Limitations and evidence](ENGINEERING_JOURNEY.md#passing-a-clarification-back-to-generation). No new live run needed for Phase 8. Await explicit Phase 9 approval. No protected evaluation or inference permission is implied.

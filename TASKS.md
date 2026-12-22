@@ -2,7 +2,7 @@
 
 Phases 0–7 and milestones 1–4 are complete. Preserve their history. The Phase 8 control, rejected prompt, offline audit and inactive clarification prototype are recorded in [the experiment log](EXPERIMENT_LOG.md).
 
-- [ ] Phase 8 · Select the simplest supported configuration, verify integrated behavior offline, document limitations and stop for approval.
+- [x] Phase 8 · Selected and checked the portfolio flow offline. Await Phase 9 approval.
 - [ ] Phase 9 · Freeze configuration, record the limited split review and obtain explicit held-out permission. Compare final and historical results under the frozen protocol.
 - [ ] Phase 10 · Validate one documented FastAPI service for questions, citations, PDFs and health. Review milestone 5.
 - [ ] Phase 11 · Integrate responsive React chat and verify original PDF navigation. Review milestone 6.
