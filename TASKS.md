@@ -8,6 +8,11 @@ Phases 0–7 and milestones 1–4 are complete. Preserve their history. The Phas
 - [x] Phase 10 · FastAPI backend verified. Milestone 5 approved.
 - [x] Phase 11 · Responsive React chat and PDF navigation verified locally. Milestone 6 approved. Local live verification pending before Phase 12.
 - [ ] Phase 12 · Verify a free public demo, usage limits, lightweight CI/CD and end-to-end scenarios. Review milestone 7.
+  - [ ] Use permanent application limits for deployment. Keep the ordinary ceiling of 30 attempts per UTC day or a lower configured limit. Exclude the dated demo launcher and temporary allowances. Apply conservative token limits and preserve all provider windows, including across UTC midnight.
+  - [ ] Persist the shared ledger on verified durable free storage. Reserve attempts and tokens atomically before sending, retain uncertain charges and reconcile reported usage. Never initialize an empty replacement on restart. Block inference if accounting or Free-plan eligibility cannot be verified.
+  - [ ] Automatically start a new UTC application day without clearing history, rolling usage or outstanding reservations. Daily rollover grants no live authorization. Add lightweight per-session throttling alongside the global cap. A fresh session cannot increase shared headroom.
+  - [ ] Explain temporary waits, daily reset time, oversized requests and unavailable service separately. Preserve pending replies on temporary limits. Respect provider backoff without automatic retries.
+  - [ ] Prove these controls offline with mocked responses, concurrent submissions, process restarts, interrupted requests, missing storage, session changes and UTC rollover. Keep expenditure at ₹0. Obtain separate explicit approvals before live inference and deployment.
 - [ ] Phase 13 · Deliver portfolio evidence, walkthrough, resume and interview materials. Review milestone 8.
 
 Each phase needs separate approval. Live inference requires separate approval even within an approved phase. Keep GitHub private pending authorized publication review. Follow AGENTS.md sections 31, 37 and 39.
