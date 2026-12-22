@@ -79,3 +79,10 @@ Owner approved preparation at e44c618. Vercel release work through b4916e8 cover
 The dedicated Neon database was initialized separately. A read-only pooled check confirmed `policylens_runtime` grants and empty initial state. The backend and bootstrap now require that identity. No migration or bootstrap rerun is needed. See [cleanup and preview gates](DEPLOYMENT.md#outstanding-elevated-role-cleanup). No hosted release was tested or authorized.
 
 Local validation passed 88 unit and 32 integration tests, four frontend tests, the production build and mocked browser checks against both builds. The Vercel package matched the committed connection module. Local smoke testing covered 10 PDFs and 44 vectors with 15.60 s cold load plus retrieval and 0.023 s warm search. The tokenizer emitted a 272/256 length warning during initialization. These local checks do not establish hosted performance or live generation readiness.
+
+### Protected Preview verification
+
+One approved retry reached Preview Ready on the existing unlinked Hobby project. The first canceled Production record remains in history. No domain aliases were assigned. CLI 54.14.0 rejected the Production-only skip-domain flag locally before the retry. See [deployment procedure](DEPLOYMENT.md#after-separate-approval-for-a-private-vercel-preview). Large Functions activated for the 601.2 MB FastAPI bundle. The 40-second build is separate from function startup.
+
+Anonymous health redirected to sign-in. Authenticated logs showed health 200, AGT-01 PDF 200 and readiness 503. The owner confirmed the UI, PDF, generation_disabled readiness and an unavailable-answer message. The local synthetic check returned generation_disabled without saving a session. The hosted disabled path skips ledger readiness, so the prior pooled login test remains separate from hosted database verification. No additional deployment, database writes or live inference are authorized.
+The protected PDF download returned 200 and matched the release SHA-256. Favicon requests returned 404. The CLI showed no chat record during verification. Hosted retrieval initialization, peak memory and cold-start duration remain unconfirmed.
