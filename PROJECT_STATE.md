@@ -95,3 +95,7 @@ Vercel CLI confirmed Preview Ready on Hobby with Standard Protection, no aliases
 
 The first two authenticated JSON results both reported cold_index=true. Index initialization plus retrieval took 8,449 and 8,216 ms with process peak RSS of 732 and 789 MiB respectively. These measurements exclude platform startup, imports and PostgreSQL access. They do not measure total function memory or isolated encoder loading. The live gate remains closed.
 The final reported sample also used a cold index (8,253 ms, 756 MiB, read_only_ok, 44 vectors, four hits). No warm latency was observed. The deployed public directory contains mark.svg and the release SVG parses correctly. Visual display was not independently confirmed.
+
+### Groq preparation only
+
+On 2026-12-22 the local ledger recorded 59 GPT-OSS 120B attempts, exceeding the normal 30 daily ceiling under prior exceptions. The initial 49 accounted for 68,951 tokens. Ten demo entries added 14,183 (83,134 combined). Three overlapping api_usage entries were not counted twice. Owner confirmed Free, unchanged limits and no additional use. Do not activate before 2026-12-23 13:20 UTC, after the last local call at 13:19:10 UTC has aged out by 24 hours. Recheck both ledgers, account usage and approvals before activation. The first-demo cap in 3afb167 passed 120 offline Python tests and the local packaged smoke check. The hosted Preview remains disabled. See [activation steps](DEPLOYMENT.md#first-protected-groq-demonstration).
