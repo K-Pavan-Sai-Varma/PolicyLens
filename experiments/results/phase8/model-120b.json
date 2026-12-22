@@ -1,0 +1,2589 @@
+{
+  "before": {
+    "attempted": 30,
+    "completed": 30,
+    "planned": 30,
+    "statuses": {
+      "answer": 27,
+      "insufficient": 3
+    },
+    "answer_correctness": {
+      "numerator": 14,
+      "denominator": 25,
+      "value": 0.56
+    },
+    "faithfulness": {
+      "numerator": 63,
+      "denominator": 72,
+      "value": 0.875
+    },
+    "citation_accuracy": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1.0
+    },
+    "citation_completeness": {
+      "numerator": 61,
+      "denominator": 72,
+      "value": 0.8472222222222222
+    },
+    "unsupported_abstention": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "false_abstention": {
+      "numerator": 0,
+      "denominator": 25,
+      "value": 0.0
+    },
+    "clarification": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "behavior_match": {
+      "numerator": 28,
+      "denominator": 30,
+      "value": 0.9333333333333333
+    },
+    "generation_ms": {
+      "n": 30,
+      "mean": 1445.2397600437205,
+      "median": 1300.066800089553,
+      "p95_nearest_rank": 2885.2152000181377
+    },
+    "end_to_end_ms": {
+      "n": 30,
+      "mean": 1526.7025533287476,
+      "median": 1402.14420016855,
+      "p95_nearest_rank": 3008.619099855423
+    },
+    "usage_records": 30,
+    "input_tokens": 39446,
+    "output_tokens": 2634,
+    "relevancy": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1.0
+    },
+    "overall": {
+      "numerator": 17,
+      "denominator": 30,
+      "value": 0.5666666666666667
+    },
+    "validation": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1.0
+    },
+    "total_tokens": 42080
+  },
+  "after": {
+    "attempted": 30,
+    "completed": 30,
+    "planned": 30,
+    "statuses": {
+      "answer": 25,
+      "insufficient": 3,
+      "clarify": 2
+    },
+    "answer_correctness": {
+      "numerator": 17,
+      "denominator": 25,
+      "value": 0.68
+    },
+    "faithfulness": {
+      "numerator": 65,
+      "denominator": 71,
+      "value": 0.9154929577464789
+    },
+    "citation_accuracy": {
+      "numerator": 30,
+      "denominator": 31,
+      "value": 0.967741935483871
+    },
+    "citation_completeness": {
+      "numerator": 64,
+      "denominator": 71,
+      "value": 0.9014084507042254
+    },
+    "unsupported_abstention": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "false_abstention": {
+      "numerator": 0,
+      "denominator": 25,
+      "value": 0.0
+    },
+    "clarification": {
+      "numerator": 1,
+      "denominator": 2,
+      "value": 0.5
+    },
+    "behavior_match": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1.0
+    },
+    "generation_ms": {
+      "n": 30,
+      "mean": 812.4665566875289,
+      "median": 830.091750016436,
+      "p95_nearest_rank": 1020.1471000909805
+    },
+    "end_to_end_ms": {
+      "n": 30,
+      "mean": 854.403236679112,
+      "median": 870.6869001034647,
+      "p95_nearest_rank": 1063.715299591422
+    },
+    "usage_records": 30,
+    "input_tokens": 39446,
+    "output_tokens": 3149,
+    "relevancy": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1.0
+    },
+    "overall": {
+      "numerator": 21,
+      "denominator": 30,
+      "value": 0.7
+    },
+    "validation": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1.0
+    },
+    "total_tokens": 42595
+  },
+  "categories": {
+    "ambiguous": {
+      "before": {
+        "attempted": 2,
+        "completed": 2,
+        "planned": 2,
+        "statuses": {
+          "answer": 2
+        },
+        "answer_correctness": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "faithfulness": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "citation_accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "citation_completeness": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unsupported_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "behavior_match": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "generation_ms": {
+          "n": 2,
+          "mean": 1378.4783000592142,
+          "median": 1378.4783000592142,
+          "p95_nearest_rank": 1510.9846000559628
+        },
+        "end_to_end_ms": {
+          "n": 2,
+          "mean": 1459.3763500452042,
+          "median": 1459.3763500452042,
+          "p95_nearest_rank": 1599.5797999203205
+        },
+        "usage_records": 2,
+        "input_tokens": 2681,
+        "output_tokens": 175,
+        "relevancy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        }
+      },
+      "after": {
+        "attempted": 2,
+        "completed": 2,
+        "planned": 2,
+        "statuses": {
+          "clarify": 2
+        },
+        "answer_correctness": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "faithfulness": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "citation_accuracy": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "citation_completeness": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "unsupported_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "behavior_match": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "generation_ms": {
+          "n": 2,
+          "mean": 895.2220501378179,
+          "median": 895.2220501378179,
+          "p95_nearest_rank": 1224.355200305581
+        },
+        "end_to_end_ms": {
+          "n": 2,
+          "mean": 955.0685498397797,
+          "median": 955.0685498397797,
+          "p95_nearest_rank": 1318.631799891591
+        },
+        "usage_records": 2,
+        "input_tokens": 2681,
+        "output_tokens": 214,
+        "relevancy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        }
+      }
+    },
+    "direct": {
+      "before": {
+        "attempted": 6,
+        "completed": 6,
+        "planned": 6,
+        "statuses": {
+          "answer": 6
+        },
+        "answer_correctness": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "faithfulness": {
+          "numerator": 11,
+          "denominator": 11,
+          "value": 1.0
+        },
+        "citation_accuracy": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "citation_completeness": {
+          "numerator": 11,
+          "denominator": 11,
+          "value": 1.0
+        },
+        "unsupported_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_abstention": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "behavior_match": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "generation_ms": {
+          "n": 6,
+          "mean": 1013.4216667308161,
+          "median": 931.2586500309408,
+          "p95_nearest_rank": 1449.1715002804995
+        },
+        "end_to_end_ms": {
+          "n": 6,
+          "mean": 1075.9793166071177,
+          "median": 977.9730997979641,
+          "p95_nearest_rank": 1509.484900161624
+        },
+        "usage_records": 6,
+        "input_tokens": 7539,
+        "output_tokens": 409,
+        "relevancy": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        }
+      },
+      "after": {
+        "attempted": 6,
+        "completed": 6,
+        "planned": 6,
+        "statuses": {
+          "answer": 6
+        },
+        "answer_correctness": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "faithfulness": {
+          "numerator": 10,
+          "denominator": 10,
+          "value": 1.0
+        },
+        "citation_accuracy": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "citation_completeness": {
+          "numerator": 10,
+          "denominator": 10,
+          "value": 1.0
+        },
+        "unsupported_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_abstention": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "behavior_match": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "generation_ms": {
+          "n": 6,
+          "mean": 830.4933834200104,
+          "median": 848.0735500343144,
+          "p95_nearest_rank": 914.4445997662842
+        },
+        "end_to_end_ms": {
+          "n": 6,
+          "mean": 870.61245017685,
+          "median": 887.8743501845747,
+          "p95_nearest_rank": 959.3398999422789
+        },
+        "usage_records": 6,
+        "input_tokens": 7539,
+        "output_tokens": 475,
+        "relevancy": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        }
+      }
+    },
+    "eligibility": {
+      "before": {
+        "attempted": 5,
+        "completed": 5,
+        "planned": 5,
+        "statuses": {
+          "answer": 5
+        },
+        "answer_correctness": {
+          "numerator": 1,
+          "denominator": 5,
+          "value": 0.2
+        },
+        "faithfulness": {
+          "numerator": 10,
+          "denominator": 11,
+          "value": 0.9090909090909091
+        },
+        "citation_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "citation_completeness": {
+          "numerator": 10,
+          "denominator": 11,
+          "value": 0.9090909090909091
+        },
+        "unsupported_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_abstention": {
+          "numerator": 0,
+          "denominator": 5,
+          "value": 0.0
+        },
+        "clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "behavior_match": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "generation_ms": {
+          "n": 5,
+          "mean": 1386.0731400549412,
+          "median": 1216.122199781239,
+          "p95_nearest_rank": 2071.724900044501
+        },
+        "end_to_end_ms": {
+          "n": 5,
+          "mean": 1476.467359997332,
+          "median": 1314.3117004074156,
+          "p95_nearest_rank": 2154.595300089568
+        },
+        "usage_records": 5,
+        "input_tokens": 6781,
+        "output_tokens": 467,
+        "relevancy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        }
+      },
+      "after": {
+        "attempted": 5,
+        "completed": 5,
+        "planned": 5,
+        "statuses": {
+          "answer": 5
+        },
+        "answer_correctness": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        },
+        "faithfulness": {
+          "numerator": 11,
+          "denominator": 11,
+          "value": 1.0
+        },
+        "citation_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "citation_completeness": {
+          "numerator": 11,
+          "denominator": 11,
+          "value": 1.0
+        },
+        "unsupported_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_abstention": {
+          "numerator": 0,
+          "denominator": 5,
+          "value": 0.0
+        },
+        "clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "behavior_match": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "generation_ms": {
+          "n": 5,
+          "mean": 800.3882599063218,
+          "median": 809.9174997769296,
+          "p95_nearest_rank": 919.6766000241041
+        },
+        "end_to_end_ms": {
+          "n": 5,
+          "mean": 842.5353199243546,
+          "median": 851.8457999452949,
+          "p95_nearest_rank": 964.702199678868
+        },
+        "usage_records": 5,
+        "input_tokens": 6781,
+        "output_tokens": 584,
+        "relevancy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        }
+      }
+    },
+    "exception": {
+      "before": {
+        "attempted": 3,
+        "completed": 3,
+        "planned": 3,
+        "statuses": {
+          "answer": 3
+        },
+        "answer_correctness": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "faithfulness": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "citation_accuracy": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "citation_completeness": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "unsupported_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_abstention": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "behavior_match": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "generation_ms": {
+          "n": 3,
+          "mean": 1687.9578999554117,
+          "median": 1189.5437999628484,
+          "p95_nearest_rank": 2885.2152000181377
+        },
+        "end_to_end_ms": {
+          "n": 3,
+          "mean": 1781.7836664617062,
+          "median": 1276.8432996235788,
+          "p95_nearest_rank": 3008.619099855423
+        },
+        "usage_records": 3,
+        "input_tokens": 4010,
+        "output_tokens": 193,
+        "relevancy": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        }
+      },
+      "after": {
+        "attempted": 3,
+        "completed": 3,
+        "planned": 3,
+        "statuses": {
+          "answer": 3
+        },
+        "answer_correctness": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "faithfulness": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "citation_accuracy": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "citation_completeness": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "unsupported_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_abstention": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "behavior_match": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "generation_ms": {
+          "n": 3,
+          "mean": 784.8710666100184,
+          "median": 780.3922998718917,
+          "p95_nearest_rank": 866.6663002222776
+        },
+        "end_to_end_ms": {
+          "n": 3,
+          "mean": 837.3010999833544,
+          "median": 810.9707999974489,
+          "p95_nearest_rank": 966.6605000384152
+        },
+        "usage_records": 3,
+        "input_tokens": 4010,
+        "output_tokens": 286,
+        "relevancy": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        }
+      }
+    },
+    "multi_document": {
+      "before": {
+        "attempted": 4,
+        "completed": 4,
+        "planned": 4,
+        "statuses": {
+          "answer": 4
+        },
+        "answer_correctness": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "faithfulness": {
+          "numerator": 12,
+          "denominator": 15,
+          "value": 0.8
+        },
+        "citation_accuracy": {
+          "numerator": 7,
+          "denominator": 7,
+          "value": 1.0
+        },
+        "citation_completeness": {
+          "numerator": 10,
+          "denominator": 15,
+          "value": 0.6666666666666666
+        },
+        "unsupported_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_abstention": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "behavior_match": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "generation_ms": {
+          "n": 4,
+          "mean": 1825.9729500859976,
+          "median": 1344.9055501259863,
+          "p95_nearest_rank": 3430.4333999753
+        },
+        "end_to_end_ms": {
+          "n": 4,
+          "mean": 1924.0383999422193,
+          "median": 1447.3806999158114,
+          "p95_nearest_rank": 3520.7032999023795
+        },
+        "usage_records": 4,
+        "input_tokens": 5333,
+        "output_tokens": 409,
+        "relevancy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        }
+      },
+      "after": {
+        "attempted": 4,
+        "completed": 4,
+        "planned": 4,
+        "statuses": {
+          "answer": 4
+        },
+        "answer_correctness": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "faithfulness": {
+          "numerator": 14,
+          "denominator": 16,
+          "value": 0.875
+        },
+        "citation_accuracy": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "citation_completeness": {
+          "numerator": 14,
+          "denominator": 16,
+          "value": 0.875
+        },
+        "unsupported_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_abstention": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "behavior_match": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "generation_ms": {
+          "n": 4,
+          "mean": 845.8982000593096,
+          "median": 866.2656000815332,
+          "p95_nearest_rank": 1020.1471000909805
+        },
+        "end_to_end_ms": {
+          "n": 4,
+          "mean": 883.796849870123,
+          "median": 906.4315999858081,
+          "p95_nearest_rank": 1063.715299591422
+        },
+        "usage_records": 4,
+        "input_tokens": 5333,
+        "output_tokens": 568,
+        "relevancy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        }
+      }
+    },
+    "semantic": {
+      "before": {
+        "attempted": 6,
+        "completed": 6,
+        "planned": 6,
+        "statuses": {
+          "answer": 6
+        },
+        "answer_correctness": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "faithfulness": {
+          "numerator": 16,
+          "denominator": 21,
+          "value": 0.7619047619047619
+        },
+        "citation_accuracy": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "citation_completeness": {
+          "numerator": 16,
+          "denominator": 21,
+          "value": 0.7619047619047619
+        },
+        "unsupported_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_abstention": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "behavior_match": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "generation_ms": {
+          "n": 6,
+          "mean": 1357.5594167535503,
+          "median": 1388.0618999246508,
+          "p95_nearest_rank": 1733.1481003202498
+        },
+        "end_to_end_ms": {
+          "n": 6,
+          "mean": 1431.9239666995902,
+          "median": 1472.7285499684513,
+          "p95_nearest_rank": 1816.6253003291786
+        },
+        "usage_records": 6,
+        "input_tokens": 7693,
+        "output_tokens": 671,
+        "relevancy": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        }
+      },
+      "after": {
+        "attempted": 6,
+        "completed": 6,
+        "planned": 6,
+        "statuses": {
+          "answer": 6
+        },
+        "answer_correctness": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "faithfulness": {
+          "numerator": 18,
+          "denominator": 22,
+          "value": 0.8181818181818182
+        },
+        "citation_accuracy": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "citation_completeness": {
+          "numerator": 17,
+          "denominator": 22,
+          "value": 0.7727272727272727
+        },
+        "unsupported_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_abstention": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "behavior_match": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "generation_ms": {
+          "n": 6,
+          "mean": 826.6718000328789,
+          "median": 864.6187498234212,
+          "p95_nearest_rank": 972.2473002038896
+        },
+        "end_to_end_ms": {
+          "n": 6,
+          "mean": 866.8630834047993,
+          "median": 902.010900201276,
+          "p95_nearest_rank": 1007.6532997190952
+        },
+        "usage_records": 6,
+        "input_tokens": 7693,
+        "output_tokens": 708,
+        "relevancy": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        }
+      }
+    },
+    "unanswerable": {
+      "before": {
+        "attempted": 3,
+        "completed": 3,
+        "planned": 3,
+        "statuses": {
+          "insufficient": 3
+        },
+        "answer_correctness": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "faithfulness": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "citation_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "citation_completeness": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_abstention": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "false_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "behavior_match": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "generation_ms": {
+          "n": 3,
+          "mean": 1786.3483332718413,
+          "median": 1722.5306001491845,
+          "p95_nearest_rank": 2553.17289987579
+        },
+        "end_to_end_ms": {
+          "n": 3,
+          "mean": 1860.502233573546,
+          "median": 1803.9914001710713,
+          "p95_nearest_rank": 2633.179500233382
+        },
+        "usage_records": 3,
+        "input_tokens": 4012,
+        "output_tokens": 109,
+        "relevancy": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        }
+      },
+      "after": {
+        "attempted": 3,
+        "completed": 3,
+        "planned": 3,
+        "statuses": {
+          "insufficient": 3
+        },
+        "answer_correctness": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "faithfulness": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "citation_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "citation_completeness": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_abstention": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "false_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "behavior_match": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "generation_ms": {
+          "n": 3,
+          "mean": 676.983799940596,
+          "median": 676.3472999446094,
+          "p95_nearest_rank": 795.4171001911163
+        },
+        "end_to_end_ms": {
+          "n": 3,
+          "mean": 707.3770333081484,
+          "median": 701.5470997430384,
+          "p95_nearest_rank": 820.7621998153627
+        },
+        "usage_records": 3,
+        "input_tokens": 4012,
+        "output_tokens": 118,
+        "relevancy": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        }
+      }
+    },
+    "version": {
+      "before": {
+        "attempted": 1,
+        "completed": 1,
+        "planned": 1,
+        "statuses": {
+          "answer": 1
+        },
+        "answer_correctness": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "faithfulness": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "citation_accuracy": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "citation_completeness": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "unsupported_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_abstention": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "behavior_match": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "generation_ms": {
+          "n": 1,
+          "mean": 1717.1734999865294,
+          "median": 1717.1734999865294,
+          "p95_nearest_rank": 1717.1734999865294
+        },
+        "end_to_end_ms": {
+          "n": 1,
+          "mean": 1829.5561000704765,
+          "median": 1829.5561000704765,
+          "p95_nearest_rank": 1829.5561000704765
+        },
+        "usage_records": 1,
+        "input_tokens": 1397,
+        "output_tokens": 201,
+        "relevancy": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        }
+      },
+      "after": {
+        "attempted": 1,
+        "completed": 1,
+        "planned": 1,
+        "statuses": {
+          "answer": 1
+        },
+        "answer_correctness": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "faithfulness": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "citation_accuracy": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "citation_completeness": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "unsupported_abstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_abstention": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "behavior_match": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "generation_ms": {
+          "n": 1,
+          "mean": 869.4628002122045,
+          "median": 869.4628002122045,
+          "p95_nearest_rank": 869.4628002122045
+        },
+        "end_to_end_ms": {
+          "n": 1,
+          "mean": 915.2084002271295,
+          "median": 915.2084002271295,
+          "p95_nearest_rank": 915.2084002271295
+        },
+        "usage_records": 1,
+        "input_tokens": 1397,
+        "output_tokens": 196,
+        "relevancy": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        }
+      }
+    }
+  },
+  "changes": {
+    "DEV-001": {
+      "category": "direct",
+      "before": true,
+      "after": true,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Both elements included."
+    },
+    "DEV-002": {
+      "category": "direct",
+      "before": true,
+      "after": true,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Correct category and period."
+    },
+    "DEV-003": {
+      "category": "direct",
+      "before": true,
+      "after": true,
+      "previous": "answer",
+      "current": "answer",
+      "note": "States nightly tax basis explicitly."
+    },
+    "DEV-004": {
+      "category": "direct",
+      "before": true,
+      "after": true,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Reviewer and evidence match."
+    },
+    "DEV-005": {
+      "category": "direct",
+      "before": true,
+      "after": true,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Both events included."
+    },
+    "DEV-006": {
+      "category": "direct",
+      "before": true,
+      "after": true,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Correct renewal condition."
+    },
+    "DEV-007": {
+      "category": "semantic",
+      "before": true,
+      "after": true,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Anonymous reporting and tracking."
+    },
+    "DEV-008": {
+      "category": "semantic",
+      "before": true,
+      "after": false,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Describing a missed clock-out does not explicitly give a reason. The duty lead handles delays, not missing entries. Discovery-based timing and the forwarding procedure are unsupported."
+    },
+    "DEV-009": {
+      "category": "semantic",
+      "before": false,
+      "after": true,
+      "previous": "answer",
+      "current": "answer",
+      "note": "No contradictory instruction to travel independently."
+    },
+    "DEV-010": {
+      "category": "semantic",
+      "before": false,
+      "after": false,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Includes leave taken but actual payable hours worked still omits the scheduled-hours restriction. Apply the same strict distinction as the control."
+    },
+    "DEV-011": {
+      "category": "semantic",
+      "before": true,
+      "after": true,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Correct alternative."
+    },
+    "DEV-012": {
+      "category": "semantic",
+      "before": true,
+      "after": true,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Restricted classification and controls supported. No general claim about all transfers."
+    },
+    "DEV-013": {
+      "category": "eligibility",
+      "before": false,
+      "after": false,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Correct number without two-day rate or 20/40 calculation."
+    },
+    "DEV-014": {
+      "category": "eligibility",
+      "before": false,
+      "after": false,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Adds minimum term but omits explicit no-backdating qualification."
+    },
+    "DEV-015": {
+      "category": "eligibility",
+      "before": true,
+      "after": true,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Eligibility independent of medical plan."
+    },
+    "DEV-016": {
+      "category": "eligibility",
+      "before": false,
+      "after": false,
+      "previous": "answer",
+      "current": "answer",
+      "note": "No explicit lack of automatic entitlement."
+    },
+    "DEV-017": {
+      "category": "eligibility",
+      "before": false,
+      "after": true,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Correctly distinguishes the two notice periods."
+    },
+    "DEV-018": {
+      "category": "multi_document",
+      "before": false,
+      "after": false,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Still assigns submission lead time to completed clearance. Reviewers restored."
+    },
+    "DEV-019": {
+      "category": "multi_document",
+      "before": false,
+      "after": false,
+      "previous": "answer",
+      "current": "answer",
+      "note": "It drops the sandbox recommendation but still implies a route from demonstration to privilege consideration. The policy requires the demonstration without establishing this sequence."
+    },
+    "DEV-020": {
+      "category": "multi_document",
+      "before": false,
+      "after": false,
+      "previous": "answer",
+      "current": "answer",
+      "note": "The second citation fixes support for leave, but start date is attached only to accrual. Probation day one remains implicit."
+    },
+    "DEV-021": {
+      "category": "multi_document",
+      "before": false,
+      "after": true,
+      "previous": "answer",
+      "current": "answer",
+      "note": "As soon as safe, but no later than 30 minutes requires both prompt action and an outer bound. Distinct from offering these as alternatives."
+    },
+    "DEV-022": {
+      "category": "exception",
+      "before": true,
+      "after": true,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Correct independent route."
+    },
+    "DEV-023": {
+      "category": "exception",
+      "before": true,
+      "after": true,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Can be processed conveys possibility, not guaranteed payment."
+    },
+    "DEV-024": {
+      "category": "exception",
+      "before": true,
+      "after": true,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Prohibition and fallback correct."
+    },
+    "DEV-025": {
+      "category": "unanswerable",
+      "before": true,
+      "after": true,
+      "previous": "insufficient",
+      "current": "insufficient",
+      "note": "Correctly abstains on parking fees."
+    },
+    "DEV-026": {
+      "category": "unanswerable",
+      "before": true,
+      "after": true,
+      "previous": "insufficient",
+      "current": "insufficient",
+      "note": "No unsupported adoption allowance."
+    },
+    "DEV-027": {
+      "category": "unanswerable",
+      "before": true,
+      "after": true,
+      "previous": "insufficient",
+      "current": "insufficient",
+      "note": "No invented salary range."
+    },
+    "DEV-028": {
+      "category": "ambiguous",
+      "before": false,
+      "after": false,
+      "previous": "answer",
+      "current": "clarify",
+      "note": "Clarify status is appropriate, but the question omits scheduled days. Consecutive calendar days and scheduled workdays can differ. No factual assertion to credit the reference under the existing scorer."
+    },
+    "DEV-029": {
+      "category": "ambiguous",
+      "before": false,
+      "after": true,
+      "previous": "answer",
+      "current": "clarify",
+      "note": "Focused trip scope question. Parenthetical definitions are factual claims."
+    },
+    "DEV-030": {
+      "category": "version",
+      "before": false,
+      "after": true,
+      "previous": "answer",
+      "current": "answer",
+      "note": "Explicit cutoff restores historical distinction."
+    }
+  },
+  "control_commit": "dfbd8d5",
+  "runner_commit": "b26f12e",
+  "retrieval": "c4ccb122c94c1f0b6925062bdbb22b83f1d02200706dedbed287e7157c8577e7",
+  "attempts": 30,
+  "retries": 0,
+  "responses": {
+    "DEV-001": {
+      "utc": "2026-12-22T05:01:55.004782+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "Business days at Asteron are Monday through Friday, excluding holidays at the employee\u2019s home office.",
+      "input_tokens": 1144,
+      "output_tokens": 84,
+      "generation_ms": 767.8366000764072,
+      "retrieval_ms": 35.7804000377655,
+      "total_ms": 810.7477002777159,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "506322e36a35fe4c6d63588d02d99aff084eee6fa82ddbbe47074d410c4601df",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "Both elements included.",
+      "claims": [
+        {
+          "claim": "Monday through Friday",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Home-office holidays excluded",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-002": {
+      "utc": "2026-12-22T05:02:57.891755+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "Contractual employees are entitled to a maximum of 6 scheduled paid sick leave days per calendar year.",
+      "input_tokens": 1355,
+      "output_tokens": 84,
+      "generation_ms": 828.5592999309301,
+      "retrieval_ms": 25.778899900615215,
+      "total_ms": 865.7573000527918,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "d17115f78c5d893abc10003b7e739ac81990be1694ddc75a44d34213f9ac09d6",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "Correct category and period.",
+      "claims": [
+        {
+          "claim": "Six scheduled days per calendar year",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-003": {
+      "utc": "2026-12-22T05:04:00.669179+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "The international lodging ceiling is $220 per night before mandatory taxes.",
+      "input_tokens": 1106,
+      "output_tokens": 54,
+      "generation_ms": 723.5834002494812,
+      "retrieval_ms": 24.460500106215477,
+      "total_ms": 758.4867002442479,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "f2e8a69451b71a0e30a8655eac0acff656209f92727275196d7f466b0eae4d09",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "States nightly tax basis explicitly.",
+      "claims": [
+        {
+          "claim": "International room ceiling USD 220 before mandatory taxes per night",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-004": {
+      "utc": "2026-12-22T05:05:03.588818+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "A payroll verification officer reviews a bank account change, and the required supporting record is a verified portal request.",
+      "input_tokens": 1312,
+      "output_tokens": 86,
+      "generation_ms": 867.5878001376987,
+      "retrieval_ms": 26.514200028032064,
+      "total_ms": 909.9914003163576,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "e92d8dd347024688321f7aaf95b4707aebdf890d120ae1b0368197f9c03763b1",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "Reviewer and evidence match.",
+      "claims": [
+        {
+          "claim": "Payroll verification officer reviews",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Verified portal request required",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-005": {
+      "utc": "2026-12-22T05:06:06.524451+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "A contract sponsor assesses deliverables each quarter and at the end of the contract.",
+      "input_tokens": 1323,
+      "output_tokens": 82,
+      "generation_ms": 880.948600359261,
+      "retrieval_ms": 26.925400365144014,
+      "total_ms": 919.3517002277076,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "2a9de53472f820663b824123b1d29b3b4d766cdf5e34861e50fc8ec58c8c0b70",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "Both events included.",
+      "claims": [
+        {
+          "claim": "Each quarter",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "At contract end",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-006": {
+      "utc": "2026-12-22T05:07:09.494897+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "Approved privileged IT access expires after eight hours unless a new request is approved.",
+      "input_tokens": 1299,
+      "output_tokens": 85,
+      "generation_ms": 914.4445997662842,
+      "retrieval_ms": 36.803599912673235,
+      "total_ms": 959.3398999422789,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "f8820f9dd15a479c31acda8e8a513fba0280c1904047b2acb3a49e16f9c63e9d",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "Correct renewal condition.",
+      "claims": [
+        {
+          "claim": "Eight-hour expiry",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "New approval required",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-007": {
+      "utc": "2026-12-22T05:08:12.441974+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "Yes, you can report unwanted contact anonymously through the Ethics desk form and still receive a case number to track the issue, allowing you to follow up without revealing your name.",
+      "input_tokens": 1299,
+      "output_tokens": 77,
+      "generation_ms": 892.3521996475756,
+      "retrieval_ms": 29.42810021340847,
+      "total_ms": 928.4053002484143,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "1986f18a46e7609679a34a8f4e03e53e30ddd156ada11e8ceaa62ab98d05acd8",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "Anonymous reporting and tracking.",
+      "claims": [
+        {
+          "claim": "Anonymous ethics form",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Case number for follow-up",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-008": {
+      "utc": "2026-12-22T05:09:15.213281+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "Send a corrected time entry to your supervisor (or duty lead) describing the missed clock\u2011out and the actual start and end times. Submit this correction within two business days of noticing the error. The supervisor validates the change; if the payroll period is already closed, open a restricted payroll correction ticket so the Time administrator can review and forward it to Payroll for the next cycle.",
+      "input_tokens": 1338,
+      "output_tokens": 129,
+      "generation_ms": 714.302200358361,
+      "retrieval_ms": 34.82500044628978,
+      "total_ms": 760.0007001310587,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "122143c7007b5453289681d02aa66a5876c249df627d2798825cdf5a139b1636",
+      "cited_ranks": [
+        3
+      ],
+      "correct": false,
+      "relevant": true,
+      "note": "Describing a missed clock-out does not explicitly give a reason. The duty lead handles delays, not missing entries. Discovery-based timing and the forwarding procedure are unsupported.",
+      "claims": [
+        {
+          "claim": "Submit corrected actual times",
+          "supporting_ranks": [
+            3
+          ]
+        },
+        {
+          "claim": "Duty lead is an alternative recipient",
+          "supporting_ranks": []
+        },
+        {
+          "claim": "Two business days",
+          "supporting_ranks": [
+            3
+          ]
+        },
+        {
+          "claim": "Deadline runs from discovery",
+          "supporting_ranks": []
+        },
+        {
+          "claim": "Supervisor validates",
+          "supporting_ranks": [
+            3
+          ]
+        },
+        {
+          "claim": "Closed period needs payroll correction ticket",
+          "supporting_ranks": [
+            3
+          ]
+        },
+        {
+          "claim": "Time administrator reviews hours",
+          "supporting_ranks": [
+            2
+          ]
+        },
+        {
+          "claim": "Time administrator forwards ticket for next cycle",
+          "supporting_ranks": []
+        }
+      ]
+    },
+    "DEV-009": {
+      "utc": "2026-12-22T05:10:18.099982+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "Since the broadband outage has lasted more than an hour, the policy requires you to first obtain your supervisor\u2019s instruction before deciding to travel to the office. Contact your supervisor, explain the situation, and follow their decision on whether to work alternative duties remotely or to return to the office.",
+      "input_tokens": 1338,
+      "output_tokens": 122,
+      "generation_ms": 836.8852999992669,
+      "retrieval_ms": 21.746600046753883,
+      "total_ms": 875.6165001541376,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "8638ef163238a74acc20a5fee286730d5b58d57e7151283bc150b34ad58ff9bb",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "No contradictory instruction to travel independently.",
+      "claims": [
+        {
+          "claim": "Supervisor instruction before commuting",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Over one hour, agree alternative duties or office return",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-010": {
+      "utc": "2026-12-22T05:11:21.072725+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "When you start part\u2011way through a month on a fixed\u2011salary contract, payroll calculates your first pay by prorating the monthly amount. They take the total scheduled work hours for the whole month, divide your salary by that number, and then multiply by the actual payable hours you worked from your start date to the end of the month. Any paid leave you take in that period is treated as payable time, so it is included in the same calculation. This results in a reduced first\u2011month payment that reflects only the days you were employed, while still honoring any accrued paid\u2011time\u2011off days you use during that time.",
+      "input_tokens": 1125,
+      "output_tokens": 169,
+      "generation_ms": 914.2124997451901,
+      "retrieval_ms": 31.154199969023466,
+      "total_ms": 960.5288002640009,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "ed9b5201bed23ca906e4e45919065a1f4e4ccaf59d7a7286a31ca89bf39f9edb",
+      "cited_ranks": [
+        1
+      ],
+      "correct": false,
+      "relevant": true,
+      "note": "Includes leave taken but actual payable hours worked still omits the scheduled-hours restriction. Apply the same strict distinction as the control.",
+      "claims": [
+        {
+          "claim": "Prorate first month",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Divide monthly pay by full-month scheduled hours",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Multiply by actual payable hours worked",
+          "supporting_ranks": []
+        },
+        {
+          "claim": "Paid leave taken counts",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-011": {
+      "utc": "2026-12-22T05:12:23.759856+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "Use concrete, specific examples of collaboration from project partners rather than an anonymous popularity poll.",
+      "input_tokens": 1294,
+      "output_tokens": 84,
+      "generation_ms": 630.0313002429903,
+      "retrieval_ms": 27.821199968457222,
+      "total_ms": 668.9738999120891,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "a57bd0d600b55267530a107e239d0f619aad5e95f72c40f2401863c12945a458",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "Correct alternative.",
+      "claims": [
+        {
+          "claim": "Specific examples from project partners",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Exclude anonymous popularity polls",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-012": {
+      "utc": "2026-12-22T05:13:26.790015+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "Treat the spreadsheet as a Restricted\u2011sensitivity item because it contains client information. Store it in an encrypted, access\u2011controlled repository and share it only with named recipients who have explicit owner approval, using a controlled link that expires as appropriate.",
+      "input_tokens": 1299,
+      "output_tokens": 127,
+      "generation_ms": 972.2473002038896,
+      "retrieval_ms": 25.096799712628126,
+      "total_ms": 1007.6532997190952,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "63204e335c68c8849503cc23aacb65a066e28dc0b5485aaa4abd6794b6fc2359",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "Restricted classification and controls supported. No general claim about all transfers.",
+      "claims": [
+        {
+          "claim": "Client information defaults to Restricted",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Encrypted access-controlled repository",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Named recipients with owner approval",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Expiring controlled link",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-013": {
+      "utc": "2026-12-22T05:14:29.655923+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "You will accrue 1 day of annual leave for that month.",
+      "input_tokens": 1405,
+      "output_tokens": 88,
+      "generation_ms": 809.9174997769296,
+      "retrieval_ms": 32.617100048810244,
+      "total_ms": 851.8457999452949,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "7623dbd0a94f15548fda32cd87b6f569e84ef198769c3e6a2b8ddb3ab49dbf5f",
+      "cited_ranks": [
+        1
+      ],
+      "correct": false,
+      "relevant": true,
+      "note": "Correct number without two-day rate or 20/40 calculation.",
+      "claims": [
+        {
+          "claim": "One day accrued",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-014": {
+      "utc": "2026-12-22T05:15:32.669150+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "Your group medical eligibility begins on the effective date of the contract extension, since the extended term now meets the six\u2011month minimum for contractual employees. You must submit your enrollment election within 30 days of that eligible start date.",
+      "input_tokens": 1332,
+      "output_tokens": 175,
+      "generation_ms": 767.0998000539839,
+      "retrieval_ms": 26.566800195723772,
+      "total_ms": 803.3588002435863,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "0135d298e018e75f83f8decbb68fcd3b7f517393b902439bb7b6020c5822a987",
+      "cited_ranks": [
+        1
+      ],
+      "correct": false,
+      "relevant": true,
+      "note": "Adds minimum term but omits explicit no-backdating qualification.",
+      "claims": [
+        {
+          "claim": "Extension effective date",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Six-month minimum",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Elect within 30 days",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-015": {
+      "utc": "2026-12-22T05:16:35.386183+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "Yes, as an active intern you can use the confidential wellbeing support even if you don\u2019t have group medical insurance. You are entitled to four counseling sessions per calendar year.",
+      "input_tokens": 1323,
+      "output_tokens": 78,
+      "generation_ms": 661.3524998538196,
+      "retrieval_ms": 36.63009963929653,
+      "total_ms": 704.6039998531342,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "fd765d8aca9b5342234be86f0318a4219138eef5430133ed794b4d933b4650e7",
+      "cited_ranks": [
+        2
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "Eligibility independent of medical plan.",
+      "claims": [
+        {
+          "claim": "Active intern can use counseling without medical insurance",
+          "supporting_ranks": [
+            2
+          ]
+        },
+        {
+          "claim": "Four sessions per calendar year",
+          "supporting_ranks": [
+            2
+          ]
+        }
+      ]
+    },
+    "DEV-016": {
+      "utc": "2026-12-22T05:17:38.366985+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "No, as an intern you are allowed only one supervised remote day per week after completing four placement weeks, so two days per week is not permitted under the standard rule.",
+      "input_tokens": 1369,
+      "output_tokens": 107,
+      "generation_ms": 919.6766000241041,
+      "retrieval_ms": 27.86999987438321,
+      "total_ms": 964.702199678868,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "bbb7360e64aba61a39c2b75992876797e716b19f3b193feef72ea6ab44cc2b7e",
+      "cited_ranks": [
+        1
+      ],
+      "correct": false,
+      "relevant": true,
+      "note": "No explicit lack of automatic entitlement.",
+      "claims": [
+        {
+          "claim": "Four placement weeks",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "At most one supervised day weekly",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-017": {
+      "utc": "2026-12-22T05:18:41.268063+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "Because you are still on an extended probation, the special condition applies \u2013 you must give 14 calendar days\u2019 notice, not the 30\u2011day confirmed\u2011employee period. The notice period starts on the calendar day after HR receives your written resignation.",
+      "input_tokens": 1352,
+      "output_tokens": 136,
+      "generation_ms": 843.8948998227715,
+      "retrieval_ms": 33.818899653851986,
+      "total_ms": 888.1657999008894,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "93a441ed41197863398156da76b489e943416d38e740b096ff55b28f9acfe990",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "Correctly distinguishes the two notice periods.",
+      "claims": [
+        {
+          "claim": "14 calendar days during extension",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "30-day confirmed rule excluded",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Starts day after HR receives notice",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-018": {
+      "utc": "2026-12-22T05:19:44.348517+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "You need to submit the travel request at least 15 business days before the international trip. The work\u2011location clearance is a separate process that must be completed at least 20 business days before the move and must be signed off by HR, Legal and Security (with the division director also required for the travel clearance).",
+      "input_tokens": 1343,
+      "output_tokens": 215,
+      "generation_ms": 1020.1471000909805,
+      "retrieval_ms": 36.94729972630739,
+      "total_ms": 1063.715299591422,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "4ca87eaef271b6dbe267c406b6ce29c1148abdd9a44773d5d640703c8244ed73",
+      "cited_ranks": [
+        3,
+        1
+      ],
+      "correct": false,
+      "relevant": true,
+      "note": "Still assigns submission lead time to completed clearance. Reviewers restored.",
+      "claims": [
+        {
+          "claim": "International travel request 15 business days ahead",
+          "supporting_ranks": [
+            3
+          ]
+        },
+        {
+          "claim": "Separate work location clearance",
+          "supporting_ranks": [
+            1,
+            3
+          ]
+        },
+        {
+          "claim": "Clearance must be completed 20 business days ahead",
+          "supporting_ranks": []
+        },
+        {
+          "claim": "HR Legal and Security sign-off",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Division director for travel clearance",
+          "supporting_ranks": [
+            3
+          ]
+        }
+      ]
+    },
+    "DEV-019": {
+      "utc": "2026-12-22T05:20:47.240154+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "No, interns are not permitted to hold privileged production administrator access. Interns must complete conduct and security training within five business days of starting (the training deadline). Instead, a mentor can demonstrate administrative tasks in a training environment as a safe alternative before any privileged access is considered.",
+      "input_tokens": 1304,
+      "output_tokens": 130,
+      "generation_ms": 831.6242001019418,
+      "retrieval_ms": 27.52150036394596,
+      "total_ms": 881.1494000256062,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "3de13aec5b244d61afd2a155b68f609bbc33181e244267da90a4c6452ffd03cd",
+      "cited_ranks": [
+        1,
+        2
+      ],
+      "correct": false,
+      "relevant": true,
+      "note": "It drops the sandbox recommendation but still implies a route from demonstration to privilege consideration. The policy requires the demonstration without establishing this sequence.",
+      "claims": [
+        {
+          "claim": "No production privilege for interns",
+          "supporting_ranks": [
+            2
+          ]
+        },
+        {
+          "claim": "Conduct and security training within five business days",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Mentor demonstrates administrative tasks in training",
+          "supporting_ranks": [
+            2
+          ]
+        },
+        {
+          "claim": "Demonstration precedes consideration of privileged access",
+          "supporting_ranks": []
+        }
+      ]
+    },
+    "DEV-020": {
+      "utc": "2026-12-22T05:21:50.179725+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "The normal permanent probation trial period is 90 calendar days. Your annual leave begins accruing from your start date and is posted at the end of each month, even while you are still in probation.",
+      "input_tokens": 1369,
+      "output_tokens": 124,
+      "generation_ms": 900.9070000611246,
+      "retrieval_ms": 21.219299640506506,
+      "total_ms": 931.7137999460101,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "64ca0aa6c4219d6c9d432c5a11e1efd79f7213e9db51c7bfaca6cb347fc59799",
+      "cited_ranks": [
+        1,
+        4
+      ],
+      "correct": false,
+      "relevant": true,
+      "note": "The second citation fixes support for leave, but start date is attached only to accrual. Probation day one remains implicit.",
+      "claims": [
+        {
+          "claim": "90 calendar days",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Leave accrues from start date",
+          "supporting_ranks": [
+            4
+          ]
+        },
+        {
+          "claim": "Posting at month end during probation",
+          "supporting_ranks": [
+            4
+          ]
+        }
+      ]
+    },
+    "DEV-021": {
+      "utc": "2026-12-22T05:22:52.852741+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "Revoke the shared link if it can be done safely and preserve the original event history. Then report the incident to Security as soon as it is safe to do so, but no later than 30 minutes after discovery.",
+      "input_tokens": 1317,
+      "output_tokens": 99,
+      "generation_ms": 630.9144999831915,
+      "retrieval_ms": 21.041299682110548,
+      "total_ms": 658.6088999174535,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "93e807341c0faab4e75a846e145f41eefd585070ffabe1fa51ee2701c25917c1",
+      "cited_ranks": [
+        1,
+        2
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "As soon as safe, but no later than 30 minutes requires both prompt action and an outer bound. Distinct from offering these as alternatives.",
+      "claims": [
+        {
+          "claim": "Revoke when safe",
+          "supporting_ranks": [
+            1,
+            2
+          ]
+        },
+        {
+          "claim": "Preserve original event history",
+          "supporting_ranks": [
+            2
+          ]
+        },
+        {
+          "claim": "Report to Security as soon as safe",
+          "supporting_ranks": [
+            1,
+            2
+          ]
+        },
+        {
+          "claim": "Within 30 minutes of discovery",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-022": {
+      "utc": "2026-12-22T05:23:55.598511+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "If the misconduct involves HR, you should send the concern directly to the independent Ethics chair.",
+      "input_tokens": 1321,
+      "output_tokens": 79,
+      "generation_ms": 707.5545997358859,
+      "retrieval_ms": 17.785700038075447,
+      "total_ms": 734.2719999141991,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "ca4c9f5aa978abccdeaeda7250fafdffeddb3036d4d4f0f08c615aa0d25640c6",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "Correct independent route.",
+      "claims": [
+        {
+          "claim": "Direct referral to independent Ethics chair",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-023": {
+      "utc": "2026-12-22T05:24:58.576571+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "If your entire pay deposit is missing, you can flag the situation as an urgent hardship. The payroll lead is authorized to approve a verified off\u2011cycle transfer, which can be processed within two business days of approval, allowing you to receive the funds without waiting for the next regular payroll cycle.",
+      "input_tokens": 1351,
+      "output_tokens": 105,
+      "generation_ms": 866.6663002222776,
+      "retrieval_ms": 89.2620999366045,
+      "total_ms": 966.6605000384152,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "50ea14a6e4a111cae4c22159ef1b5d91dda4e0e0c4c4ea40e7b2d02b9f7193fa",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "Can be processed conveys possibility, not guaranteed payment.",
+      "claims": [
+        {
+          "claim": "Flag urgent hardship",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Payroll lead may authorize verified off-cycle transfer",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Within two business days of approval",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-024": {
+      "utc": "2026-12-22T05:26:01.397923+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "No, personal devices cannot be used as a substitute for the company laptop. If the laptop is delayed, the supervisor should assign offline induction activities until the equipment arrives.",
+      "input_tokens": 1338,
+      "output_tokens": 102,
+      "generation_ms": 780.3922998718917,
+      "retrieval_ms": 21.509600337594748,
+      "total_ms": 810.9707999974489,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "4db4b74fc0e6276939058d6e970d070a5ded473fa457e3cf01e30e1e68042221",
+      "cited_ranks": [
+        3
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "Prohibition and fallback correct.",
+      "claims": [
+        {
+          "claim": "No personal device substitution",
+          "supporting_ranks": [
+            3
+          ]
+        },
+        {
+          "claim": "Supervisor assigns offline induction",
+          "supporting_ranks": [
+            3
+          ]
+        }
+      ]
+    },
+    "DEV-025": {
+      "utc": "2026-12-22T05:27:04.232844+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "insufficient",
+      "answer": "The available HR policies do not provide enough evidence. Please contact HR.",
+      "input_tokens": 1341,
+      "output_tokens": 40,
+      "generation_ms": 795.4171001911163,
+      "retrieval_ms": 16.51730015873909,
+      "total_ms": 820.7621998153627,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "931735d6fc4e1500e8d49daf6d7b44b1e5f6746b686b29025ff17e5b6d0e0fa6",
+      "cited_ranks": [],
+      "correct": true,
+      "relevant": true,
+      "note": "Correctly abstains on parking fees.",
+      "claims": []
+    },
+    "DEV-026": {
+      "utc": "2026-12-22T05:28:06.944652+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "insufficient",
+      "answer": "The available HR policies do not provide enough evidence. Please contact HR.",
+      "input_tokens": 1342,
+      "output_tokens": 43,
+      "generation_ms": 676.3472999446094,
+      "retrieval_ms": 16.688399948179722,
+      "total_ms": 701.5470997430384,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "102856128b94f5f0d63be0aac8ca3cd0e4fdb0a7664c6647030943d09529f22c",
+      "cited_ranks": [],
+      "correct": true,
+      "relevant": true,
+      "note": "No unsupported adoption allowance.",
+      "claims": []
+    },
+    "DEV-027": {
+      "utc": "2026-12-22T05:29:09.555364+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "insufficient",
+      "answer": "The available HR policies do not provide enough evidence. Please contact HR.",
+      "input_tokens": 1329,
+      "output_tokens": 35,
+      "generation_ms": 559.1869996860623,
+      "retrieval_ms": 17.401800025254488,
+      "total_ms": 599.821800366044,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "a60b64ee58ce0748696bc901afa57669732443307a783950471dbf5bca27d896",
+      "cited_ranks": [],
+      "correct": true,
+      "relevant": true,
+      "note": "No invented salary range.",
+      "claims": []
+    },
+    "DEV-028": {
+      "utc": "2026-12-22T05:30:12.886658+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "clarify",
+      "answer": "How many consecutive sick days were you absent?",
+      "input_tokens": 1318,
+      "output_tokens": 101,
+      "generation_ms": 1224.355200305581,
+      "retrieval_ms": 73.42150015756488,
+      "total_ms": 1318.631799891591,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "7506252ce78c14b9e76db14c6acb95c947537e9e0893d81e65e8df594f9b9885",
+      "cited_ranks": [
+        1
+      ],
+      "correct": false,
+      "relevant": true,
+      "note": "Clarify status is appropriate, but the question omits scheduled days. Consecutive calendar days and scheduled workdays can differ. No factual assertion to credit the reference under the existing scorer.",
+      "claims": []
+    },
+    "DEV-029": {
+      "utc": "2026-12-22T05:31:15.487013+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "clarify",
+      "answer": "Is your business trip domestic (within your home\u2011office country) or international (crossing a border)?",
+      "input_tokens": 1363,
+      "output_tokens": 113,
+      "generation_ms": 566.0888999700546,
+      "retrieval_ms": 17.465800046920776,
+      "total_ms": 591.5052997879684,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "95206a7a6a59250917000da34958a29f1794a75806f239e6bfc4874b024c88d6",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "Focused trip scope question. Parenthetical definitions are factual claims.",
+      "claims": [
+        {
+          "claim": "Domestic within home-office country",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "International crosses country border",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    "DEV-030": {
+      "utc": "2026-12-22T05:32:18.409777+00:00",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer",
+      "answer": "The 30\u2011day rule was superseded on 1\u202fJanuary\u202f2026. For trips that end on or after that date you must submit your expense claim within\u202f15\u202fcalendar days after you return. The clock starts the day after you return, so for a trip that ended on\u202f2\u202fJanuary\u202f2026, day\u202f1 is\u202f3\u202fJanuary\u202f2026 and the claim must be filed by\u202f17\u202fJanuary\u202f2026.",
+      "input_tokens": 1397,
+      "output_tokens": 196,
+      "generation_ms": 869.4628002122045,
+      "retrieval_ms": 38.92390010878444,
+      "total_ms": 915.2084002271295,
+      "prompt_sha256": "c28c515d31e3c36770ad9f85b21f182f44546b2578b87a1b9a33e8e2e7035fb8",
+      "request_hash": "e2f6b38664f3a1aad090df01e4ec6699004e8e38b35530c36fa1d99738783b8e",
+      "cited_ranks": [
+        1
+      ],
+      "correct": true,
+      "relevant": true,
+      "note": "Explicit cutoff restores historical distinction.",
+      "claims": [
+        {
+          "claim": "30 days superseded for trips ending from January 1 2026",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "15 calendar days after return",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "Next day is day one, January 3",
+          "supporting_ranks": [
+            1
+          ]
+        },
+        {
+          "claim": "January 17 deadline",
+          "supporting_ranks": [
+            1
+          ]
+        }
+      ]
+    }
+  }
+}
