@@ -9,7 +9,7 @@ on:
         default: false
       release:
         type: boolean
-        description: Build and smoke test a private release candidate after checks
+        description: Build and smoke test a private Vercel release candidate after checks
         default: false
 permissions:
   contents: read
@@ -45,14 +45,14 @@ jobs:
           echo "PG_BIN=$(pg_config --bindir)" >> "$GITHUB_ENV"
       - name: Check code and release allowlist
         run: |
-          files="app/api/postgres.py app/api/hosted.py tests/unit/test_hosted.py tests/integration/test_postgres.py deploy"
+          files="app/api/postgres.py app/api/hosted.py app/api/serverless.py app/api/conversation.py tests/unit/test_serverless.py tests/unit/test_hosted.py tests/integration/test_postgres.py deploy"
           python -m ruff check $files
           python -m ruff format --check $files
           python -m deploy.package
       - name: Offline application, policy, security and database tests
         run: |
           python -m scripts.check_extraction
-          python -m unittest tests.unit.test_layout tests.unit.test_api_state tests.unit.test_baseline tests.unit.test_boundary tests.unit.test_manual_demo tests.unit.test_hosted tests.integration.test_http tests.integration.test_postgres
+          python -m unittest tests.unit.test_layout tests.unit.test_api_state tests.unit.test_baseline tests.unit.test_boundary tests.unit.test_manual_demo tests.unit.test_hosted tests.unit.test_serverless tests.integration.test_http tests.integration.test_postgres
       - name: React tests and mocked browser
         working-directory: frontend
         run: |
@@ -69,19 +69,31 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Build from approved sources and test offline
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Prepare pinned CPU assets for the private Vercel package
         run: |
-          context=$(python3 -m deploy.package)
-          cd "$context"
-          sha256sum -c SHA256SUMS
-          docker build --file deploy/Dockerfile -t policylens:check .
-          docker run --name offline-check --network none policylens:check python -m deploy.smoke
-          docker start -a offline-check
-          test "$(docker inspect -f '{{.State.ExitCode}}' offline-check)" = 0
-          tar -czf "$GITHUB_WORKSPACE/policylens.tar.gz" .
+          python -m venv .venv
+          . .venv/bin/activate
+          python -m pip install --only-binary=:all: --require-hashes -r deploy/linux.lock
+          python -m pip check
+          python -m scripts.check_extraction
+          python -m scripts.prepare_encoder
+          npm ci --prefix frontend --ignore-scripts --no-fund --no-audit
+      - name: Verify same-origin browser and scratch-only serverless initialization
+        run: |
+          . .venv/bin/activate
+          context=$(python -B -m deploy.vercel_release)
+          python -B deploy/vercel_smoke.py "$context"
+          POLICYLENS_STATIC="$context/public" CHROME_PATH="$(command -v google-chrome)" npm --prefix frontend run test:browser
+          tar -C "$context" -czf policylens.tar.gz .
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: private-source-${{ github.sha }}
+          name: private-vercel-${{ github.sha }}
           path: policylens.tar.gz
           retention-days: 1
           if-no-files-found: error

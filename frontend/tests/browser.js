@@ -4,8 +4,9 @@ import {chromium} from 'playwright-core'
 import {preview} from 'vite'
 
 const web = 'http://127.0.0.1:4173'
-const api = 'http://127.0.0.1:8000'
-const server = await preview({preview:{host:'127.0.0.1',port:4173,strictPort:true}})
+const site=process.env.POLICYLENS_STATIC
+const api = site ? web : 'http://127.0.0.1:8000'
+const server = await preview({build:{outDir:site || 'dist'},preview:{host:'127.0.0.1',port:4173,strictPort:true}})
 let browser, backend
 try {
   browser = await chromium.launch({executablePath:process.env.CHROME_PATH ||
@@ -26,18 +27,20 @@ try {
     assert.ok(await page.evaluate(()=>[document.documentElement,...document.querySelectorAll('main,footer,dialog[open]')]
       .every(el=>el.scrollWidth<=el.clientWidth+1)))
   }
-  let local=false, reply, payload
+  let local=false, reply, payload, latestSession, latestConversation
   let readiness='starting', posts=0
   await page.route('**/*',async route=>{
     const request=route.request()
     const url=new URL(request.url())
-    if(url.origin===web) return route.continue()
+    if(url.origin===web && !['/health','/ready','/api/chat'].includes(url.pathname)) return route.continue()
     if(url.origin!==api) return route.abort()
     if(local) return route.continue()
     const json = (data,status=200)=>route.fulfill({status,json:data,headers:{'Access-Control-Allow-Origin':web,'Access-Control-Expose-Headers':'Retry-After','Retry-After':'2'}})
     if(url.pathname==='/health') return readiness==='offline'?route.abort():json({status:'ok'})
     if(url.pathname==='/ready') return readiness==='starting'?json({code:'not_ready'},503):json({status:'ready'})
     posts++
+    latestSession=request.headers()['x-policylens-session']
+    latestConversation=request.headers()['x-policylens-conversation']
     payload=request.postDataJSON()
     if(reply==='network') return route.abort()
     if(reply==='slow') await new Promise(resolve=>setTimeout(resolve,650))
@@ -59,6 +62,8 @@ try {
   await box.press('Enter')
   await see('Test recovery')
   assert.equal(posts,1)
+  const initialSession=latestSession, initialConversation=latestConversation
+  assert.ok(initialSession && initialConversation)
   assert.equal(await page.getByText(/API ready|API offline|still starting|Cannot reach/i).count(),0)
   await click('New chat')
   for(const [w,h] of [[320,640],[390,844],[1440,900]]){
@@ -71,6 +76,9 @@ try {
   await click(/Leave & attendance/)
   await see('one')
   assert.ok(payload.question)
+  assert.equal(latestSession,initialSession)
+  assert.notEqual(latestConversation,initialConversation)
+  const activeConversation=latestConversation
   reply={status:429,body:{code:'rate_limit'}}
   await click('one')
   await see(/Try again in 2 seconds/)
@@ -78,6 +86,7 @@ try {
   reply={body:{...clarification,session_id:'b'.repeat(43),choices:[],answer:'Test detail?'}}
   await click('one')
   await see('Test detail?')
+  assert.equal(latestConversation,activeConversation)
   assert.deepEqual(payload,{session_id:clarification.session_id,reply:'one'})
   const citation = page=>({document_id:'AGT-01',document_name:'Fixture',section:'Rule',section_id:'S1',
     page,policy_version:'1.0',effective_date:'2026-01-01',excerpt:'Test excerpt '+page,
