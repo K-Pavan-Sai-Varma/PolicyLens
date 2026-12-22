@@ -20,7 +20,7 @@ def neon_connection():
         cfg = conninfo_to_dict(os.environ["POLICYLENS_DATABASE_URL"])
         if (
             cfg.get("dbname") != "policylens"
-            or cfg.get("user") != "policylens_app"
+            or cfg.get("user") != "policylens_runtime"
             or not re.fullmatch(
                 r"ep-[a-z0-9-]+[.][a-z0-9.-]+[.]neon[.]tech", cfg.get("host", "")
             )

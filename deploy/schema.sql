@@ -21,7 +21,7 @@ CREATE TABLE policylens.usage (
     settled boolean NOT NULL DEFAULT false
 );
 CREATE INDEX usage_time ON policylens.usage(stamp);
-GRANT USAGE ON SCHEMA policylens TO policylens_app;
-GRANT SELECT, UPDATE(last_id) ON policylens.guard TO policylens_app;
-GRANT SELECT, INSERT, UPDATE(tokens,retry_until,settled) ON policylens.usage TO policylens_app;
+GRANT USAGE ON SCHEMA policylens TO policylens_runtime;
+GRANT SELECT, UPDATE(last_id) ON policylens.guard TO policylens_runtime;
+GRANT SELECT, INSERT, UPDATE(tokens,retry_until,settled) ON policylens.usage TO policylens_runtime;
 COMMIT;

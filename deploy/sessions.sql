@@ -21,5 +21,5 @@ CREATE TABLE policylens.turns (
 CREATE INDEX turns_owner ON policylens.turns(owner,id);
 CREATE INDEX turns_expiry ON policylens.turns(expires);
 CREATE INDEX pending_expiry ON policylens.pending(expires);
-GRANT SELECT, INSERT, DELETE ON policylens.turns, policylens.pending TO policylens_app;
+GRANT SELECT, INSERT, DELETE ON policylens.turns, policylens.pending TO policylens_runtime;
 COMMIT;

@@ -103,6 +103,27 @@ class Database(unittest.TestCase):
             self.assertRaises(LedgerUnavailable, neon_connection)
             dial.assert_not_called()
 
+    def test_runtime_identity_and_tls(self):
+        config = (
+            "dbname=policylens host=ep-fixture-pooler.test.neon.tech "
+            "password=fixture sslmode=disable channel_binding=disable user="
+        )
+        with patch("psycopg.connect") as dial:
+            for role in ("policylens_app", "neondb_owner", "policylens_runtime_extra"):
+                with patch.dict(os.environ, POLICYLENS_DATABASE_URL=config + role):
+                    self.assertRaises(LedgerUnavailable, neon_connection)
+            dial.assert_not_called()
+            with patch.dict(
+                os.environ, POLICYLENS_DATABASE_URL=config + "policylens_runtime"
+            ):
+                self.assertIs(neon_connection(), dial.return_value)
+            dial.assert_called_once()
+            options = dial.call_args.kwargs
+            self.assertEqual(options["user"], "policylens_runtime")
+            self.assertEqual(options["sslmode"], "verify-full")
+            self.assertTrue(options["sslrootcert"])
+            self.assertEqual(options["channel_binding"], "require")
+
     def test_postgres(self):
         if not (BIN / ("initdb.exe" if os.name == "nt" else "initdb")).is_file():
             self.fail("Set PG_BIN to a local PostgreSQL bin directory")
@@ -151,7 +172,7 @@ class Database(unittest.TestCase):
             def stop():
                 run("pg_ctl", "-m", "fast", "-w", "stop")
 
-            def connect(user="policylens_app", dbname="policylens"):
+            def connect(user="policylens_runtime", dbname="policylens"):
                 return psycopg.connect(
                     host="127.0.0.1",
                     port=port,
@@ -171,7 +192,7 @@ class Database(unittest.TestCase):
                     db.execute("CREATE DATABASE policylens")
                     db.execute(
                         psycopg.sql.SQL(
-                            "CREATE ROLE policylens_app LOGIN PASSWORD {}"
+                            "CREATE ROLE policylens_runtime LOGIN NOINHERIT PASSWORD {}"
                         ).format(psycopg.sql.Literal(password))
                     )
                 ledger = Ledger(connect)
