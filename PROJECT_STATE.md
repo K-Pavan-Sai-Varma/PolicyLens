@@ -49,3 +49,7 @@ The owner approved Phase 9 and authorized backend work from 4ec51f0. Commits cbb
 ## Phase 11 complete · Milestone 6 review
 
 Milestone 5 approved at 08b0d9b. [React frontend](frontend/README.md) delivered in 3daadab and f5f4368. Build, four client tests, Chrome scenarios, generation-disabled localhost integration and 105 Python tests passed. No model calls or evaluation changes. Await explicit approval before Phase 12.
+
+## Milestone 6 approved at 3ff17b6
+
+Local [manual demo](frontend/README.md#manual-demonstration-before-deployment) prepared. Chrome verified the generation-disabled Vite to FastAPI clarification and both PDF endpoints. The December 22 UTC ledger already counted 49 attempts against the ordinary 30 limit. Wait for a fresh window, owner budget approval and organization-wide quota confirmation. No live demo or deployment yet.

@@ -42,3 +42,19 @@ npm.cmd run test:browser -- --local
 ```
 
 The final command includes the mocked scenarios and starts a temporary generation-disabled API. Browser fixtures stay in [tests](tests/browser.js). These tests measure interface behavior only. See [engineering evidence](../ENGINEERING_JOURNEY.md#one-use-follow-ups-in-the-browser).
+
+## Manual demonstration before deployment
+
+Keep generation off until separate approval, current Free account verification and fresh ledger headroom. Read [operational limits](../API.md#operational-limits). The browser does not enforce cumulative token spend. Use a supervised run with usage checks between requests. Stop if remaining headroom is unknown. Never reset the ledger.
+
+Use fictional questions and New chat between scenarios. These are manual probes, without reference answers.
+
+| Scenario | Question | Inspect |
+|---|---|---|
+| Direct | How do I report a lost company laptop? | Compare the response with the cited procedure. |
+| Conditional | As an intern, can I work remotely during probation? | Check eligibility, conditions and exceptions against the PDF. |
+| Clarification | What is my hotel limit? | Choose domestic and follow any remaining prompts. |
+| Unsupported | Does Asteron pay for pet grooming? | Check for abstention and unsupported claims. |
+| Citation | How do I submit a travel expense claim? | Select a numbered source, check its excerpt, version and page, then view and download the PDF. |
+
+Allow at least 61 seconds between generation attempts. A disabled response is an operational check only. Record discrepancies without adjusting the frozen model.
