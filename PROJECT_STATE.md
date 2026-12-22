@@ -29,3 +29,5 @@ Follow [the simplified checklist](TASKS.md) and AGENTS.md section 37. Prioritize
 ## Current checkpoint · Phase 8 complete
 
 Planning commit 6768338, selected [flow](app/phase8/flow.py) at 7c304f0. Fixed 256 tokens, zero overlap, MiniLM-L6, dense cosine 20/4, no reranking, canonical gate, EX-008D clarification and original Groq openai/gpt-oss-20b generation. All 83 tests passed offline. [Limitations and evidence](ENGINEERING_JOURNEY.md#passing-a-clarification-back-to-generation). No new live run needed for Phase 8. Await explicit Phase 9 approval. No protected evaluation or inference permission is implied.
+
+Phase 9 paused after the 20B lock at 8e9904c. Phase 8 reopened only for EX-008E. All 30 offline pairs verified and 84 tests passed. Await explicit metadata and generation approval, current Free status and organization quota confirmation. No live candidate results or held-out access.
