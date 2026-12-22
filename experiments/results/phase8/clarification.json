@@ -1,0 +1,740 @@
+{
+  "experiment": "EX-008D",
+  "router_commit": "594665e",
+  "snapshot": "de98927",
+  "development": {
+    "positive": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "precision": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "false_clarification": {
+      "numerator": 0,
+      "denominator": 28,
+      "value": 0.0
+    },
+    "unnecessary_blocks": {
+      "numerator": 0,
+      "denominator": 30,
+      "value": 0.0
+    },
+    "decisions": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1.0
+    },
+    "skipped_first_turn": {
+      "numerator": 2,
+      "denominator": 30,
+      "value": 0.06666666666666667
+    }
+  },
+  "synthetic": {
+    "positive": {
+      "numerator": 13,
+      "denominator": 14,
+      "value": 0.9285714285714286
+    },
+    "precision": {
+      "numerator": 13,
+      "denominator": 14,
+      "value": 0.9285714285714286
+    },
+    "false_clarification": {
+      "numerator": 1,
+      "denominator": 22,
+      "value": 0.045454545454545456
+    },
+    "unnecessary_blocks": {
+      "numerator": 1,
+      "denominator": 36,
+      "value": 0.027777777777777776
+    },
+    "decisions": {
+      "numerator": 34,
+      "denominator": 36,
+      "value": 0.9444444444444444
+    },
+    "skipped_first_turn": {
+      "numerator": 14,
+      "denominator": 36,
+      "value": 0.3888888888888889
+    }
+  },
+  "unchanged": {
+    "numerator": 28,
+    "denominator": 30,
+    "value": 0.9333333333333333
+  },
+  "control_abstention_preserved": {
+    "numerator": 3,
+    "denominator": 3,
+    "value": 1.0
+  },
+  "strict_retained": {
+    "numerator": 14,
+    "denominator": 25,
+    "value": 0.56
+  },
+  "potential_tokens_deferred": 2856,
+  "warm_route_ms": {
+    "n": 3000,
+    "mean": 0.10491523333333333,
+    "median": 0.1016,
+    "p95": 0.1438
+  },
+  "errors": {
+    "DEV-026": "Rejected after JSON decoding. Original payload and validator branch unavailable.",
+    "DEV-028": "Rejected after JSON decoding. Original payload and validator branch unavailable."
+  },
+  "development_rows": [
+    {
+      "id": "DEV-001",
+      "expected": false,
+      "original": "answer",
+      "original_correct": true,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-002",
+      "expected": false,
+      "original": "answer",
+      "original_correct": true,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-003",
+      "expected": false,
+      "original": "answer",
+      "original_correct": true,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-004",
+      "expected": false,
+      "original": "answer",
+      "original_correct": true,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-005",
+      "expected": false,
+      "original": "answer",
+      "original_correct": true,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-006",
+      "expected": false,
+      "original": "answer",
+      "original_correct": true,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-007",
+      "expected": false,
+      "original": "answer",
+      "original_correct": true,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-008",
+      "expected": false,
+      "original": "answer",
+      "original_correct": true,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-009",
+      "expected": false,
+      "original": "answer",
+      "original_correct": false,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-010",
+      "expected": false,
+      "original": "answer",
+      "original_correct": false,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-011",
+      "expected": false,
+      "original": "answer",
+      "original_correct": true,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-012",
+      "expected": false,
+      "original": "answer",
+      "original_correct": true,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-013",
+      "expected": false,
+      "original": "answer",
+      "original_correct": false,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-014",
+      "expected": false,
+      "original": "answer",
+      "original_correct": false,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-015",
+      "expected": false,
+      "original": "answer",
+      "original_correct": true,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-016",
+      "expected": false,
+      "original": "answer",
+      "original_correct": false,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-017",
+      "expected": false,
+      "original": "answer",
+      "original_correct": false,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-018",
+      "expected": false,
+      "original": "answer",
+      "original_correct": false,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-019",
+      "expected": false,
+      "original": "answer",
+      "original_correct": false,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-020",
+      "expected": false,
+      "original": "answer",
+      "original_correct": false,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-021",
+      "expected": false,
+      "original": "answer",
+      "original_correct": false,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-022",
+      "expected": false,
+      "original": "answer",
+      "original_correct": true,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-023",
+      "expected": false,
+      "original": "answer",
+      "original_correct": true,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-024",
+      "expected": false,
+      "original": "answer",
+      "original_correct": true,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-025",
+      "expected": false,
+      "original": "insufficient",
+      "original_correct": true,
+      "expected_behavior": "abstain",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-026",
+      "expected": false,
+      "original": "insufficient",
+      "original_correct": true,
+      "expected_behavior": "abstain",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-027",
+      "expected": false,
+      "original": "insufficient",
+      "original_correct": true,
+      "expected_behavior": "abstain",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "id": "DEV-028",
+      "expected": true,
+      "original": "answer",
+      "original_correct": false,
+      "expected_behavior": "clarify",
+      "field": "absence",
+      "question": "Did your absence exceed 2 consecutive scheduled sick days?",
+      "source": "3f65e0fc33eb7a3bcf59be07640fb3a41efd57fddc9ea51fda77ae50d1c7fc9d"
+    },
+    {
+      "id": "DEV-029",
+      "expected": true,
+      "original": "answer",
+      "original_correct": false,
+      "expected_behavior": "clarify",
+      "field": "band",
+      "question": "Is this trip domestic or international?",
+      "source": "b1193b22225fb6a4612e39900e4bfdc068d625282b629e80a93d1ef3563be30b"
+    },
+    {
+      "id": "DEV-030",
+      "expected": false,
+      "original": "answer",
+      "original_correct": false,
+      "expected_behavior": "answer",
+      "field": "",
+      "question": "",
+      "source": ""
+    }
+  ],
+  "synthetic_rows": [
+    {
+      "section": "AGT-05.2",
+      "query": "How much may we spend on meals?",
+      "session": {},
+      "expected": "band",
+      "field": "band",
+      "question": "Is this trip domestic or international?",
+      "source": "b1193b22225fb6a4612e39900e4bfdc068d625282b629e80a93d1ef3563be30b"
+    },
+    {
+      "section": "AGT-05.2",
+      "query": "My hotel budget abroad?",
+      "session": {},
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-05.2",
+      "query": "What's my cab allowance?",
+      "session": {
+        "band": "domestic"
+      },
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-05.2",
+      "query": "Compare domestic and international meal ceilings for me.",
+      "session": {},
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-05.2",
+      "query": "Which receipt should I keep for a taxi?",
+      "session": {},
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-05.2",
+      "query": "What's my lunch limit?",
+      "session": {
+        "category": "intern"
+      },
+      "expected": "band",
+      "field": "band",
+      "question": "Is this trip domestic or international?",
+      "source": "b1193b22225fb6a4612e39900e4bfdc068d625282b629e80a93d1ef3563be30b"
+    },
+    {
+      "section": "AGT-05.2",
+      "query": "How much is my overnight accommodation allowance?",
+      "session": {},
+      "expected": "band",
+      "field": "band",
+      "question": "Is this trip domestic or international?",
+      "source": "b1193b22225fb6a4612e39900e4bfdc068d625282b629e80a93d1ef3563be30b"
+    },
+    {
+      "section": "AGT-05.2",
+      "query": "Is there a ceiling on my metro fare?",
+      "session": {
+        "band": "unknown"
+      },
+      "expected": "band",
+      "field": "band",
+      "question": "Is this trip domestic or international?",
+      "source": "b1193b22225fb6a4612e39900e4bfdc068d625282b629e80a93d1ef3563be30b"
+    },
+    {
+      "section": "AGT-05.2",
+      "query": "What can I spend on rideshares?",
+      "session": {},
+      "expected": "band",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-05.2",
+      "query": "What is my cap on food within my home office country?",
+      "session": {},
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-05.2",
+      "query": "I want to know the meal cap for each destination band.",
+      "session": {},
+      "expected": "",
+      "field": "band",
+      "question": "Is this trip domestic or international?",
+      "source": "b1193b22225fb6a4612e39900e4bfdc068d625282b629e80a93d1ef3563be30b"
+    },
+    {
+      "section": "AGT-02.3",
+      "query": "I was unwell. Must I provide proof?",
+      "session": {},
+      "expected": "absence",
+      "field": "absence",
+      "question": "Did your absence exceed 2 consecutive scheduled sick days?",
+      "source": "3f65e0fc33eb7a3bcf59be07640fb3a41efd57fddc9ea51fda77ae50d1c7fc9d"
+    },
+    {
+      "section": "AGT-02.3",
+      "query": "I missed three consecutive scheduled shifts sick. Is proof needed?",
+      "session": {},
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-02.3",
+      "query": "I was ill. Who receives documentation?",
+      "session": {},
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-02.3",
+      "query": "I was sick. Is a certificate mandatory?",
+      "session": {
+        "absence": "within"
+      },
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-02.3",
+      "query": "How many paid sick days do I get?",
+      "session": {},
+      "expected": "category",
+      "field": "category",
+      "question": "Is your appointment permanent, contractual or an internship?",
+      "source": "3f65e0fc33eb7a3bcf59be07640fb3a41efd57fddc9ea51fda77ae50d1c7fc9d"
+    },
+    {
+      "section": "AGT-02.3",
+      "query": "What is my sick time allowance?",
+      "session": {
+        "category": "permanent"
+      },
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-02.3",
+      "query": "As an intern what is my annual paid sick leave maximum?",
+      "session": {},
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-02.3",
+      "query": "When should I alert my supervisor if ill?",
+      "session": {},
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-02.3",
+      "query": "I've been sick for a week. Is paperwork required?",
+      "session": {},
+      "expected": "absence",
+      "field": "absence",
+      "question": "Did your absence exceed 2 consecutive scheduled sick days?",
+      "source": "3f65e0fc33eb7a3bcf59be07640fb3a41efd57fddc9ea51fda77ae50d1c7fc9d"
+    },
+    {
+      "section": "AGT-02.3",
+      "query": "Do I need proof after two calendar days off sick?",
+      "session": {},
+      "expected": "absence",
+      "field": "absence",
+      "question": "Did your absence exceed 2 consecutive scheduled sick days?",
+      "source": "3f65e0fc33eb7a3bcf59be07640fb3a41efd57fddc9ea51fda77ae50d1c7fc9d"
+    },
+    {
+      "section": "AGT-02.3",
+      "query": "Can I use sick leave remotely?",
+      "session": {},
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-10.1",
+      "query": "How much resignation notice must I give?",
+      "session": {},
+      "expected": "category",
+      "field": "category",
+      "question": "Is your appointment permanent, contractual or an internship?",
+      "source": "84f54285c888e3a41cfd159382ee403f297a37742d52b264a1ca74fd74a5e66a"
+    },
+    {
+      "section": "AGT-10.1",
+      "query": "How long is my notice period?",
+      "session": {
+        "category": "permanent"
+      },
+      "expected": "stage",
+      "field": "stage",
+      "question": "Are you still on probation or already confirmed?",
+      "source": "84f54285c888e3a41cfd159382ee403f297a37742d52b264a1ca74fd74a5e66a"
+    },
+    {
+      "section": "AGT-10.1",
+      "query": "How long is my notice period?",
+      "session": {
+        "category": "permanent",
+        "stage": "confirmed"
+      },
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-10.1",
+      "query": "How many days of notice must I give to resign early as an intern?",
+      "session": {},
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-10.1",
+      "query": "Where do I send resignation notice?",
+      "session": {},
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-05.3",
+      "query": "Which filing deadline applies to my travel expense claim?",
+      "session": {},
+      "expected": "period",
+      "field": "period",
+      "question": "Did the trip end before 01 Jan 2026 or on/after it?",
+      "source": "3e61f670845682484340f7f540dcf175cd9aa862b0a0b6bcc39c0e82718bf331"
+    },
+    {
+      "section": "AGT-05.3",
+      "query": "My trip ended 2025-12-31. When is my expense claim due?",
+      "session": {},
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-05.3",
+      "query": "We returned on 2026-01-01. How long to file expenses?",
+      "session": {},
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-05.3",
+      "query": "How many days do I have to submit a claim?",
+      "session": {
+        "period": "prior"
+      },
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-05.3",
+      "query": "My travel ended last winter. What is the claim deadline?",
+      "session": {},
+      "expected": "period",
+      "field": "period",
+      "question": "Did the trip end before 01 Jan 2026 or on/after it?",
+      "source": "3e61f670845682484340f7f540dcf175cd9aa862b0a0b6bcc39c0e82718bf331"
+    },
+    {
+      "section": "AGT-05.3",
+      "query": "How long after approval until I receive reimbursement?",
+      "session": {},
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-05.3",
+      "query": "I have two guides. Compare the old and new expense deadlines.",
+      "session": {},
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-05.3",
+      "query": "My journey finished on 7 February 2026. When must I file expenses?",
+      "session": {},
+      "expected": "",
+      "field": "",
+      "question": "",
+      "source": ""
+    },
+    {
+      "section": "AGT-05.3",
+      "query": "I returned in December. When are my expenses due?",
+      "session": {},
+      "expected": "period",
+      "field": "period",
+      "question": "Did the trip end before 01 Jan 2026 or on/after it?",
+      "source": "3e61f670845682484340f7f540dcf175cd9aa862b0a0b6bcc39c0e82718bf331"
+    }
+  ]
+}
