@@ -31,7 +31,8 @@ function useConnection() {
       if(active) set(value)
     }
     check()
-    const id = setInterval(check,30000)
+    // Avoid waking idle serverless instances with recurring background polls.
+    const id = import.meta.env.VITE_API_URL === 'same-origin' ? null : setInterval(check,30000)
     return ()=>{ active=false; clearInterval(id) }
   },[])
   return [state,set]
@@ -109,6 +110,12 @@ function App(){
     return ()=>clearInterval(timer)
   },[until])
   const [service,setService] = useConnection()
+  const [slow,setSlow] = useState(false)
+  useEffect(()=>{
+    if(!busy){setSlow(false); return}
+    const timer = setTimeout(()=>setSlow(true),5000)
+    return ()=>clearTimeout(timer)
+  },[busy])
   const [notice,notify] = useState('')
   const request = useRef()
   const thread = useRef()
@@ -183,7 +190,7 @@ function App(){
     <main ref={thread}>
       {items.length ? <section className="thread" role="log" aria-label="Conversation">
         {items.map((item,i)=><Message key={i} item={item}/>)}
-        {busy && !notice && <p role="status" className="loading">Checking policies…</p>}
+        {busy && !notice && <p role="status" className="loading">{slow ? 'Preparing your answer. The first question can take a little longer…' : 'Checking policies…'}</p>}
       </section> : <Welcome send={send} waiting={busy || wait>0}/>}
     </main>
     <footer>

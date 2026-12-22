@@ -150,8 +150,10 @@ def create_app(settings=None, runtime_factory=Runtime, generator_factory=api_gen
 
     @api.get("/ready", tags=["Operations"])
     def ready() -> Health:
-        """Local retrieval loaded and generation configured. Does not contact Groq."""
-        runtime()
+        """Configuration readiness. Serverless model loading is deferred to chat."""
+        engine = runtime()
+        if getattr(engine, "failed", False):
+            raise Problem(503, "runtime_failed", "Policy search is unavailable.")
         if not settings.enabled():
             raise Problem(503, "generation_disabled", "Generation is not configured for today.")
         return Health(status="ready")

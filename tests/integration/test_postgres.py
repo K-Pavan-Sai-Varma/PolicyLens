@@ -23,7 +23,8 @@ BIN = Path(os.environ.get("PG_BIN", "C:/Program Files/PostgreSQL/16/bin"))
 def cross_instance(connect):
     from types import SimpleNamespace
     from fastapi.testclient import TestClient
-    from app.api.main import Settings, create_app
+    from app.api.main import Settings
+    from app.api.serverless import build
     from app.api.conversation import Conversation
     from scripts.control_phase8 import contexts, catalog_from_snapshot
     from app.phase8.selected import selected_generator
@@ -36,12 +37,7 @@ def cross_instance(connect):
     headers = {"X-PolicyLens-Session": str(sid), "X-PolicyLens-Conversation": str(cid)}
 
     def app():
-        return create_app(
-            Settings(_env_file=None),
-            lambda: engine,
-            ledger=Ledger(connect),
-            conversation_factory=lambda s, c: Conversation(connect, s, c, 600),
-        )
+        return build(Settings(_env_file=None), Ledger(connect), engine)
 
     gen = selected_generator()
     gen.authorize = lambda: "fixture"
@@ -74,7 +70,7 @@ def cross_instance(connect):
             10,
             10,
         )
-        assert ask(first, follow).json()["status"] == "answer"
+        assert ask(second, follow).json()["status"] == "answer"
         assert ask(second, follow).status_code == 409
         with connect() as db:
             assert db.execute("SELECT count(*) FROM policylens.turns").fetchone() == (

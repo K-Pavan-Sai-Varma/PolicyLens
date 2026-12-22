@@ -47,6 +47,7 @@ export function errorMessage(status, code) {
   if (status === 429) return 'Too many requests. Please try again shortly.'
   if (code === 'generation_disabled') return 'PolicyLens can’t provide answers right now. Please try again later.'
   if (code === 'generation_unavailable') return 'PolicyLens is temporarily unavailable. Please try again later.'
+  if (code === 'runtime_failed' || code === 'accounting_unavailable') return 'PolicyLens is temporarily unavailable. Please try again later.'
   if (code === 'not_ready') return 'PolicyLens is still starting. Please try again shortly.'
   if (status === 503) return 'PolicyLens is temporarily unavailable. Please try again later.'
   return 'The request failed. Please try again later.'
