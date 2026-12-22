@@ -1,7 +1,7 @@
 # PolicyLens
 **Your Policies. Clear Answers. Verified Sources.**
 
-A local FastAPI policy assistant for fictional Asteron Global Technologies. [Start the backend and explore Swagger](API.md). Generation is disabled by default. Held-out overall correctness was 10/20 (50%). Verify guidance against the original PDFs.
+A local [React chat interface](frontend/README.md) and FastAPI policy assistant for fictional Asteron Global Technologies. [Start the backend and explore Swagger](API.md). Generation is disabled by default. Held-out overall correctness was 10/20 (50%). Verify guidance against the original PDFs.
 
 ## Windows PowerShell
 
@@ -157,7 +157,7 @@ The [completed Phase 8 control](experiments/results/phase8/generation.json) uses
 
 ### Selected portfolio flow
 
-[Phase 8 integration](app/phase8/flow.py) uses the control prompt and existing clarification router. To inspect the behavior offline in PowerShell, activate with `. .\.venv\Scripts\Activate.ps1` and run `python -B -m unittest tests.unit.test_demo_flow`. This uses recorded and mocked responses. See [results and limitations](ENGINEERING_JOURNEY.md#passing-a-clarification-back-to-generation). The web application and public demo remain planned.
+[Phase 8 integration](app/phase8/flow.py) uses the control prompt and existing clarification router. To inspect the behavior offline in PowerShell, activate with `. .\.venv\Scripts\Activate.ps1` and run `python -B -m unittest tests.unit.test_demo_flow`. This uses recorded and mocked responses. See [results and limitations](ENGINEERING_JOURNEY.md#passing-a-clarification-back-to-generation). The React client is available locally. Public deployment remains planned.
 
 [Selected 120B development comparison](experiments/results/phase8/model-120b.svg) · [Selection and limitations](ENGINEERING_JOURNEY.md#choosing-a-model-with-identical-requests). The portfolio flow now takes the session-local generator from [selected_generator](app/phase8/selected.py). This keeps the original prompt and adds no local generative model. See the integrated results below.
 

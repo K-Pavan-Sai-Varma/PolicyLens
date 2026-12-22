@@ -39,6 +39,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 8 | [Choosing a model with identical requests](#choosing-a-model-with-identical-requests) | Partially resolved |
 | 9 | [Complete evidence with incomplete final decisions](#complete-evidence-with-incomplete-final-decisions) | Unresolved |
 | 10 | [Serving the frozen pipeline safely](#serving-the-frozen-pipeline-safely) | Resolved locally |
+| 11 | [One-use follow-ups in the browser](#one-use-follow-ups-in-the-browser) | Resolved locally |
 
 **Resolved** means verified within the stated scope. **Partially resolved** means a safeguard works but an issue remains. **Unresolved** means the cause, remedy or effectiveness is still open. **Rejected approach** records a tested alternative that did not meet the selection criterion.
 
@@ -62,6 +63,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 9 preparation | [Evaluation boundary](#phase-9-evaluation-boundary) | Historical preparation checkpoint |
 | 9 final | 10/20 (50%) correct outcomes | Integrated held-out pass |
 | 10 FastAPI | 30/30 (100%) development rankings matched | Mocked generation only |
+| 11 React | 4/4 (100%) client unit checks and Chrome scenarios passed | Disabled local generation, no rescoring |
 
 ### Cumulative generation results
 
@@ -1764,3 +1766,47 @@ I evaluated twenty reserved questions once after freezing the system. All eighte
 I reused the existing CPU search and compared each response's four retrieved chunks with thirty frozen development rankings. All matched, including source metadata. I tested the HTTP layer with a mocked provider so I could exercise invalid citations, outages and clarification replies without using quota. A separate local server check verified the PDF and documentation routes. These checks establish that the adapter preserves retrieval and handles common errors. They do not establish stronger HR advice or multi-worker reliability.
 
 **15. Implementation and evidence** [Contract](API.md) · [Runtime](app/api/runtime.py) · [Ranking check](tests/integration/test_api_runtime.py) · [HTTP tests](tests/integration/test_http.py)
+
+## One-use follow-ups in the browser
+
+**1. Phase and challenge** Phase 11 · Resolved locally. Keep replies scoped to a pending clarification.
+
+**2. Problem** A new conversation can begin before the previous HTTP request finishes.
+
+**3. Initial approach** Inspect the FastAPI request union and exercise the clarification path.
+
+**4. Observed limitation** A valid reply can end in a service error. The local run returned 200 for the question and 503 after selecting domestic.
+
+**5. Verified cause** The API consumes a token before generation, which was intentionally disabled. The 503 was expected. No stale reply incident was observed.
+
+**6. Alternatives considered** Replaying a failed reply risks reusing a spent token. Sending full history exceeds the contract.
+
+**7. Solution** Send the newest token once, clear pending state on submission and discard late results after reset. Use separate source buttons for validated PDF metadata.
+
+**8. Rationale** The browser needs only temporary state and leaves policy decisions to the server.
+
+**9. Comparison**
+
+| Role | Measure | Phase 10 | Phase 11 |
+|---|---|---|---|
+| Primary | Follow-up handling | HTTP contract | Nested mock and local choice verified |
+| Primary | Historical complete evidence | 18/18 (100%) | No retest |
+| Preserved | Historical strict answers | 8/17 (47.06%) | No retest |
+| Preserved | Historical abstention | 2/2 (100%) | No retest |
+| Trade-off | Session recovery | Single-use | Ask again after failure |
+
+**10. Change** Four additional client unit checks. No comparable prior UI score or measured change in generation.
+
+**11. Validation** 4/4 (100%) client and 105/105 (100%) Python checks passed. Chrome exercised 320, 390 and 1440 pixel widths, mocked statuses, Markdown, blocked links, source selection, errors and cancellation. Both local PDF routes returned PDF data. The first build referenced an unavailable font subpath. Importing the installed package entry restored the build. Startup emitted a tokenizer length warning (272 versus 256). This check did not establish truncation.
+
+**12. Limitations** Chrome only. Page navigation depends on the viewer. Browser cancellation cannot guarantee server cancellation. No live inference.
+
+**13. Lesson** Treat session consumption and generation success as separate events.
+
+**14. Interview question and answer**
+
+*How did you test conversational behavior without spending inference quota?*
+
+I inspected the API contract and found that each clarification token works once, including when generation subsequently fails. I kept the latest token in memory, cleared it on submission and associated each response with its active request. Browser fixtures verified nested replies and reset during a delayed response. A local server then returned a real clarification and the expected disabled-generation error. Both PDF routes worked. These checks establish client behavior while answer quality remains limited by the earlier evaluation.
+
+**15. Evidence** [React](frontend/src/main.jsx) · [Adapter](frontend/src/api.js) · [Browser checks](frontend/tests/browser.js) · [HTTP contract](API.md)

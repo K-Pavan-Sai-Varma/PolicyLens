@@ -41,3 +41,7 @@
 25. Close EX-009 after the single approved pass. Retain the selected settings. No rerun or adaptation to protected questions. Preserve private review records locally and use only aggregate metrics and generalized limitations for portfolio reporting.
 
 26. Use one FastAPI process, pinned incremental web dependencies, cached CPU search, memory-only clarification tokens and canonical PDF bytes. Require a separate live opt-in and retain the shared generation ledger. No identity service or new retrieval implementation.
+
+## Phase 11 · Browser integration
+
+Use a separate locked Vite project, React state in memory and the existing FastAPI contract. Keep all inference and document authorization on the backend. Use locally served Inter, Markdown with GFM and installed Chrome for browser checks. See [integration guide](frontend/README.md).
