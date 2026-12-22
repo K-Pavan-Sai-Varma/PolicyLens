@@ -61,7 +61,7 @@ def error(request, status, code, message):
     return JSONResponse(data.model_dump(), status_code=status)
 
 
-def create_app(settings=None, runtime_factory=Runtime, generator_factory=api_generator, *, ledger=None):
+def create_app(settings=None, runtime_factory=Runtime, generator_factory=api_generator, *, ledger=None, conversation_factory=None):
     settings = settings or Settings()
     sessions = Sessions(ttl=settings.policylens_session_seconds)
     chat_limit = RateLimit(settings.policylens_chat_rpm)
@@ -110,7 +110,7 @@ def create_app(settings=None, runtime_factory=Runtime, generator_factory=api_gen
 
     api.add_middleware(CORSMiddleware,
                        allow_origins=[str(x).rstrip("/") for x in settings.policylens_origins],
-                       allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-PolicyLens-Session"],
+                       allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-PolicyLens-Session", "X-PolicyLens-Conversation"],
                        expose_headers=["Retry-After", "X-Request-ID", "Content-Disposition"])
 
     @api.exception_handler(Limited)
@@ -164,9 +164,23 @@ def create_app(settings=None, runtime_factory=Runtime, generator_factory=api_gen
         if not busy.acquire(blocking=False):
             raise Limited(1)
         try:
+            conversation = None
+            if ledger is not None:
+                try:
+                    session = UUID(request.headers.get("x-policylens-session", ""))
+                    if conversation_factory is not None:
+                        chat_id = UUID(request.headers.get("x-policylens-conversation", ""))
+                        if session.version != 4 or chat_id.version != 4:
+                            raise ValueError
+                        conversation = conversation_factory(session, chat_id)
+                except ValueError:
+                    if conversation_factory is not None:
+                        raise Problem(422, "session_required", "Please start a new chat.") from None
+                    session = UUID(int=0)
             selections = {}
+            message = body.reply if isinstance(body, FollowUp) else body.question
             if isinstance(body, FollowUp):
-                pending = sessions.take(body.session_id)
+                pending = (conversation or sessions).take(body.session_id)
                 if not pending:
                     raise Problem(409, "session_expired", "Please submit the original question again.")
                 question, selections = pending.question, pending.selections.copy()
@@ -187,10 +201,6 @@ def create_app(settings=None, runtime_factory=Runtime, generator_factory=api_gen
             if ledger is None:
                 generator = generator_factory()
             else:
-                try:
-                    session = UUID(request.headers.get("x-policylens-session", ""))
-                except ValueError:
-                    session = UUID(int=0)
                 generator = api_generator(ledger=ledger, session=session)
             enabled = settings.enabled()
             if not enabled:
@@ -199,7 +209,10 @@ def create_app(settings=None, runtime_factory=Runtime, generator_factory=api_gen
                 result = answer(question, hits, engine.catalog, generator, session=selections)
             except Limited:
                 if isinstance(body, FollowUp):
-                    sessions.put(pending, body.session_id)
+                    if conversation:
+                        conversation.restore(pending, body.session_id)
+                    else:
+                        sessions.put(pending, body.session_id)
                 raise
             request.state.outcome = status = result["status"]
             if status == "unavailable":
@@ -208,10 +221,15 @@ def create_app(settings=None, runtime_factory=Runtime, generator_factory=api_gen
                 raise Problem(503, "generation_unavailable", "No policy conclusion. Try again later.")
             response = ChatResponse(status=status, answer=result["answer"],
                                     citations=[Citation.from_source(c) for c in result["citations"]])
+            next_turn = None
             if status == "clarify":
                 field = result.get("field")
-                response.session_id = sessions.put(Pending(question, field, selections))
+                next_turn = Pending(question, field, selections)
                 response.choices = list(CHOICES[field]) if field else []
+            if conversation:
+                response.session_id = conversation.save(message, response, next_turn)
+            elif next_turn:
+                response.session_id = sessions.put(next_turn)
             return response
         finally:
             busy.release()

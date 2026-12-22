@@ -68,13 +68,18 @@ export async function connection(signal) {
 
 // Ephemeral abuse-control bucket, independent of clarification tokens.
 const session = crypto.randomUUID()
+let conversation = crypto.randomUUID()
+export function newConversation(){
+  conversation = crypto.randomUUID()
+}
 
 export async function chat(input, follow, signal) {
   const body = follow ? { session_id: follow.id, reply: input } : { question: input }
   let response
   try {
     response = await fetch(origin + '/api/chat', { ...options, method: 'POST', signal,
-      headers: { 'Content-Type': 'application/json', 'X-PolicyLens-Session': session }, body: JSON.stringify(body) })
+      headers: { 'Content-Type': 'application/json', 'X-PolicyLens-Session': session,
+        'X-PolicyLens-Conversation': conversation }, body: JSON.stringify(body) })
   } catch {
     return { error: signal.reason?.name === 'TimeoutError' ? 'The request timed out. Please try later.'
       : 'Cannot reach PolicyLens. Check your connection and try again.' }

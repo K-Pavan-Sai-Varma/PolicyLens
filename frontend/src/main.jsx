@@ -3,7 +3,7 @@ import {createRoot} from 'react-dom/client'
 import Markdown from 'react-markdown'
 import gfm from 'remark-gfm'
 import '@fontsource-variable/inter'
-import {chat, connection, sourceLinks} from './api'
+import {chat, connection, newConversation, sourceLinks} from './api'
 import './style.css'
 
 const paths = {
@@ -123,6 +123,7 @@ function App(){
     thread.current.scrollTop = thread.current.scrollHeight
   },[items])
   function reset(){
+    newConversation()
     request.current?.abort()
     request.current=null
     notify(''); update([]); pending(null); edit(''); loading(false)

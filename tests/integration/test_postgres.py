@@ -20,6 +20,84 @@ from app.api.quota import Limited
 BIN = Path(os.environ.get("PG_BIN", "C:/Program Files/PostgreSQL/16/bin"))
 
 
+def cross_instance(connect):
+    from types import SimpleNamespace
+    from fastapi.testclient import TestClient
+    from app.api.main import Settings, create_app
+    from app.api.conversation import Conversation
+    from scripts.control_phase8 import contexts, catalog_from_snapshot
+    from app.phase8.selected import selected_generator
+
+    hits = next(
+        h for _, h in contexts() if h[0]["metadata"]["section_id"] == "AGT-05.2"
+    )
+    engine = SimpleNamespace(catalog=catalog_from_snapshot(), search=lambda q: hits)
+    sid, cid = uuid4(), uuid4()
+    headers = {"X-PolicyLens-Session": str(sid), "X-PolicyLens-Conversation": str(cid)}
+
+    def app():
+        return create_app(
+            Settings(_env_file=None),
+            lambda: engine,
+            ledger=Ledger(connect),
+            conversation_factory=lambda s, c: Conversation(connect, s, c, 600),
+        )
+
+    gen = selected_generator()
+    gen.authorize = lambda: "fixture"
+
+    def blocked(*args):
+        raise Limited(2)
+
+    gen.request = blocked
+    with (
+        patch("app.api.main.api_generator", return_value=gen),
+        patch.object(Settings, "enabled", return_value=True),
+        TestClient(app()) as first,
+        TestClient(app()) as second,
+    ):
+
+        def ask(client, body, h=headers):
+            return client.post("/api/chat", json=body, headers=h)
+
+        question = {"question": "What is my hotel limit?"}
+        assert ask(first, question, {}).status_code == 422
+        token = ask(first, question).json()["session_id"]
+        follow = {"session_id": token, "reply": "domestic"}
+        for name in headers:
+            assert (
+                ask(second, follow, {**headers, name: str(uuid4())}).status_code == 409
+            )
+        assert ask(second, follow).status_code == 429
+        gen.request = lambda *args: (
+            {"status": "answer", "answer": "Fixture", "citations": [1]},
+            10,
+            10,
+        )
+        assert ask(first, follow).json()["status"] == "answer"
+        assert ask(second, follow).status_code == 409
+        with connect() as db:
+            assert db.execute("SELECT count(*) FROM policylens.turns").fetchone() == (
+                2,
+            )
+        token = ask(first, question).json()["session_id"]
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            turns = list(
+                pool.map(
+                    lambda _: Conversation(connect, sid, cid, 600).take(token), range(2)
+                )
+            )
+        assert sum(x is not None for x in turns) == 1
+        token = ask(first, question).json()["session_id"]
+        with connect("owner") as db:
+            db.execute(
+                "UPDATE policylens.pending SET expires=clock_timestamp()-interval '1 second'"
+            )
+        assert (
+            ask(second, {"session_id": token, "reply": "domestic"}).status_code == 409
+        )
+
+
 class Database(unittest.TestCase):
     def test_refuse_unrelated_database(self):
         with (
@@ -104,6 +182,9 @@ class Database(unittest.TestCase):
                 self.assertRaises(psycopg.errors.UndefinedTable, ledger.ready)
                 with connect("owner") as db:
                     db.execute(Path("deploy/schema.sql").read_text())
+                with connect("owner") as db:
+                    db.execute(Path("deploy/sessions.sql").read_text())
+                cross_instance(connect)
                 session = uuid4()
                 day = datetime.now(timezone.utc).date().isoformat()
 
