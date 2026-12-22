@@ -27,6 +27,7 @@ try {
       .every(el=>el.scrollWidth<=el.clientWidth+1)))
   }
   let local=false, reply, payload
+  let readiness='starting', posts=0
   await page.route('**/*',async route=>{
     const request=route.request()
     const url=new URL(request.url())
@@ -34,15 +35,32 @@ try {
     if(url.origin!==api) return route.abort()
     if(local) return route.continue()
     const json = (data,status=200)=>route.fulfill({status,json:data,headers:{'Access-Control-Allow-Origin':web,'Access-Control-Expose-Headers':'Retry-After','Retry-After':'2'}})
-    if(url.pathname==='/health') return json({status:'ok'})
-    if(url.pathname==='/ready') return json({status:'ready'})
+    if(url.pathname==='/health') return readiness==='offline'?route.abort():json({status:'ok'})
+    if(url.pathname==='/ready') return readiness==='starting'?json({code:'not_ready'},503):json({status:'ready'})
+    posts++
     payload=request.postDataJSON()
     if(reply==='network') return route.abort()
     if(reply==='slow') await new Promise(resolve=>setTimeout(resolve,650))
     return json(reply.body || {},reply.status)
   })
   await page.goto(web)
-  await see('API ready')
+  await page.locator('h1').waitFor()
+  assert.equal(await page.locator('header [role=status]').count(),0)
+  await ask('startup draft')
+  await see('Connecting to PolicyLens…')
+  await see(/still starting/)
+  assert.equal(await box.inputValue(),'startup draft')
+  readiness='offline'
+  await box.press('Enter')
+  await see(/Cannot reach/)
+  assert.equal(posts,0)
+  readiness='ready'
+  reply={body:{status:'insufficient',answer:'Test recovery',citations:[]}}
+  await box.press('Enter')
+  await see('Test recovery')
+  assert.equal(posts,1)
+  assert.equal(await page.getByText(/API ready|API offline|still starting|Cannot reach/i).count(),0)
+  await click('New chat')
   for(const [w,h] of [[320,640],[390,844],[1440,900]]){
     await fit(w,h)
     if(process.env.CAPTURE) await page.screenshot({path:'../.cache/web'+w+'.png'})
@@ -85,8 +103,8 @@ try {
     await see('Test '+status)
     assert.deepEqual(payload,{question:'test'})
   }
-  for(const [status,code,match] of [[503,'generation_unavailable',/quota may/],
-    [503,'quota_exhausted',/quota is/],[409,'session_expired',/expired/],[0,'',/Cannot reach/]]){
+  for(const [status,code,match] of [[503,'generation_unavailable',/temporarily unavailable/],
+    [503,'quota_exhausted',/answer limit/],[409,'session_expired',/expired/],[0,'',/Cannot reach/]]){
     reply=status?{status,body:{code}}:'network'
     await ask('test')
     await see(match)
@@ -117,10 +135,10 @@ try {
     }
     local=true
     await page.reload()
-    await see('Connected · Generation off')
+    await page.locator('h1').waitFor()
     await click(/Travel & expenses/)
     await click(/^domestic$/i)
-    await see(/Answer generation is disabled/)
+    await see(/provide answers right now/)
     for(const path of [citation(2).url,citation(2).download_url]){
       const result=await page.request.get(api+path)
       assert.equal((await result.body()).subarray(0,4).toString(),'%PDF')

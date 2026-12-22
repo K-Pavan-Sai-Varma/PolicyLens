@@ -61,3 +61,5 @@ The owner confirmed Free without overages and 49 requests using 68,951 tokens ac
 ## Local demonstration update
 
 [Quota-aware chat](API.md#chat-quota-behavior) verified offline. Both API launchers now use rolling reservations. No evaluation change. Phase 12 still requires explicit approval.
+
+The [React client](frontend/README.md) checks availability silently and shows connection help only when needed. Phase 12 remains pending.

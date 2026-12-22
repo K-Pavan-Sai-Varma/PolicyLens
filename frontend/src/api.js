@@ -37,11 +37,12 @@ export function parseReply(data) {
 export function errorMessage(status, code) {
   if (status === 409) return 'This follow-up expired. Please ask your original question again.'
   if (status === 422 || status === 413) return 'Check your input and try a shorter question.'
-  if (code === 'quota_exhausted') return 'The generation quota is exhausted. Please try later.'
+  if (code === 'quota_exhausted') return 'The answer limit has been reached. Please try again later.'
   if (status === 429) return 'Too many requests. Please try again shortly.'
-  if (code === 'generation_disabled') return 'Answer generation is disabled. PolicyLens can still ask local clarification questions.'
-  if (code === 'generation_unavailable') return 'Generation is unavailable. The service may be offline or its quota may be exhausted.'
-  if (status === 503) return 'The policy service is not ready. Please try again later.'
+  if (code === 'generation_disabled') return 'PolicyLens can’t provide answers right now. Please try again later.'
+  if (code === 'generation_unavailable') return 'PolicyLens is temporarily unavailable. Please try again later.'
+  if (code === 'not_ready') return 'PolicyLens is still starting. Please try again shortly.'
+  if (status === 503) return 'PolicyLens is temporarily unavailable. Please try again later.'
   return 'The request failed. Please try again later.'
 }
 
@@ -54,7 +55,8 @@ export async function connection(signal) {
     const ready = await fetch(origin + '/ready', { ...options, signal })
     const body = await ready.json()
     if (ready.ok && body.status === 'ready') return 'ready'
-    return body.code === 'generation_disabled' ? 'disabled' : 'starting'
+    if (body.code === 'generation_disabled') return 'disabled'
+    return body.code === 'not_ready' ? 'starting' : 'offline'
   } catch { return 'offline' }
 }
 
@@ -66,7 +68,7 @@ export async function chat(input, follow, signal) {
       headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
   } catch {
     return { error: signal.reason?.name === 'TimeoutError' ? 'The request timed out. Please try later.'
-      : 'Cannot reach PolicyLens. Check your connection and the API address.' }
+      : 'Cannot reach PolicyLens. Check your connection and try again.' }
   }
   const data = await response.json().catch(() => null)
   if (response.status === 429 && data?.code !== 'quota_exhausted') {

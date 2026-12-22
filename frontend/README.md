@@ -18,13 +18,13 @@ npm.cmd ci --ignore-scripts
 npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open [PolicyLens](http://127.0.0.1:5173). Select Travel & expenses and choose domestic. A clarification followed by a disabled-generation notice is expected. The UI has no sample-answer fallback. No inference key is required. Avoid personal information. Enter sends and Shift+Enter inserts a line break.
+Open [PolicyLens](http://127.0.0.1:5173). Select Travel & expenses and choose domestic. A clarification followed by a message that answers are unavailable is expected. The UI has no sample-answer fallback. No inference key is required. Avoid personal information. Enter sends and Shift+Enter inserts a line break.
 
 To change the backend origin copy [.env.example](.env.example) to `.env.local` here and set only the public VITE_API_URL origin. Restart Vite or rebuild. All VITE_ values are public. Keep credentials outside this directory. Match the frontend origin in the backend allowlist, including scheme and port.
 
 ## Architecture and limitations
 
-[React components](src/main.jsx) render suggestions, messages, a native source dialog and a composer. [CSS](src/style.css) adapts the layout. [HTTP adapter](src/api.js) checks liveness and readiness every 30 seconds. Ready reflects configuration. Provider availability and remaining quota are unknown. An unavailable provider and exhausted quota can share a 503 response.
+[React components](src/main.jsx) render suggestions, messages, a native source dialog and a composer. [CSS](src/style.css) adapts the layout. [HTTP adapter](src/api.js) checks liveness and readiness every 30 seconds. These checks run silently. When a question arrives during startup or a connection problem, the client makes up to three read-only checks before sending. If it cannot connect, the draft or pending choice stays available. Chat submissions are never automatically replayed. A successful readiness check does not establish provider availability or remaining quota. An unavailable provider and exhausted quota can share a 503 response.
 
 Only the current question or one-use reply goes to FastAPI. Pending choices replace the composer. New chat cancels the browser request and clears memory. Server work may continue. Reload loses history. Requests time out after 90 seconds with no automatic retry. Restart the original question after expiration or a non-recoverable follow-up failure.
 

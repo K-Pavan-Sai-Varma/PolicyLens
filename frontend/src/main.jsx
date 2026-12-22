@@ -22,7 +22,7 @@ function Icon({name}) {
 function Brand() {
   return <strong className="brand"><img src="/mark.svg" alt=""/>PolicyLens</strong>
 }
-function Status() {
+function useConnection() {
   const [state,set] = useState('checking')
   useEffect(()=>{
     let active = true
@@ -34,10 +34,7 @@ function Status() {
     const id = setInterval(check,30000)
     return ()=>{ active=false; clearInterval(id) }
   },[])
-  return <span role="status" className={'connection '+state}>{{
-    checking:'Checking API',ready:'API ready',disabled:'Connected · Generation off',
-    starting:'API not ready',offline:'API offline'
-  }[state]}</span>
+  return [state,set]
 }
 
 const suggestions = [
@@ -111,10 +108,16 @@ function App(){
     },250)
     return ()=>clearInterval(timer)
   },[until])
+  const [service,setService] = useConnection()
+  const [notice,notify] = useState('')
   const request = useRef()
   const thread = useRef()
   const input = useRef()
   const choices = follow?.choices.length > 0
+
+  useEffect(()=>{
+    if(!busy && (service==='ready' || service==='disabled')) notify('')
+  },[service,busy])
 
   useEffect(()=>{
     thread.current.scrollTop = thread.current.scrollHeight
@@ -122,18 +125,43 @@ function App(){
   function reset(){
     request.current?.abort()
     request.current=null
-    update([]); pending(null); edit(''); loading(false)
+    notify(''); update([]); pending(null); edit(''); loading(false)
     requestAnimationFrame(()=>input.current?.focus())
   }
   async function send(value){
     if(!value.trim() || request.current || wait) return
     const controller = new AbortController()
     request.current=controller
+    notify('')
+    // Only repeat read-only checks during startup. Never replay a chat POST.
+    if(service==='checking' || service==='starting' || service==='offline'){
+      loading(true)
+      notify('Connecting to PolicyLens…')
+      let state
+      for(let i=0; i<3; i++){
+        if(i) await new Promise(resolve=>setTimeout(resolve,1000))
+        if(controller.signal.aborted) return
+        state = await connection(AbortSignal.any([controller.signal,AbortSignal.timeout(4000)]))
+        if(controller.signal.aborted) return
+        if(state==='ready' || state==='disabled') break
+      }
+      setService(state)
+      if(state==='offline' || state==='starting'){
+        request.current=null
+        loading(false)
+        if(!choices) edit(value)
+        notify(state==='starting' ? 'PolicyLens is still starting. Please try again shortly.'
+          : 'Cannot reach PolicyLens. Check your connection and try again.')
+        return
+      }
+      notify('')
+    }
     loading(true); edit(''); pending(null)
     update(list=>[...list,{user:value.trim()}])
     const result = await chat(value.trim(),follow,AbortSignal.any([controller.signal,AbortSignal.timeout(90000)]))
     if(request.current!==controller) return
     request.current=null
+    if(result.error) setService('checking')
     if(result.wait){
       const start = Date.now()
       tick(start)
@@ -148,22 +176,23 @@ function App(){
     pending(result.follow); loading(false)
   }
   return <>
-    <header><Brand/><span className="subtitle">HR Policy Assistant</span><Status/>
+    <header><Brand/><span className="subtitle">HR Policy Assistant</span>
       <button onClick={reset}><Icon name="new"/>New chat</button>
     </header>
     <main ref={thread}>
       {items.length ? <section className="thread" role="log" aria-label="Conversation">
         {items.map((item,i)=><Message key={i} item={item}/>)}
-        {busy && <p role="status" className="loading">Checking policies…</p>}
-      </section> : <Welcome send={send} waiting={wait>0}/>}
+        {busy && !notice && <p role="status" className="loading">Checking policies…</p>}
+      </section> : <Welcome send={send} waiting={busy || wait>0}/>}
     </main>
     <footer>
+      {notice && <div role="status" className="delay">{notice}</div>}
       {wait>0 && <div role="status" className="delay">
         Too many requests. Try again in {wait} {wait===1?'second':'seconds'}.
       </div>}
       {follow && <div className="row">{follow.choices.map(choice=>
-        <button disabled={wait>0} key={choice} onClick={()=>send(choice)}>{choice.replaceAll('_',' ')}</button>)}
-        <button onClick={()=>pending(null)}>Cancel follow-up</button></div>}
+        <button disabled={busy || wait>0} key={choice} onClick={()=>send(choice)}>{choice.replaceAll('_',' ')}</button>)}
+        <button disabled={busy} onClick={()=>{pending(null); notify('')}}>Cancel follow-up</button></div>}
       {!choices && <form onSubmit={e=>{e.preventDefault(); send(draft)}}>
         <textarea ref={input} disabled={busy} rows="1" aria-label="Message" maxLength={follow?300:1000}
           placeholder={follow?'Reply to the clarification…':'Ask a question about HR policies…'}

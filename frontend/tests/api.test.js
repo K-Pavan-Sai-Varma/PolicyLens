@@ -26,7 +26,9 @@ test('fail closed on malformed responses', () => {
 
 test('explain service limits without claiming a specific outage cause', () => {
   assert.match(errorMessage(429),/Too many/)
-  assert.match(errorMessage(503,'generation_unavailable'),/may be/)
-  assert.match(errorMessage(503,'quota_exhausted'),/quota is exhausted/)
+  assert.match(errorMessage(503,'generation_unavailable'),/temporarily unavailable/)
+  assert.match(errorMessage(503,'quota_exhausted'),/answer limit/)
+  assert.match(errorMessage(503,'not_ready'),/still starting/)
+  assert.match(errorMessage(503),/temporarily unavailable/)
   assert.match(errorMessage(409),/expired/)
 })
