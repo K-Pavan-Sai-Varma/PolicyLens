@@ -225,9 +225,18 @@ class Database(unittest.TestCase):
                 ledger = Ledger(connect)
                 self.assertRaises(Limited, ledger.reserve, 5000, 30, uuid4(), day)
                 self.assertRaises(Limited, ledger.reserve, 100, 2, uuid4(), day)
+                demo = Ledger(connect, preview_demo=True)
+                with self.assertRaises(Limited) as blocked:
+                    demo.reserve(6901, 30, uuid4(), day)
+                self.assertEqual(blocked.exception.code, "quota_tokens")
                 for i in range(3):
                     ledger.reserve(100, 30, session, day)
                 self.assertRaises(Limited, ledger.reserve, 100, 30, session, day)
+                # Five existing calls exhaust the one-time Preview cap.
+                demo = Ledger(connect, preview_demo=True)
+                with self.assertRaises(Limited) as blocked:
+                    demo.reserve(100, 30, uuid4(), day)
+                self.assertEqual(blocked.exception.code, "quota_demo")
                 slot = ledger.reserve(100, 30, uuid4(), day)
                 ledger.settle(slot, wait=90)
                 self.assertRaises(Limited, ledger.reserve, 100, 30, uuid4(), day)
@@ -236,6 +245,9 @@ class Database(unittest.TestCase):
                     db.execute(
                         "UPDATE policylens.usage SET stamp=clock_timestamp()-interval '1 day',retry_until=NULL"
                     )
+                with self.assertRaises(Limited) as blocked:
+                    Ledger(connect, preview_demo=True).reserve(100, 30, uuid4(), day)
+                self.assertEqual(blocked.exception.code, "quota_demo")
                 self.assertEqual(ledger.reserve(100, 1, uuid4(), day), 7)
                 with connect("owner") as db:
                     db.execute("DELETE FROM policylens.usage WHERE id=1")

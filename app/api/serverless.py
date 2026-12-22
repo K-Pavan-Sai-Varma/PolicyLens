@@ -53,7 +53,7 @@ class Instance:
 
 def build(settings=None, ledger=None, instance=None):
     settings = settings or Settings(_env_file=None)
-    ledger = ledger or Ledger()
+    ledger = ledger or Ledger(preview_demo=os.getenv("VERCEL_ENV") == "preview")
     instance = instance or Instance()
     if settings.policylens_live:
         if not settings.enabled():

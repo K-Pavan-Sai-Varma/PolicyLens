@@ -72,8 +72,9 @@ def check_window(rows, now, bound):
 
 
 class Ledger:
-    def __init__(self, connect=neon_connection):
+    def __init__(self, connect=neon_connection, *, preview_demo=False):
         self.connect = connect
+        self.preview_demo = preview_demo
 
     @staticmethod
     def state(db):
@@ -113,6 +114,16 @@ class Ledger:
         # One short serialized transaction. Release the lock before the network call.
         with self.connect() as db:
             slot = self.state(db) + 1
+            # The first protected demonstration spans restarts and UTC rollovers.
+            # Count reservations and settled usage under the existing guard lock.
+            if self.preview_demo:
+                if slot > 5:
+                    raise Limited(code="quota_demo")
+                used = db.execute(
+                    "SELECT COALESCE(sum(tokens), 0) FROM policylens.usage"
+                ).fetchone()[0]
+                if used + bound > 10_000:
+                    raise Limited(code="quota_tokens")
             now = (
                 db.execute("SELECT clock_timestamp()")
                 .fetchone()[0]
