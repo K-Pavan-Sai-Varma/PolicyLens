@@ -1,3 +1,4 @@
 *.pdf binary
 data/evaluation/**/*.json text eol=lf
 requirements-baseline.lock text eol=crlf
+experiments/results/phase7/run.json text eol=crlf

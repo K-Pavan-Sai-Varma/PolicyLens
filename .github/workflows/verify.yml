@@ -1,0 +1,87 @@
+name: PolicyLens private checks and delivery
+on:
+  workflow_dispatch:
+    inputs:
+      free_capacity:
+        type: boolean
+        description: Confirm included Linux minutes and storage with paid overages blocked
+        required: true
+        default: false
+      release:
+        type: boolean
+        description: Build and smoke test a private release candidate after checks
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: policylens-private
+  cancel-in-progress: false
+env:
+  POLICYLENS_LIVE: "false"
+  HF_HUB_OFFLINE: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  checks:
+    if: inputs.free_capacity && github.ref == 'refs/heads/main' && github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Install minimal test dependencies
+        run: |
+          python -m venv .venv
+          . .venv/bin/activate
+          python -m pip install --require-hashes --only-binary=:all: -r deploy/ci.lock -r deploy/tools.lock
+          python -m pip check
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+          echo "PG_BIN=$(pg_config --bindir)" >> "$GITHUB_ENV"
+      - name: Check code and release allowlist
+        run: |
+          files="app/api/postgres.py app/api/hosted.py tests/unit/test_hosted.py tests/integration/test_postgres.py deploy"
+          python -m ruff check $files
+          python -m ruff format --check $files
+          python -m deploy.package
+      - name: Offline application, policy, security and database tests
+        run: |
+          python -m scripts.check_extraction
+          python -m unittest tests.unit.test_layout tests.unit.test_api_state tests.unit.test_baseline tests.unit.test_boundary tests.unit.test_manual_demo tests.unit.test_hosted tests.integration.test_http tests.integration.test_postgres
+      - name: React tests and mocked browser
+        working-directory: frontend
+        run: |
+          npm ci --ignore-scripts --no-fund --no-audit
+          npm test
+          npm run build
+          CHROME_PATH="$(command -v google-chrome)" npm run test:browser
+  deliver:
+    needs: checks
+    if: inputs.release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build from approved sources and test offline
+        run: |
+          context=$(python3 -m deploy.package)
+          cd "$context"
+          sha256sum -c SHA256SUMS
+          docker build --file deploy/Dockerfile -t policylens:check .
+          docker run --name offline-check --network none policylens:check python -m deploy.smoke
+          docker start -a offline-check
+          test "$(docker inspect -f '{{.State.ExitCode}}' offline-check)" = 0
+          tar -czf "$GITHUB_WORKSPACE/policylens.tar.gz" .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: private-source-${{ github.sha }}
+          path: policylens.tar.gz
+          retention-days: 1
+          if-no-files-found: error
