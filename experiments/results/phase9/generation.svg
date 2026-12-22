@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img">
+<title>Historical live generation before local clarification</title><desc>Strict uses 25 questions, overall 30. Claim counts vary. Control = 20B, Selected = 120B.</desc>
+<rect width="1200" height="440" fill="#f6f9fc"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#15324a">
+<text x="32" y="36" font-size="15" font-weight="700">POLICYLENS   /   DEVELOPMENT     •     30 QUESTIONS</text>
+<text x="32" y="80" font-size="32" font-weight="700">Historical live generation before local clarification</text>
+<text x="32" y="112" font-size="17" font-weight="400">Strict uses 25 questions, overall 30. Claim counts vary. Control = 20B, Selected = 120B.</text>
+<text x="218" y="158" font-size="16" font-weight="700">Strict</text>
+<text x="462" y="158" font-size="16" font-weight="700">Overall</text>
+<text x="706" y="158" font-size="16" font-weight="700">Faithfulness</text>
+<text x="950" y="158" font-size="16" font-weight="700">Citation accuracy</text>
+<text x="32" y="196" font-size="17" font-weight="400">Baseline</text>
+<rect x="218" y="183" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="218" y="183" width="87.00" height="13" rx="3" fill="#51789b"/>
+<text x="370" y="196" font-size="15" font-weight="400">60.00%</text>
+<rect x="462" y="183" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="462" y="183" width="82.17" height="13" rx="3" fill="#51789b"/>
+<text x="614" y="196" font-size="15" font-weight="400">56.67%</text>
+<rect x="706" y="183" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="706" y="183" width="120.46" height="13" rx="3" fill="#51789b"/>
+<text x="858" y="196" font-size="15" font-weight="400">83.08%</text>
+<rect x="950" y="183" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="950" y="183" width="136.21" height="13" rx="3" fill="#51789b"/>
+<text x="1102" y="196" font-size="15" font-weight="400">93.94%</text>
+<text x="32" y="262" font-size="17" font-weight="400">Control</text>
+<rect x="218" y="249" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="218" y="249" width="81.20" height="13" rx="3" fill="#51789b"/>
+<text x="370" y="262" font-size="15" font-weight="400">56.00%</text>
+<rect x="462" y="249" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="462" y="249" width="82.17" height="13" rx="3" fill="#51789b"/>
+<text x="614" y="262" font-size="15" font-weight="400">56.67%</text>
+<rect x="706" y="249" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="706" y="249" width="126.88" height="13" rx="3" fill="#51789b"/>
+<text x="858" y="262" font-size="15" font-weight="400">87.50%</text>
+<rect x="950" y="249" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="950" y="249" width="145.00" height="13" rx="3" fill="#51789b"/>
+<text x="1102" y="262" font-size="15" font-weight="400">100.00%</text>
+<text x="32" y="328" font-size="17" font-weight="400">B rejected</text>
+<rect x="218" y="315" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="218" y="315" width="87.00" height="13" rx="3" fill="#51789b"/>
+<text x="370" y="328" font-size="15" font-weight="400">60.00%</text>
+<rect x="462" y="315" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="462" y="315" width="82.17" height="13" rx="3" fill="#51789b"/>
+<text x="614" y="328" font-size="15" font-weight="400">56.67%</text>
+<rect x="706" y="315" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="706" y="315" width="127.12" height="13" rx="3" fill="#51789b"/>
+<text x="858" y="328" font-size="15" font-weight="400">87.67%</text>
+<rect x="950" y="315" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="950" y="315" width="145.00" height="13" rx="3" fill="#51789b"/>
+<text x="1102" y="328" font-size="15" font-weight="400">100.00%</text>
+<text x="32" y="394" font-size="17" font-weight="700">Selected</text>
+<rect x="218" y="381" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="218" y="381" width="98.60" height="13" rx="3" fill="#007466"/>
+<text x="370" y="394" font-size="15" font-weight="400">68.00%</text>
+<rect x="462" y="381" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="462" y="381" width="101.50" height="13" rx="3" fill="#007466"/>
+<text x="614" y="394" font-size="15" font-weight="400">70.00%</text>
+<rect x="706" y="381" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="706" y="381" width="132.75" height="13" rx="3" fill="#007466"/>
+<text x="858" y="394" font-size="15" font-weight="400">91.55%</text>
+<rect x="950" y="381" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="950" y="381" width="140.32" height="13" rx="3" fill="#007466"/>
+<text x="1102" y="394" font-size="15" font-weight="400">96.77%</text>
+</g></svg>

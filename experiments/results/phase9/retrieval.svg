@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img">
+<title>Complete evidence and ranking quality</title><desc>27 evidence-bearing questions. Top-5 for the first three rows, Top-4 thereafter. CE = cross-encoder.</desc>
+<rect width="1200" height="440" fill="#f6f9fc"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#15324a">
+<text x="32" y="36" font-size="15" font-weight="700">POLICYLENS   /   DEVELOPMENT     •     30 QUESTIONS</text>
+<text x="32" y="80" font-size="32" font-weight="700">Complete evidence and ranking quality</text>
+<text x="32" y="112" font-size="17" font-weight="400">27 evidence-bearing questions. Top-5 for the first three rows, Top-4 thereafter. CE = cross-encoder.</text>
+<text x="218" y="158" font-size="16" font-weight="700">Complete</text>
+<text x="462" y="158" font-size="16" font-weight="700">Excerpts</text>
+<text x="706" y="158" font-size="16" font-weight="700">Page precision</text>
+<text x="950" y="158" font-size="16" font-weight="700">Page recall</text>
+<text x="32" y="196" font-size="17" font-weight="400">Original</text>
+<rect x="218" y="183" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="218" y="183" width="118.15" height="13" rx="3" fill="#51789b"/>
+<text x="370" y="196" font-size="15" font-weight="400">81.48%</text>
+<rect x="462" y="183" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="462" y="183" width="125.67" height="13" rx="3" fill="#51789b"/>
+<text x="614" y="196" font-size="15" font-weight="400">86.67%</text>
+<rect x="706" y="183" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="706" y="183" width="33.30" height="13" rx="3" fill="#51789b"/>
+<text x="858" y="196" font-size="15" font-weight="400">22.96%</text>
+<rect x="950" y="183" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="950" y="183" width="145.00" height="13" rx="3" fill="#51789b"/>
+<text x="1102" y="196" font-size="15" font-weight="400">100.00%</text>
+<text x="32" y="236" font-size="17" font-weight="400">Rescored</text>
+<rect x="218" y="223" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="218" y="223" width="118.15" height="13" rx="3" fill="#51789b"/>
+<text x="370" y="236" font-size="15" font-weight="400">81.48%</text>
+<rect x="462" y="223" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="462" y="223" width="128.89" height="13" rx="3" fill="#51789b"/>
+<text x="614" y="236" font-size="15" font-weight="400">88.89%</text>
+<rect x="706" y="223" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="706" y="223" width="33.30" height="13" rx="3" fill="#51789b"/>
+<text x="858" y="236" font-size="15" font-weight="400">22.96%</text>
+<rect x="950" y="223" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="950" y="223" width="145.00" height="13" rx="3" fill="#51789b"/>
+<text x="1102" y="236" font-size="15" font-weight="400">100.00%</text>
+<text x="32" y="276" font-size="17" font-weight="400">Fixed 256</text>
+<rect x="218" y="263" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="218" y="263" width="145.00" height="13" rx="3" fill="#51789b"/>
+<text x="370" y="276" font-size="15" font-weight="400">100.00%</text>
+<rect x="462" y="263" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="462" y="263" width="145.00" height="13" rx="3" fill="#51789b"/>
+<text x="614" y="276" font-size="15" font-weight="400">100.00%</text>
+<rect x="706" y="263" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="706" y="263" width="33.30" height="13" rx="3" fill="#51789b"/>
+<text x="858" y="276" font-size="15" font-weight="400">22.96%</text>
+<rect x="950" y="263" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="950" y="263" width="145.00" height="13" rx="3" fill="#51789b"/>
+<text x="1102" y="276" font-size="15" font-weight="400">100.00%</text>
+<text x="32" y="316" font-size="17" font-weight="400">Dense</text>
+<rect x="218" y="303" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="218" y="303" width="145.00" height="13" rx="3" fill="#51789b"/>
+<text x="370" y="316" font-size="15" font-weight="400">100.00%</text>
+<rect x="462" y="303" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="462" y="303" width="145.00" height="13" rx="3" fill="#51789b"/>
+<text x="614" y="316" font-size="15" font-weight="400">100.00%</text>
+<rect x="706" y="303" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="706" y="303" width="41.62" height="13" rx="3" fill="#51789b"/>
+<text x="858" y="316" font-size="15" font-weight="400">28.70%</text>
+<rect x="950" y="303" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="950" y="303" width="145.00" height="13" rx="3" fill="#51789b"/>
+<text x="1102" y="316" font-size="15" font-weight="400">100.00%</text>
+<text x="32" y="356" font-size="17" font-weight="700">Retained</text>
+<rect x="218" y="343" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="218" y="343" width="145.00" height="13" rx="3" fill="#007466"/>
+<text x="370" y="356" font-size="15" font-weight="400">100.00%</text>
+<rect x="462" y="343" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="462" y="343" width="145.00" height="13" rx="3" fill="#007466"/>
+<text x="614" y="356" font-size="15" font-weight="400">100.00%</text>
+<rect x="706" y="343" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="706" y="343" width="41.62" height="13" rx="3" fill="#007466"/>
+<text x="858" y="356" font-size="15" font-weight="400">28.70%</text>
+<rect x="950" y="343" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="950" y="343" width="145.00" height="13" rx="3" fill="#007466"/>
+<text x="1102" y="356" font-size="15" font-weight="400">100.00%</text>
+<text x="32" y="396" font-size="17" font-weight="400">CE rejected</text>
+<rect x="218" y="383" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="218" y="383" width="139.63" height="13" rx="3" fill="#51789b"/>
+<text x="370" y="396" font-size="15" font-weight="400">96.30%</text>
+<rect x="462" y="383" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="462" y="383" width="141.78" height="13" rx="3" fill="#51789b"/>
+<text x="614" y="396" font-size="15" font-weight="400">97.78%</text>
+<rect x="706" y="383" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="706" y="383" width="41.62" height="13" rx="3" fill="#51789b"/>
+<text x="858" y="396" font-size="15" font-weight="400">28.70%</text>
+<rect x="950" y="383" width="145.00" height="13" rx="3" fill="#dfe7ed"/>
+<rect x="950" y="383" width="145.00" height="13" rx="3" fill="#51789b"/>
+<text x="1102" y="396" font-size="15" font-weight="400">100.00%</text>
+</g></svg>

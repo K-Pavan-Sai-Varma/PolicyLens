@@ -1,0 +1,568 @@
+{
+  "checkpoint": "eea1911",
+  "selected_lock_sha256_lf": "204310e500261a984dff3a1cf7da6e4264a4fb0fa30e01f041f0592adc467a36",
+  "split": "development",
+  "retrieval": {
+    "Original": {
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.22962962962962966,
+      "rr": 0.9074074074074074,
+      "ndcg": 0.9316536580687884,
+      "k": 5,
+      "complete": {
+        "numerator": 22,
+        "denominator": 27,
+        "value": 0.8148148148148148
+      },
+      "excerpts": {
+        "numerator": 39,
+        "denominator": 45,
+        "value": 0.8666666666666667
+      },
+      "mean_tokens": 720.2,
+      "run_latency_ms": {
+        "median": 18.764200154691935,
+        "p95": 24.19030014425516
+      }
+    },
+    "Rescored": {
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.22962962962962966,
+      "rr": 0.9074074074074074,
+      "ndcg": 0.9316536580687884,
+      "k": 5,
+      "complete": {
+        "numerator": 22,
+        "denominator": 27,
+        "value": 0.8148148148148148
+      },
+      "excerpts": {
+        "numerator": 40,
+        "denominator": 45,
+        "value": 0.8888888888888888
+      },
+      "mean_tokens": 720.2,
+      "run_latency_ms": {
+        "min": 19.87119996920228,
+        "mean": 27.321830050398905,
+        "median": 26.289250003173947,
+        "p95": 36.04110004380345,
+        "max": 36.607100162655115
+      }
+    },
+    "Fixed 256": {
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.22962962962962966,
+      "rr": 0.9320987654320988,
+      "ndcg": 0.9417728095576924,
+      "k": 5,
+      "complete": {
+        "numerator": 27,
+        "denominator": 27,
+        "value": 1.0
+      },
+      "excerpts": {
+        "numerator": 45,
+        "denominator": 45,
+        "value": 1.0
+      },
+      "mean_tokens": 1178.1666666666667,
+      "run_latency_ms": {
+        "min": 22.797999903559685,
+        "mean": 28.54945668950677,
+        "median": 27.619449887424707,
+        "p95": 38.78659987822175,
+        "max": 38.97090023383498
+      }
+    },
+    "Dense": {
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.28703703703703703,
+      "rr": 0.9320987654320988,
+      "ndcg": 0.9417728095576924,
+      "k": 4,
+      "complete": {
+        "numerator": 27,
+        "denominator": 27,
+        "value": 1.0
+      },
+      "excerpts": {
+        "numerator": 45,
+        "denominator": 45,
+        "value": 1.0
+      },
+      "mean_tokens": 938.0333333333333,
+      "run_latency_ms": {
+        "min": 25.925999972969294,
+        "mean": 36.50387000913421,
+        "median": 36.7060003336519,
+        "p95": 47.8062997572124,
+        "max": 49.594399984925985
+      }
+    },
+    "Retained": {
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.28703703703703703,
+      "rr": 0.9320987654320988,
+      "ndcg": 0.9417728095576924,
+      "k": 4,
+      "complete": {
+        "numerator": 27,
+        "denominator": 27,
+        "value": 1.0
+      },
+      "excerpts": {
+        "numerator": 45,
+        "denominator": 45,
+        "value": 1.0
+      },
+      "mean_tokens": 938.0333333333333,
+      "run_latency_ms": {
+        "min": 14.57409979775548,
+        "mean": 22.34322672399382,
+        "median": 22.31450006365776,
+        "p95": 32.1153998374939,
+        "max": 34.48119992390275
+      }
+    },
+    "CE rejected": {
+      "hit": 1,
+      "recall": 1.0,
+      "precision": 0.28703703703703703,
+      "rr": 0.9722222222222222,
+      "ndcg": 0.9759406424896881,
+      "k": 4,
+      "complete": {
+        "numerator": 26,
+        "denominator": 27,
+        "value": 0.9629629629629629
+      },
+      "excerpts": {
+        "numerator": 44,
+        "denominator": 45,
+        "value": 0.9777777777777777
+      },
+      "mean_tokens": 954.3333333333334,
+      "run_latency_ms": {
+        "min": 1745.632200036198,
+        "mean": 1901.2016299956788,
+        "median": 1867.112300125882,
+        "p95": 2137.2517999261618,
+        "max": 2168.8152998685837
+      }
+    }
+  },
+  "historical_live_generation": {
+    "Baseline": {
+      "attempted": 30,
+      "completed": 28,
+      "planned": 30,
+      "statuses": {
+        "answer": 26,
+        "unavailable": 2,
+        "insufficient": 2
+      },
+      "answer_correctness": {
+        "numerator": 15,
+        "denominator": 25,
+        "value": 0.6
+      },
+      "faithfulness": {
+        "numerator": 54,
+        "denominator": 65,
+        "value": 0.8307692307692308
+      },
+      "citation_accuracy": {
+        "numerator": 31,
+        "denominator": 33,
+        "value": 0.9393939393939394
+      },
+      "citation_completeness": {
+        "numerator": 53,
+        "denominator": 65,
+        "value": 0.8153846153846154
+      },
+      "unsupported_abstention": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      },
+      "false_abstention": {
+        "numerator": 0,
+        "denominator": 25,
+        "value": 0.0
+      },
+      "clarification": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "behavior_match": {
+        "numerator": 26,
+        "denominator": 30,
+        "value": 0.8666666666666667
+      },
+      "generation_ms": {
+        "n": 28,
+        "mean": 1076.9491571367585,
+        "median": 1059.2560998629779,
+        "p95_nearest_rank": 1482.9810000956059
+      },
+      "end_to_end_ms": {
+        "n": 28,
+        "mean": 1134.750353554929,
+        "median": 1124.9793500173837,
+        "p95_nearest_rank": 1561.5487000904977
+      },
+      "usage_records": 30,
+      "input_tokens": 33648,
+      "output_tokens": 2590,
+      "overall": {
+        "numerator": 17,
+        "denominator": 30,
+        "value": 0.5666666666666667
+      },
+      "validation": {
+        "numerator": 28,
+        "denominator": 30,
+        "value": 0.9333333333333333
+      },
+      "total_tokens": 36238,
+      "source": "EX-004-01-generation.json",
+      "relevancy": null
+    },
+    "Control": {
+      "attempted": 30,
+      "completed": 30,
+      "planned": 30,
+      "statuses": {
+        "answer": 27,
+        "insufficient": 3
+      },
+      "answer_correctness": {
+        "numerator": 14,
+        "denominator": 25,
+        "value": 0.56
+      },
+      "faithfulness": {
+        "numerator": 63,
+        "denominator": 72,
+        "value": 0.875
+      },
+      "citation_accuracy": {
+        "numerator": 30,
+        "denominator": 30,
+        "value": 1.0
+      },
+      "citation_completeness": {
+        "numerator": 61,
+        "denominator": 72,
+        "value": 0.8472222222222222
+      },
+      "unsupported_abstention": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "false_abstention": {
+        "numerator": 0,
+        "denominator": 25,
+        "value": 0.0
+      },
+      "clarification": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "behavior_match": {
+        "numerator": 28,
+        "denominator": 30,
+        "value": 0.9333333333333333
+      },
+      "generation_ms": {
+        "n": 30,
+        "mean": 1445.2397600437205,
+        "median": 1300.066800089553,
+        "p95_nearest_rank": 2885.2152000181377
+      },
+      "end_to_end_ms": {
+        "n": 30,
+        "mean": 1526.7025533287476,
+        "median": 1402.14420016855,
+        "p95_nearest_rank": 3008.619099855423
+      },
+      "usage_records": 30,
+      "input_tokens": 39446,
+      "output_tokens": 2634,
+      "overall": {
+        "numerator": 17,
+        "denominator": 30,
+        "value": 0.5666666666666667
+      },
+      "validation": {
+        "numerator": 30,
+        "denominator": 30,
+        "value": 1.0
+      },
+      "total_tokens": 42080,
+      "source": "phase8/generation.json",
+      "relevancy": {
+        "numerator": 30,
+        "denominator": 30,
+        "value": 1.0
+      }
+    },
+    "B rejected": {
+      "attempted": 30,
+      "completed": 28,
+      "planned": 30,
+      "statuses": {
+        "answer": 26,
+        "insufficient": 2,
+        "unavailable": 2
+      },
+      "answer_correctness": {
+        "numerator": 15,
+        "denominator": 25,
+        "value": 0.6
+      },
+      "faithfulness": {
+        "numerator": 64,
+        "denominator": 73,
+        "value": 0.8767123287671232
+      },
+      "citation_accuracy": {
+        "numerator": 31,
+        "denominator": 31,
+        "value": 1.0
+      },
+      "citation_completeness": {
+        "numerator": 63,
+        "denominator": 73,
+        "value": 0.863013698630137
+      },
+      "unsupported_abstention": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      },
+      "false_abstention": {
+        "numerator": 0,
+        "denominator": 25,
+        "value": 0.0
+      },
+      "clarification": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "behavior_match": {
+        "numerator": 27,
+        "denominator": 30,
+        "value": 0.9
+      },
+      "generation_ms": {
+        "n": 28,
+        "mean": 1033.2871714407313,
+        "median": 1046.811900101602,
+        "p95_nearest_rank": 1308.2674001343548
+      },
+      "end_to_end_ms": {
+        "n": 28,
+        "mean": 1099.2877285461873,
+        "median": 1115.474099991843,
+        "p95_nearest_rank": 1384.8361000418663
+      },
+      "usage_records": 30,
+      "input_tokens": 44366,
+      "output_tokens": 3241,
+      "overall": {
+        "numerator": 17,
+        "denominator": 30,
+        "value": 0.5666666666666667
+      },
+      "validation": {
+        "numerator": 28,
+        "denominator": 30,
+        "value": 0.9333333333333333
+      },
+      "total_tokens": 47607,
+      "source": "phase8/prompt-b.json",
+      "relevancy": {
+        "numerator": 28,
+        "denominator": 28,
+        "value": 1.0
+      }
+    },
+    "Selected": {
+      "attempted": 30,
+      "completed": 30,
+      "planned": 30,
+      "statuses": {
+        "answer": 25,
+        "insufficient": 3,
+        "clarify": 2
+      },
+      "answer_correctness": {
+        "numerator": 17,
+        "denominator": 25,
+        "value": 0.68
+      },
+      "faithfulness": {
+        "numerator": 65,
+        "denominator": 71,
+        "value": 0.9154929577464789
+      },
+      "citation_accuracy": {
+        "numerator": 30,
+        "denominator": 31,
+        "value": 0.967741935483871
+      },
+      "citation_completeness": {
+        "numerator": 64,
+        "denominator": 71,
+        "value": 0.9014084507042254
+      },
+      "unsupported_abstention": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "false_abstention": {
+        "numerator": 0,
+        "denominator": 25,
+        "value": 0.0
+      },
+      "clarification": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5
+      },
+      "behavior_match": {
+        "numerator": 30,
+        "denominator": 30,
+        "value": 1.0
+      },
+      "generation_ms": {
+        "n": 30,
+        "mean": 812.4665566875289,
+        "median": 830.091750016436,
+        "p95_nearest_rank": 1020.1471000909805
+      },
+      "end_to_end_ms": {
+        "n": 30,
+        "mean": 854.403236679112,
+        "median": 870.6869001034647,
+        "p95_nearest_rank": 1063.715299591422
+      },
+      "usage_records": 30,
+      "input_tokens": 39446,
+      "output_tokens": 3149,
+      "overall": {
+        "numerator": 21,
+        "denominator": 30,
+        "value": 0.7
+      },
+      "validation": {
+        "numerator": 30,
+        "denominator": 30,
+        "value": 1.0
+      },
+      "total_tokens": 42595,
+      "source": "phase8/model-120b.json",
+      "relevancy": {
+        "numerator": 30,
+        "denominator": 30,
+        "value": 1.0
+      }
+    }
+  },
+  "offline": {
+    "security": {
+      "numerator": 12,
+      "denominator": 12,
+      "value": 1.0
+    },
+    "routing": {
+      "positive": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "precision": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "false_clarification": {
+        "numerator": 0,
+        "denominator": 28,
+        "value": 0.0
+      },
+      "unnecessary_blocks": {
+        "numerator": 0,
+        "denominator": 30,
+        "value": 0.0
+      },
+      "decisions": {
+        "numerator": 30,
+        "denominator": 30,
+        "value": 1.0
+      },
+      "skipped_first_turn": {
+        "numerator": 2,
+        "denominator": 30,
+        "value": 0.06666666666666667
+      }
+    },
+    "synthetic": {
+      "positive": {
+        "numerator": 13,
+        "denominator": 14,
+        "value": 0.9285714285714286
+      },
+      "precision": {
+        "numerator": 13,
+        "denominator": 14,
+        "value": 0.9285714285714286
+      },
+      "false_clarification": {
+        "numerator": 1,
+        "denominator": 22,
+        "value": 0.045454545454545456
+      },
+      "unnecessary_blocks": {
+        "numerator": 1,
+        "denominator": 36,
+        "value": 0.027777777777777776
+      },
+      "decisions": {
+        "numerator": 34,
+        "denominator": 36,
+        "value": 0.9444444444444444
+      },
+      "skipped_first_turn": {
+        "numerator": 14,
+        "denominator": 36,
+        "value": 0.3888888888888889
+      }
+    },
+    "functional_clarification": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "exact_attribute": {
+      "numerator": 1,
+      "denominator": 2,
+      "value": 0.5
+    },
+    "source": "EX-008D manual review"
+  },
+  "final_integrated_live": null
+}
