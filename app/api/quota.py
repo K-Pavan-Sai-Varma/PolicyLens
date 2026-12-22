@@ -22,9 +22,13 @@ class Limited(Exception):
         self.seconds = None if seconds is None else max(1, math.ceil(seconds))
 
 
-def reserve(content, limit, demo=False):
+def token_bound(content):
     # Byte-level BPE upper estimate, framing margin and full output allowance.
-    bound = len((PROMPT + content).encode()) + 512 + CONFIG["max_output"]
+    return len((PROMPT + content).encode()) + 512 + CONFIG["max_output"]
+
+
+def reserve(content, limit, demo=False):
+    bound = token_bound(content)
     if bound > 8000:
         raise Limited(code="quota_size")
     if demo and not LEDGER.is_file():
@@ -83,22 +87,27 @@ def reserve(content, limit, demo=False):
         return row, slot
 
 
-def api_generator(*, demo=False):
+def api_generator(*, demo=False, ledger=None, session=None):
     generator = selected_generator()
     if generator.model != MODEL or generator.provider != "groq":
         raise ValueError("Unexpected generator")
     original = generator.request
     limit = 0
+    authorized_day = None
 
     def authorize():
-        nonlocal limit
+        nonlocal limit, authorized_day
+        authorized_day = today()
         env = {**dotenv_values(ROOT/".env", interpolate=False), **os.environ}
         limit = int(env.get("GROQ_CALL_BUDGET") or 0)
         if 0 < limit <= 30 and confirmed(env.get("GROQ_FREE_CONFIRMED_UTC")):
             return env.get("GROQ_API_KEY")
 
     def request(key, content):
-        row, slot = reserve(content, limit, demo)
+        if ledger is None:
+            row, slot = reserve(content, limit, demo)
+        else:
+            row = ledger.reserve(token_bound(content), limit, session, authorized_day)
         try:
             reply, inp, out = original(key, content)
         except httpx.HTTPStatusError as exc:
@@ -106,10 +115,16 @@ def api_generator(*, demo=False):
                 raise
             value = exc.response.headers.get("retry-after", "")
             delay = int(value) if value.isdigit() and len(value) <= 6 else 60
-            with closing(sqlite3.connect(LEDGER)) as db, db:
-                db.execute("UPDATE api_usage SET until=? WHERE id=?", (time.time()+delay, row))
+            if ledger is not None:
+                ledger.settle(row, wait=delay)
+            else:
+                with closing(sqlite3.connect(LEDGER)) as db, db:
+                    db.execute("UPDATE api_usage SET until=? WHERE id=?", (time.time()+delay, row))
             raise Limited(delay) from None
         if type(inp) is int and type(out) is int and inp > 0 and out >= 0:
+            if ledger is not None:
+                ledger.settle(row, tokens=inp+out)
+                return reply, inp, out
             with closing(sqlite3.connect(LEDGER)) as db, db:
                 db.execute("UPDATE api_usage SET tokens=? WHERE id=?", (inp+out, row))
                 if slot:

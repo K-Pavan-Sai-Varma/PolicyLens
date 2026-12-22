@@ -4,7 +4,7 @@ import logging
 import time
 from contextlib import asynccontextmanager
 from threading import BoundedSemaphore
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
@@ -61,7 +61,7 @@ def error(request, status, code, message):
     return JSONResponse(data.model_dump(), status_code=status)
 
 
-def create_app(settings=None, runtime_factory=Runtime, generator_factory=api_generator):
+def create_app(settings=None, runtime_factory=Runtime, generator_factory=api_generator, *, ledger=None):
     settings = settings or Settings()
     sessions = Sessions(ttl=settings.policylens_session_seconds)
     chat_limit = RateLimit(settings.policylens_chat_rpm)
@@ -110,7 +110,7 @@ def create_app(settings=None, runtime_factory=Runtime, generator_factory=api_gen
 
     api.add_middleware(CORSMiddleware,
                        allow_origins=[str(x).rstrip("/") for x in settings.policylens_origins],
-                       allow_methods=["GET", "POST"], allow_headers=["Content-Type"],
+                       allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-PolicyLens-Session"],
                        expose_headers=["Retry-After", "X-Request-ID", "Content-Disposition"])
 
     @api.exception_handler(Limited)
@@ -184,7 +184,14 @@ def create_app(settings=None, runtime_factory=Runtime, generator_factory=api_gen
                 hits = engine.search(question)
             except QuestionTooLong:
                 raise Problem(422, "token_limit", "Please shorten the question.") from None
-            generator = generator_factory()
+            if ledger is None:
+                generator = generator_factory()
+            else:
+                try:
+                    session = UUID(request.headers.get("x-policylens-session", ""))
+                except ValueError:
+                    session = UUID(int=0)
+                generator = api_generator(ledger=ledger, session=session)
             enabled = settings.enabled()
             if not enabled:
                 generator.authorize = lambda: None
