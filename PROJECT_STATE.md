@@ -1,6 +1,6 @@
 # PolicyLens — AI-Powered Enterprise HR Policy Assistant
 
-Read AGENTS.md and TASKS.md. Milestone 3 approved. Phase 5 integrity review approved. Phase 7 approved. Milestone 4 approved. Phase 8 completed offline. See the current checkpoint below. No Phase 9 authorization.
+Read AGENTS.md and TASKS.md. Milestone 3 approved. Phase 5 integrity review approved. Phase 7 approved. Milestone 4 approved. Phase 8 completed offline. See the current checkpoint below. Phase 9 preparation authorized. See latest checkpoint.
 
 The approved Asteron corpus, v1.0.0 evaluation files, baseline configuration and original Top-5 results are unchanged. Keep held-out data closed. The owner approved development comparisons. No new independent split review is claimed. The [baseline](EXPERIMENT_LOG.md) uses 80 MiniLM vectors from the validated 40-page snapshot. All 30 development rankings matched the frozen run.
 
@@ -33,3 +33,7 @@ Planning commit 6768338, selected [flow](app/phase8/flow.py) at 7c304f0. Fixed 2
 Phase 9 paused after the 20B lock at 8e9904c. Phase 8 reopened only for EX-008E. All 30 offline pairs verified and 84 tests passed. Await explicit metadata and generation approval, current Free status and organization quota confirmation. No live candidate results or held-out access.
 
 EX-008E complete. The selected 120B lock at c5b7236 supersedes the 20B choice for future evaluation. Development strict 17/25 (68%), overall 21/30 (70%). All 90 offline tests passed. Budget spent for this comparison. Phase 9 remains paused pending explicit approval. No held-out access.
+
+## Phase 9 · Await protected evaluation approval
+
+Phase 8 closed with owner approval at eea1911. [Development comparison](experiments/results/phase9/development.json) prepared at 6593eee. Selected 120B lock verified. All 91 tests passed with protected file and network access blocked. No protected questions, live model requests or ledger changes. Await approval of [EX-009](EXPERIMENT_LOG.md#ex-009-final-evaluation-plan-pending-approval). Phase 10 remains closed.

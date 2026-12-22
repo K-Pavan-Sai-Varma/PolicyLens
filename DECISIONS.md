@@ -35,3 +35,5 @@
 22. Preserve the original Phase 9 lock. Compare 120B only against the historical pre-router 20B control. Keep application safeguards unchanged. See EX-008E for the proposed decision criteria. No candidate adoption before review.
 
 23. Select 120B for the portfolio flow via selected_generator() and the separate selected-120b.json lock at c5b7236. All prior configurations remain reproducible. Only the generation model changes. No automatic switching, additional live use or Phase 9 resumption authorized.
+
+24. Owner accepted GPT-OSS 120B and closed Phase 8. Use selected-120b.json for EX-009. Keep phase9.json as the historical parent. Report the single integrated evaluation separately from development generation and offline safeguards. No tuning on protected outcomes.

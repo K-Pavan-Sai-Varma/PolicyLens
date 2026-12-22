@@ -57,6 +57,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 8 offline clarification | 30/30 (100%) development routes, 34/36 (94.44%) synthetic | Experimental, no generation retest |
 | 8 selected flow | 30/30 (100%) expected response types, 3/3 (100%) abstentions | Offline replay only |
 | 8 model only | 17/25 (68%) strict, 21/30 (70%) overall | Select 120B for future evaluation |
+| 9 preparation | [Evaluation boundary](#phase-9-evaluation-boundary) | Awaiting approval, no live results |
 
 ### Cumulative generation results
 
@@ -1663,3 +1664,7 @@ I replayed the original questions through a small wrapper around retrieval resul
 I kept retrieval, the original prompt and the validator fixed and checked all 30 request pairs before sending them. The larger model improved strict answers from 14 to 17 of 25, with all three appropriate abstentions preserved. It also directed one time correction to the wrong role. I reviewed that error alongside the safety cases and kept the larger model because it improved grounding and policy decisions without adding infrastructure. The measured latency advantage came from separate runs, so I would avoid promising that speedup to users.
 
 **15. Implementation and evidence** [Selection](app/phase8/selected.py) · [Lock](experiments/configs/selected-120b.json) · [Paired results](experiments/results/phase8/model-120b.json) · [Chart](experiments/results/phase8/model-120b.svg) · [Case analysis](EXPERIMENT_LOG.md#ex-008e-completed-model-comparison)
+
+### Phase 9 evaluation boundary
+
+Preparation only. [Frozen comparison and approval plan](EXPERIMENT_LOG.md#ex-009-final-evaluation-plan-pending-approval). The [retrieval chart](experiments/results/phase9/retrieval.svg) separates the scoring correction from the five cases recovered through chunking. The [generation chart](experiments/results/phase9/generation.svg) compares historical pre-router runs. See [model selection](#choosing-a-model-with-identical-requests) for the eight remaining strict errors, including the wrong time-correction recipient, and the citation loss from a claim-free clarification. Local threshold clarification resolves the policy branch without eliciting the exact number. No final integrated live results exist yet.
