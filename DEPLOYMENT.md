@@ -2,6 +2,8 @@
 
 Phase 12 preparation only. No cloud resources, publication, provider calls or production credentials are required for the following checks. No host is approved. See [measurements](ENGINEERING_JOURNEY.md#durable-accounting-and-cold-start-capacity).
 
+See the [Vercel Hobby feasibility review](docs/VERCEL.md) for the preferred conditional alternative. The container steps below are independent of that option.
+
 ## Capacity decision
 
 | Component | Official limits reviewed | Decision |
