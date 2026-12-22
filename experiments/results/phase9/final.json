@@ -1,0 +1,121 @@
+{
+  "experiment": "EX-009",
+  "split": "held_out",
+  "runner": "803f4ba",
+  "lock": "204310e500261a984dff3a1cf7da6e4264a4fb0fa30e01f041f0592adc467a36",
+  "retrieval": {
+    "hit": 1,
+    "recall": 1.0,
+    "precision": 0.2916666666666667,
+    "rr": 0.9722222222222222,
+    "ndcg": 0.9785081773758588,
+    "complete": {
+      "numerator": 18,
+      "denominator": 18,
+      "value": 1.0
+    },
+    "excerpts": {
+      "numerator": 31,
+      "denominator": 31,
+      "value": 1.0
+    },
+    "k": 4,
+    "mean_tokens": 892.95,
+    "latency_ms": {
+      "n": 20,
+      "mean": 37.4469050206244,
+      "median": 37.02025022357702,
+      "p95_nearest_rank": 48.29020006582141
+    }
+  },
+  "integrated": {
+    "attempted": 20,
+    "completed": 20,
+    "planned": 20,
+    "statuses": {
+      "answer": 17,
+      "clarify": 1,
+      "insufficient": 2
+    },
+    "answer_correctness": {
+      "numerator": 8,
+      "denominator": 17,
+      "value": 0.47058823529411764
+    },
+    "faithfulness": {
+      "numerator": 48,
+      "denominator": 52,
+      "value": 0.9230769230769231
+    },
+    "citation_accuracy": {
+      "numerator": 20,
+      "denominator": 20,
+      "value": 1.0
+    },
+    "citation_completeness": {
+      "numerator": 48,
+      "denominator": 52,
+      "value": 0.9230769230769231
+    },
+    "unsupported_abstention": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "false_abstention": {
+      "numerator": 0,
+      "denominator": 17,
+      "value": 0.0
+    },
+    "clarification": {
+      "numerator": 0,
+      "denominator": 1,
+      "value": 0.0
+    },
+    "behavior_match": {
+      "numerator": 18,
+      "denominator": 20,
+      "value": 0.9
+    },
+    "generation_ms": {
+      "n": 19,
+      "mean": 1101.5384525648858,
+      "median": 1120.1122999191284,
+      "p95_nearest_rank": 1704.5306996442378
+    },
+    "end_to_end_ms": {
+      "n": 20,
+      "mean": 1098.7394550582394,
+      "median": 1161.1913498491049,
+      "p95_nearest_rank": 1669.4033998064697
+    },
+    "usage_records": 19,
+    "input_tokens": 24179,
+    "output_tokens": 2177,
+    "overall": {
+      "numerator": 10,
+      "denominator": 20,
+      "value": 0.5
+    },
+    "validation": {
+      "numerator": 20,
+      "denominator": 20,
+      "value": 1.0
+    },
+    "relevancy": {
+      "numerator": 20,
+      "denominator": 20,
+      "value": 1.0
+    },
+    "total_tokens": 26356
+  },
+  "api_attempts": 19,
+  "retries": 0,
+  "local_decisions": 1,
+  "cost_inr": 0,
+  "security_offline": {
+    "numerator": 12,
+    "denominator": 12,
+    "value": 1.0
+  }
+}

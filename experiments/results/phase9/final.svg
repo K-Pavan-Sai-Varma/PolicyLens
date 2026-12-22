@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 590" role="img">
+<title>First-turn performance on 20 held-out policy questions</title>
+<rect width="1080" height="590" fill="#f5f8fc"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#12304a">
+<text x="42" y="44" font-size="17" font-weight="700">POLICYLENS    /    FINAL EVALUATION    •    20 HELD-OUT QUESTIONS</text>
+<text x="42" y="94" font-size="34" font-weight="700">Evidence coverage and first-turn outcomes</text>
+<text x="42" y="128" font-size="19" font-weight="400">GPT-OSS 120B   ·   Dense Top-4   ·   19 generation calls   ·   1 local clarification</text>
+<text x="42" y="183" font-size="19" font-weight="400">Complete evidence</text>
+<rect x="360" y="167" width="470.00" height="18" rx="3" fill="#dce6ee"/>
+<rect x="360" y="167" width="470.00" height="18" rx="3" fill="#386996"/>
+<text x="852" y="183" font-size="19" font-weight="700">100.00%</text>
+<text x="966" y="183" font-size="19" font-weight="400">18/18</text>
+<text x="42" y="229" font-size="19" font-weight="400">Strict answer correctness</text>
+<rect x="360" y="213" width="470.00" height="18" rx="3" fill="#dce6ee"/>
+<rect x="360" y="213" width="221.18" height="18" rx="3" fill="#006d62"/>
+<text x="852" y="229" font-size="19" font-weight="700">47.06%</text>
+<text x="966" y="229" font-size="19" font-weight="400">8/17</text>
+<text x="42" y="275" font-size="19" font-weight="400">Overall correct outcomes</text>
+<rect x="360" y="259" width="470.00" height="18" rx="3" fill="#dce6ee"/>
+<rect x="360" y="259" width="235.00" height="18" rx="3" fill="#006d62"/>
+<text x="852" y="275" font-size="19" font-weight="700">50.00%</text>
+<text x="966" y="275" font-size="19" font-weight="400">10/20</text>
+<text x="42" y="321" font-size="19" font-weight="400">Supported claims</text>
+<rect x="360" y="305" width="470.00" height="18" rx="3" fill="#dce6ee"/>
+<rect x="360" y="305" width="433.85" height="18" rx="3" fill="#386996"/>
+<text x="852" y="321" font-size="19" font-weight="700">92.31%</text>
+<text x="966" y="321" font-size="19" font-weight="400">48/52</text>
+<text x="42" y="367" font-size="19" font-weight="400">Useful citations</text>
+<rect x="360" y="351" width="470.00" height="18" rx="3" fill="#dce6ee"/>
+<rect x="360" y="351" width="470.00" height="18" rx="3" fill="#386996"/>
+<text x="852" y="367" font-size="19" font-weight="700">100.00%</text>
+<text x="966" y="367" font-size="19" font-weight="400">20/20</text>
+<text x="42" y="413" font-size="19" font-weight="400">Claims with supporting citations</text>
+<rect x="360" y="397" width="470.00" height="18" rx="3" fill="#dce6ee"/>
+<rect x="360" y="397" width="433.85" height="18" rx="3" fill="#386996"/>
+<text x="852" y="413" font-size="19" font-weight="700">92.31%</text>
+<text x="966" y="413" font-size="19" font-weight="400">48/52</text>
+<text x="42" y="459" font-size="19" font-weight="400">Appropriate abstentions</text>
+<rect x="360" y="443" width="470.00" height="18" rx="3" fill="#dce6ee"/>
+<rect x="360" y="443" width="470.00" height="18" rx="3" fill="#006d62"/>
+<text x="852" y="459" font-size="19" font-weight="700">100.00%</text>
+<text x="966" y="459" font-size="19" font-weight="400">2/2</text>
+<text x="42" y="505" font-size="19" font-weight="400">Targeted clarifications</text>
+<rect x="360" y="489" width="470.00" height="18" rx="3" fill="#dce6ee"/>
+<rect x="360" y="489" width="0.00" height="18" rx="3" fill="#006d62"/>
+<text x="852" y="505" font-size="19" font-weight="700">0.00%</text>
+<text x="966" y="505" font-size="19" font-weight="400">0/1</text>
+<text x="42" y="555" font-size="17" font-weight="400">Strict scoring requires all required facts. A useful citation can accompany an incomplete answer.</text>
+</g></svg>
