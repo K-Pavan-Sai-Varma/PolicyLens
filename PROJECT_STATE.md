@@ -1,6 +1,6 @@
 # PolicyLens — AI-Powered Enterprise HR Policy Assistant
 
-Read AGENTS.md and TASKS.md. Milestone 3 approved. Phase 5 integrity review approved. Phase 7 approved. Milestone 4 approved. Phase 8 in progress. No Phase 9 authorization.
+Read AGENTS.md and TASKS.md. Milestone 3 approved. Phase 5 integrity review approved. Phase 7 approved. Milestone 4 approved. Phase 8 resumed from eb8b1ce for practical offline completion. No Phase 9 authorization.
 
 The approved Asteron corpus, v1.0.0 evaluation files, baseline configuration and original Top-5 results are unchanged. Keep held-out data closed. The owner approved development comparisons. No new independent split review is claimed. The [baseline](EXPERIMENT_LOG.md) uses 80 MiniLM vectors from the validated 40-page snapshot. All 30 development rankings matched the frozen run.
 
@@ -21,3 +21,7 @@ EX-008B completed after separate approval. Prompt B reached 15/25 but failed the
 Owner approved the rejection. EX-008C offline review complete at zero cost. Both arms had 17/30 (56.67%) correct outcomes across behaviors. All 70 tests passed. No new generation or Phase 9 authorization. Proposed next step is an isolated offline clarification gate.
 
 EX-008D offline replay complete. Development routing 30/30 (100%), synthetic decisions 34/36 (94.44%), 77 tests passed. No provider use or Phase 9 authorization. Await review of the inactive gate and separately scoped proposals.
+
+## Current delivery plan
+
+Follow [the simplified checklist](TASKS.md) and AGENTS.md section 37. Prioritize a finished portfolio demonstration. Close generation and security using existing evidence, then separately approve final evaluation, FastAPI, React, free public deployment and portfolio preparation. Keep the repository private and retain historical measurements. Earlier proposals are deferred. No live generation or held-out access authorized.

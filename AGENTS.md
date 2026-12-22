@@ -1,5 +1,7 @@
 # PolicyLens session rules
 
+The owner-approved delivery roadmap in section 37 takes precedence over conflicting earlier requirements and optional technology lists. PolicyLens is a portfolio demonstration. Prioritize a working, explainable product at ₹0/$0. Preserve completed work, evidence, frozen data and Git history. Prefer simple maintenance. Only experiment to resolve a meaningful blocker. Keep one detailed engineering record and link to it elsewhere. Report genuine limits. Never publish the private repository without an authorized review of secrets and protected evaluation data including history. Follow section 31 incrementally. Obtain explicit approval before every subsequent phase and any further live model requests.
+
 Follow section 39 for all progress summaries. Read PROJECT_STATE.md before work. Section 42 records the initial authorization. Follow subsequent explicit owner approvals only. The following constraints supersede earlier candidate lists.
 
 Use the isolated .venv only, verify activation and compatibility, and lock incremental dependencies per DECISIONS.md. Provide Windows commands. Keep caches, temporary files, secrets and indexes out of Git. Download models only in authorized phases and reuse local caches. Use CPU Sentence Transformers exclusively for embeddings. Start with all-MiniLM-L6-v2 and compare only all-MiniLM-L12-v2 and BAAI/bge-small-en-v1.5 under current scope. Respect tokenizer and preprocessing limits. Select by measured retrieval quality, latency and memory. Prefer Sentence Transformers cross-encoder/ms-marco-MiniLM-L-6-v2 for reranking. No large models, local generation, GPU requirements or paid inference. Use only free Groq and Gemini for generation.
@@ -183,7 +185,7 @@ Select models based on measured retrieval performance, latency and resource cons
 
 Do not select or implement the final frontend during the initial phases.
 
-Evaluate React.js, Streamlit or Gradio only after backend validation.
+Use React after backend validation and explicit frontend approval.
 
 ### Deployment
 
@@ -770,7 +772,7 @@ Do not present synthetic benchmark performance as proof of production-wide accur
 
 ## 24. Oracle Context Evaluation
 
-Implement lightweight oracle context evaluation.
+Defer oracle evaluation unless a meaningful blocker and separate owner approval justify it.
 
 For selected failed questions:
 
@@ -1145,9 +1147,7 @@ Do not restart the project or duplicate completed work unnecessarily.
 
 Frontend development is prohibited until backend validation and explicit milestone approval.
 
-After approval, evaluate React.js, Streamlit and Gradio.
-
-Select the framework based on usability, deployment feasibility and project requirements.
+After approval, use React with simple state management and example questions.
 
 The final interface should be professional, responsive and visually attractive.
 
@@ -1314,59 +1314,29 @@ Follow this ordered development lifecycle.
 - Measure latency overhead.
 - Conduct ablation studies.
 
-### Phase 8 — Generation and Security Optimization
+### Phase 8 — Complete generation and security
 
-- Optimize grounded prompts.
-- Implement citation validation.
-- Implement conversational clarification.
-- Implement professional response behaviours.
-- Implement prompt injection mitigation.
-- Implement API quota protection.
+Select a practical configuration using recorded results and offline checks. Keep basic input validation, common injection defenses, grounded generation, verified citations, clarification and safe abstention. Adopt experiments only with practical benefit and no significant regressions or complexity. Document limitations and stop. Estimate the minimum budget and obtain approval if integrated live verification is essential.
 
-### Phase 9 — Failure Analysis and Final Evaluation
+### Phase 9 — Final evaluation
 
-- Conduct root-cause analysis.
-- Perform lightweight oracle context evaluation.
-- Freeze the selected configuration.
-- Execute held-out evaluation.
-- Compare baseline and optimized results.
-- Generate verified benchmark reports.
+Freeze the selected configuration and protocol before requesting explicit held-out approval. Record split-review limitations. Keep development and held-out results separate. Compare original and final retrieval, generation, citations, latency, security and cost concisely. Preserve the data and accept documented limitations without reopening optimization.
 
-### Phase 10 — Backend Engineering and Validation
+### Phase 10 — Backend engineering
 
-- Complete FastAPI endpoints.
-- Implement caching and observability.
-- Implement error handling.
-- Complete automated tests.
-- Validate security requirements.
-- Verify backend readiness.
+Wrap the selected pipeline in one modular FastAPI application. Provide question submission, grounded answers, citations, original PDF access and health endpoints. Include Pydantic validation, safe errors, basic rate limits, environment configuration, minimal logs, Swagger/OpenAPI and essential tests. Exclude microservices, complex authentication, RBAC and employee databases.
 
-### Phase 11 — Frontend Development
+### Phase 11 — Frontend development
 
-- Begin only after explicit backend approval.
-- Select frontend technology.
-- Implement the approved user interface.
-- Integrate backend APIs.
-- Implement PDF source viewing.
+Integrate and test responsive React chat with FastAPI. Provide input, conversation, examples, loading and error states, clarification and clickable original PDF citations with page navigation where supported. Keep state simple.
 
-### Phase 12 — Deployment and CD
+### Phase 12 — Deployment and CI/CD
 
-- Verify free hosting feasibility.
-- Configure deployment.
-- Complete CI/CD integration.
-- Perform production smoke tests.
-- Document deployment limitations.
+Verify free capacity for CPU embeddings, persistent retrieval data and server-side Groq access. Deploy a public demo with credentials protected, usage caps and end-to-end smoke scenarios. Use lightweight GitHub Actions where practical. Simplify hosting if needed and report genuine blockers. Deploy from a clean allowlist without repository history, protected data or evaluation artifacts. Public demo approval does not authorize repository publication.
 
-### Phase 13 — Portfolio and Interview Preparation
+### Phase 13 — Portfolio and interview preparation
 
-- Finalize README.
-- Generate actual architecture diagrams.
-- Generate benchmark charts.
-- Prepare resume content.
-- Prepare technical project explanations.
-- Prepare interview questions and answers.
-
-CI, testing, documentation, Git commits and verified GitHub pushes must continue throughout all applicable phases.
+Deliver a professional README, architecture diagram, stack and RAG explanation, setup and API guidance, screenshots, verified live link and charts from recorded results. Explain the problem, decisions, challenges and limitations. Prepare evidence-based resume bullets, a two-minute explanation, demo walkthrough and technical interview Q&A. Avoid production or general accuracy claims beyond the evidence.
 
 ## 38. Milestone Approval Gates
 

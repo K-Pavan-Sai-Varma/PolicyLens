@@ -27,3 +27,5 @@
 18. Keep unavailable distinct from insufficient. Reject claims of a specific validator cause without a reason code. Require separate safety, validity, abstention and primary evidence gates before selecting any future change. See EX-008C.
 
 19. Keep EX-008D offline. Two synthetic routing errors and uncertainty about exact-count scoring preclude adoption. Continue to use the frozen control for comparisons.
+
+20. Follow the owner-approved portfolio scope in AGENTS.md section 37. Finish the simplest reliable demonstration within ₹0. Reuse prior engineering evidence and avoid speculative safeguards or research. React follows validated FastAPI. CI/CD belongs with deployment. Require approval for each new phase, live generation and protected evaluation. Keep repository publication separate from the demo.
