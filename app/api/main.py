@@ -116,7 +116,7 @@ def create_app(settings=None, runtime_factory=Runtime, generator_factory=api_gen
     @api.exception_handler(Limited)
     async def limited(request, exc):
         if exc.seconds is None:
-            return error(request, 429, "quota_exhausted", "Insufficient generation budget.")
+            return error(request, 429, exc.code, "Insufficient generation budget.")
         response = error(request, 429, "rate_limit", f"Try again in {exc.seconds} seconds.")
         response.headers["Retry-After"] = str(exc.seconds)
         return response

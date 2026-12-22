@@ -28,7 +28,9 @@ class DemoTest(unittest.TestCase):
             self.assertEqual(demo.reserve("test", 30, True)[1], 50+n)
             if n % 2:
                 self.clock.return_value += 60
-        self.assertRaises(demo.Limited, demo.reserve, "test", 30, True)
+        with self.assertRaises(demo.Limited) as blocked:
+            demo.reserve("test", 30, True)
+        self.assertEqual(blocked.exception.code, "quota_demo")
         self.assertEqual(self.db.execute("SELECT count(*) FROM calls").fetchone()[0], 59)
 
     def test_token_limit_and_expiry(self):
@@ -63,6 +65,7 @@ class DemoTest(unittest.TestCase):
         with self.assertRaises(demo.Limited) as blocked:
             demo.reserve("q", 11)
         self.assertIsNone(blocked.exception.seconds)
+        self.assertEqual(blocked.exception.code, "quota_daily")
 
     def test_provider_wait_survives_restart(self):
         with patch.object(demo, "selected_generator") as factory:

@@ -17,14 +17,17 @@ DEMO_DAY = "2026-12-22"
 
 
 class Limited(Exception):
-    def __init__(self, seconds=None):
+    def __init__(self, seconds=None, *, code="quota_exhausted"):
+        self.code = code
         self.seconds = None if seconds is None else max(1, math.ceil(seconds))
 
 
 def reserve(content, limit, demo=False):
     # Byte-level BPE upper estimate, framing margin and full output allowance.
     bound = len((PROMPT + content).encode()) + 512 + CONFIG["max_output"]
-    if bound > 8000 or (demo and not LEDGER.is_file()):
+    if bound > 8000:
+        raise Limited(code="quota_size")
+    if demo and not LEDGER.is_file():
         raise Limited()
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(LEDGER)) as db, db:
@@ -40,12 +43,15 @@ def reserve(content, limit, demo=False):
             db.execute("CREATE TABLE IF NOT EXISTS demo_20261222(slot INTEGER PRIMARY KEY, tokens INTEGER)")
             slots, used = db.execute(
                 "SELECT count(*),coalesce(sum(tokens),0) FROM demo_20261222").fetchone()
-            if (day != DEMO_DAY or count != 49 + slots or matching != count
-                    or count >= 59 or used + bound > 20000):
+            if day != DEMO_DAY or count != 49 + slots or matching != count:
                 raise Limited()
+            if count >= 59:
+                raise Limited(code="quota_demo")
+            if used + bound > 20000:
+                raise Limited(code="quota_tokens")
             slot = count+1
         elif count >= min(30, limit):
-            raise Limited()
+            raise Limited(code="quota_daily")
 
         # Unknown recent legacy reservations occupy the whole minute.
         rows = db.execute(
@@ -59,7 +65,7 @@ def reserve(content, limit, demo=False):
         if legacy:
             daily += 68951 + max(0, len(legacy)-49)*8000
         if len(rows) >= 100 or daily+bound > 200000:
-            raise Limited()
+            raise Limited(code="quota_rolling")
         wait = max((until-now for _, _, until, _ in rows), default=0)
         recent = [(ts, cost or 8000) for ts, cost, _, _ in rows if ts > now-60]
         total = sum(cost for _, cost in recent)

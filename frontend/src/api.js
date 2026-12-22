@@ -37,7 +37,12 @@ export function parseReply(data) {
 export function errorMessage(status, code) {
   if (status === 409) return 'This follow-up expired. Please ask your original question again.'
   if (status === 422 || status === 413) return 'Check your input and try a shorter question.'
-  if (code === 'quota_exhausted') return 'The answer limit has been reached. Please try again later.'
+  if (code === 'quota_demo') return 'All demo attempts have been used. This allowance does not reset automatically. Ask the demo owner to renew access.'
+  if (code === 'quota_daily') return 'The daily answer limit resets at 00:00 UTC. Try again after that if access is enabled.'
+  if (code === 'quota_tokens') return 'This request exceeds the remaining demo budget. Try a shorter question now or ask the demo owner to renew access.'
+  if (code === 'quota_size') return 'This request is too long. Shorten your question and try again now.'
+  if (code === 'quota_rolling') return 'The rolling usage limit has been reached. Allow up to 24 hours for capacity to return.'
+  if (code === 'quota_exhausted') return 'The answer limit is unavailable. Contact the demo owner before trying again.'
   if (status === 429) return 'Too many requests. Please try again shortly.'
   if (code === 'generation_disabled') return 'PolicyLens can’t provide answers right now. Please try again later.'
   if (code === 'generation_unavailable') return 'PolicyLens is temporarily unavailable. Please try again later.'
@@ -71,7 +76,7 @@ export async function chat(input, follow, signal) {
       : 'Cannot reach PolicyLens. Check your connection and try again.' }
   }
   const data = await response.json().catch(() => null)
-  if (response.status === 429 && data?.code !== 'quota_exhausted') {
+  if (response.status === 429 && !String(data?.code).startsWith('quota_')) {
     const seconds = Number(response.headers.get('Retry-After'))
     return { wait: Number.isFinite(seconds) && seconds > 0 ? Math.ceil(seconds) : 1 }
   }

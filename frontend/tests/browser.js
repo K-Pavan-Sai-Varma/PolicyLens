@@ -104,7 +104,7 @@ try {
     assert.deepEqual(payload,{question:'test'})
   }
   for(const [status,code,match] of [[503,'generation_unavailable',/temporarily unavailable/],
-    [503,'quota_exhausted',/answer limit/],[409,'session_expired',/expired/],[0,'',/Cannot reach/]]){
+    [429,'quota_demo',/does not reset automatically/],[429,'quota_daily',/00:00 UTC/],[503,'quota_exhausted',/answer limit/],[409,'session_expired',/expired/],[0,'',/Cannot reach/]]){
     reply=status?{status,body:{code}}:'network'
     await ask('test')
     await see(match)
