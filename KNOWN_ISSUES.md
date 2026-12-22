@@ -27,3 +27,5 @@ EX-008D misses some transport paraphrases and can interrupt multi-band compariso
 The selected demo flow inherits EX-008D's two synthetic routing errors. The caller must supply same-event choices and isolate generator caches per session. Canonical citations prove provenance only. Grounding, policy interpretation and injection resistance are imperfect. No live follow-up answer quality has been measured.
 
 EX-008E introduced a time correction routing error and retained incomplete approval qualifications and ambiguity about scheduled absence days. Review the paired cases before citing development results. Model-only outputs precede local clarification. Live attack resistance remains unmeasured.
+
+EX-009 exposed missing qualifications and both unnecessary and missed clarification. Treat answers as fallible even when citations are valid. See the [complete failure review](EXPERIMENT_LOG.md#ex-009-final-integrated-results). No remaining independent evaluation claim for future configurations tuned on these observations.

@@ -37,3 +37,5 @@
 23. Select 120B for the portfolio flow via selected_generator() and the separate selected-120b.json lock at c5b7236. All prior configurations remain reproducible. Only the generation model changes. No automatic switching, additional live use or Phase 9 resumption authorized.
 
 24. Owner accepted GPT-OSS 120B and closed Phase 8. Use selected-120b.json for EX-009. Keep phase9.json as the historical parent. Report the single integrated evaluation separately from development generation and offline safeguards. No tuning on protected outcomes.
+
+25. Close EX-009 after the single approved pass. Retain the selected settings. No rerun or adaptation to protected questions. Preserve private review records locally and use only aggregate metrics and generalized limitations for portfolio reporting.

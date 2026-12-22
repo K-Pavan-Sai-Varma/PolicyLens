@@ -165,4 +165,10 @@ The [completed Phase 8 control](experiments/results/phase8/generation.json) uses
 
 [Retrieval comparison](experiments/results/phase9/retrieval.svg) · [Live development generation](experiments/results/phase9/generation.svg) · [Machine-readable results](experiments/results/phase9/development.json)
 
-The selected retrieval supplied complete evidence for 27/27 (100%) development questions with labeled support. Before local clarification, GPT-OSS 120B answered 17/25 (68%) answerable questions correctly and achieved 21/30 (70%) correct outcomes overall. These development figures informed model selection. Final integrated evaluation is pending approval.
+The selected retrieval supplied complete evidence for 27/27 (100%) development questions with labeled support. Before local clarification, GPT-OSS 120B answered 17/25 (68%) answerable questions correctly and achieved 21/30 (70%) correct outcomes overall. These development figures informed model selection. See the separate integrated results below.
+
+### Final integrated evaluation
+
+[Held-out chart](experiments/results/phase9/final.svg) · [Aggregate JSON](experiments/results/phase9/final.json) · [Failure analysis](EXPERIMENT_LOG.md#ex-009-final-integrated-results)
+
+The frozen workflow returned correct first-turn outcomes on 10/20 (50%) reserved synthetic questions. It met all required facts on 8/17 (47.06%) answerable cases, abstained correctly on 2/2 (100%) unsupported cases and missed the sole required clarification. Complete retrieval on 18/18 (100%) evidence-bearing cases did not prevent omitted conditions or incorrect routing. Median full-turn latency was 1.16 seconds. This is a portfolio demonstration with a small, manually scored evaluation.

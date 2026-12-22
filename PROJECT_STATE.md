@@ -1,6 +1,6 @@
 # PolicyLens — AI-Powered Enterprise HR Policy Assistant
 
-Read AGENTS.md and TASKS.md. Milestone 3 approved. Phase 5 integrity review approved. Phase 7 approved. Milestone 4 approved. Phase 8 completed offline. See the current checkpoint below. Phase 9 preparation authorized. See latest checkpoint.
+Read AGENTS.md and TASKS.md. Milestone 3 approved. Phase 5 integrity review approved. Phase 7 approved. Milestone 4 approved. Phase 8 completed offline. See the current checkpoint below. Phase 9 complete. See latest checkpoint.
 
 The approved Asteron corpus, v1.0.0 evaluation files, baseline configuration and original Top-5 results are unchanged. Keep held-out data closed. The owner approved development comparisons. No new independent split review is claimed. The [baseline](EXPERIMENT_LOG.md) uses 80 MiniLM vectors from the validated 40-page snapshot. All 30 development rankings matched the frozen run.
 
@@ -37,3 +37,7 @@ EX-008E complete. The selected 120B lock at c5b7236 supersedes the 20B choice fo
 ## Phase 9 · Await protected evaluation approval
 
 Phase 8 closed with owner approval at eea1911. [Development comparison](experiments/results/phase9/development.json) prepared at 6593eee. Selected 120B lock verified. All 91 tests passed with protected file and network access blocked. No protected questions, live model requests or ledger changes. Await approval of [EX-009](EXPERIMENT_LOG.md#ex-009-final-evaluation-plan-pending-approval). Phase 10 remains closed.
+
+## Phase 9 complete · Await Phase 10 approval
+
+EX-009 ran once with the selected lock. Runner 803f4ba, aggregates abb68ad. Strict 8/17 (47.06%), overall 10/20 (50%), 93 offline tests passed. All live permissions spent or closed. Preserve the protected split and [failure review](EXPERIMENT_LOG.md#ex-009-final-integrated-results). No tuning. Backend development requires separate authorization.

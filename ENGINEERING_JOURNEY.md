@@ -37,6 +37,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 8 | [Clarifying only material policy conditions](#clarifying-only-material-policy-conditions) | Partially resolved |
 | 8 | [Passing a clarification back to generation](#passing-a-clarification-back-to-generation) | Resolved in offline integration |
 | 8 | [Choosing a model with identical requests](#choosing-a-model-with-identical-requests) | Partially resolved |
+| 9 | [Complete evidence with incomplete final decisions](#complete-evidence-with-incomplete-final-decisions) | Unresolved |
 
 **Resolved** means verified within the stated scope. **Partially resolved** means a safeguard works but an issue remains. **Unresolved** means the cause, remedy or effectiveness is still open. **Rejected approach** records a tested alternative that did not meet the selection criterion.
 
@@ -57,7 +58,8 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 8 offline clarification | 30/30 (100%) development routes, 34/36 (94.44%) synthetic | Experimental, no generation retest |
 | 8 selected flow | 30/30 (100%) expected response types, 3/3 (100%) abstentions | Offline replay only |
 | 8 model only | 17/25 (68%) strict, 21/30 (70%) overall | Select 120B for future evaluation |
-| 9 preparation | [Evaluation boundary](#phase-9-evaluation-boundary) | Awaiting approval, no live results |
+| 9 preparation | [Evaluation boundary](#phase-9-evaluation-boundary) | Historical preparation checkpoint |
+| 9 final | 10/20 (50%) correct outcomes | Integrated held-out pass |
 
 ### Cumulative generation results
 
@@ -67,6 +69,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | Phase 8 control | 27/27 (100%) | 14/25 (56%) | 30/30 (100%) | 3/3 (100%) | 0/2 (0%) | 63/72 (87.5%) | 30/30 (100%) | 61/72 (84.72%) |
 | Phase 8 B rejected | 27/27 (100%) | 15/25 (60%) | 28/30 (93.33%) | 2/3 (66.67%) | 0/2 (0%) | 64/73 (87.67%) | 31/31 (100%) | 63/73 (86.3%) |
 | Phase 8 120B | 27/27 (100%) | 17/25 (68%) | 30/30 (100%) | 3/3 (100%) | 1/2 (50%) | 65/71 (91.55%) | 30/31 (96.77%) | 64/71 (90.14%) |
+| Phase 9 held-out integrated | 18/18 (100%) | 8/17 (47.06%) | 20/20 (100%) | 2/2 (100%) | 0/1 (0%) | 48/52 (92.31%) | 20/20 (100%) | 48/52 (92.31%) |
 
 The offline review adds no live measurements. Complete evidence is a primary retrieval metric. The three unsupported questions are excluded from it and scored separately for abstention.
 
@@ -1667,4 +1670,51 @@ I kept retrieval, the original prompt and the validator fixed and checked all 30
 
 ### Phase 9 evaluation boundary
 
-Preparation only. [Frozen comparison and approval plan](EXPERIMENT_LOG.md#ex-009-final-evaluation-plan-pending-approval). The [retrieval chart](experiments/results/phase9/retrieval.svg) separates the scoring correction from the five cases recovered through chunking. The [generation chart](experiments/results/phase9/generation.svg) compares historical pre-router runs. See [model selection](#choosing-a-model-with-identical-requests) for the eight remaining strict errors, including the wrong time-correction recipient, and the citation loss from a claim-free clarification. Local threshold clarification resolves the policy branch without eliciting the exact number. No final integrated live results exist yet.
+Preparation only. [Frozen comparison and approval plan](EXPERIMENT_LOG.md#ex-009-final-evaluation-plan-pending-approval). The [retrieval chart](experiments/results/phase9/retrieval.svg) separates the scoring correction from the five cases recovered through chunking. The [generation chart](experiments/results/phase9/generation.svg) compares historical pre-router runs. See [model selection](#choosing-a-model-with-identical-requests) for the eight remaining strict errors, including the wrong time-correction recipient, and the citation loss from a claim-free clarification. Local threshold clarification resolves the policy branch without eliciting the exact number. This preparation checkpoint predates the final results below.
+
+### Complete evidence with incomplete final decisions
+
+**1. Phase 9 · Unresolved** EX-009. Final measurement complete.
+
+**2. Problem** Determine whether the selected configuration supplies complete first-turn answers on previously reserved cases.
+
+**3. Initial approach** Freeze code, weights revision, request parameters and scoring before opening the split. Score the integrated flow once with no session history.
+
+**4. Observed failure** Nine answerable cases failed strict scoring. The one ambiguous case received a premature answer. A local clarification interrupted a different, answerable request.
+
+**5. Verified cause** All labeled evidence reached the retrieved set. Missing qualifications, unsupported inferences and wrong routing explain the scored failures. The local notice rule matched an unrelated retrieved section. The underlying model reasoning is unknown.
+
+**6. Alternatives evaluated** Earlier development comparisons informed the freeze. No alternatives were run on the protected split.
+
+**7. Selected solution** Retain the frozen configuration and report the limitations. Separate provider timings from local routing. No answer-quality fix is claimed.
+
+**8. Selection rationale** Changing behavior using protected outcomes would compromise the final measurement.
+
+**9. Comparison** Different samples and routing conditions. These are descriptive results, not an optimization experiment.
+
+| Role | Metric | Development 120B before routing | Final integrated |
+|---|---|---:|---:|
+| Primary | Complete retrieval | 27/27 (100%) | 18/18 (100%) |
+| Primary | Strict correctness | 17/25 (68%) | 8/17 (47.06%) |
+| Primary | Overall correctness | 21/30 (70%) | 10/20 (50%) |
+| Primary | Clarification | 1/2 (50%) | 0/1 (0%) |
+| Preserved | Abstention | 3/3 (100%) | 2/2 (100%) |
+| Preserved | Valid outputs | 30/30 (100%) | 20/20 (100%) |
+| Trade-off | Useful citations | 30/31 (96.77%) | 20/20 (100%) |
+| Trade-off | Median full turn ms | 870.69 | 1,161.19 |
+
+**10. Differences** Strict correctness was 20.94 percentage points lower and overall correctness 20 points lower. Different denominators and split composition preclude attributing these gaps to a configuration change.
+
+**11. Validation** 93 tests passed offline. Independently reconciled the 19 provider reservations with private checkpoint positions. Release checks and scorer replay passed.
+
+**12. Limitations** Small synthetic split, one manual review, no follow-up evaluation and no live injection suite. A citation needs to support only one applicable claim to earn credit.
+
+**13. Lesson** Evaluate the full decision, including when the system asks a question. Count evidence and factual omissions separately.
+
+**14. Interview question and answer**
+
+*How can complete retrieval coexist with only half the outcomes being correct?*
+
+I evaluated twenty reserved questions once after freezing the system. All eighteen evidence-bearing cases retrieved their supporting passages. Strict scoring still required every relevant condition. Some responses stated the correct result but omitted eligibility limits or calculation steps. The router also interrupted an answerable request while the model assumed a missing detail elsewhere. Ten outcomes passed, including two appropriate abstentions. I reported the failures separately and left the configuration unchanged so the evaluation remained independent of subsequent design decisions.
+
+**15. Implementation and evidence** [Run](scripts/final_phase9.py) · [Scoring](scripts/score_final_phase9.py) · [Final aggregate](experiments/results/phase9/final.json) · [Failure review](EXPERIMENT_LOG.md#ex-009-final-integrated-results)

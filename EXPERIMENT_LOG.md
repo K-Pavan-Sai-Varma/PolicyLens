@@ -432,3 +432,28 @@ The owner approved one availability check and 30 attempts under 58,751 tokens. T
 **Scoring** follows [the frozen protocol](EVALUATION.md). Use first-hit page gains at four slots for Hit, Recall, Precision, MRR and nDCG over evidence-bearing questions. Report complete evidence as primary and interval-based excerpt coverage separately. Score strict correctness over all answerable cases, overall over all 20, claim support and citation coverage over factual claims, citation accuracy over references. Report abstention, false abstention, clarification, validation and relevance with actual denominators. Never credit unavailable as an abstention. Record local versus generated dispositions, retrieved evidence, failure reasons, median and p95 retrieval, generation and end-to-end times excluding deliberate pacing, actual attempts, input/output tokens and cost. Keep the 12 offline security cases separate. Report incomplete runs explicitly and publish only reviewed aggregates.
 
 [Development JSON](experiments/results/phase9/development.json) · [Retrieval chart](experiments/results/phase9/retrieval.svg) · [Generation chart](experiments/results/phase9/generation.svg). Rebuild with `python -B -m scripts.summary_phase9` in the activated environment. Timings are from separate historical runs. Original context length was reconstructed. The two charts contain no protected results.
+
+## EX-009 Final integrated results
+
+Owner approved one pass from f13c30c and a one-time local daily allowance of 50 for EX-009 only. Verified the selected lock and release before scoring. The PDF audit validated 31 excerpts including 13 table questions, split-exclusive evidence pages, unique intents, normalized question separation and no outstanding review flags. This does not guarantee semantic independence. No changes to the pipeline or protocol. Private first-turn records and manual annotations remain under ignored .cache/phase9. The [aggregate](experiments/results/phase9/final.json) and [chart](experiments/results/phase9/final.svg) contain no raw cases. Regenerate the chart offline with `python -B -m scripts.chart_final_phase9`. Do not repeat the live run.
+
+The owner confirmed Free without overages and 30 prior 120B requests using 42,595 tokens. Even charging all prior model usage against the current daily window left 70 requests and 157,405 tokens before this run. Headers confirmed 100 daily requests and 8,000 minute tokens. First and last responses reported 71 and 53 requests remaining. First to last completion 2026-12-22 06:11:48–06:30:45 UTC. Local reservations matched all 19 dispatches. Shared ledger 120 to 139 total, 49 today. Zero retries. 24,179 input and 2,177 completion tokens, ₹0. Unused allowance expires with this run.
+
+**Retrieval.** Hit@4 and recall@4 100%, precision@4 29.17%, MRR 0.9722, nDCG@4 0.9785. Complete evidence 18/18 (100%), excerpts 31/31 (100%). Mean context 892.95 encoder tokens across 20. The two unsupported cases have no gold pages.
+
+**Integrated outcomes.** Strict 8/17 (47.06%), overall 10/20 (50%), abstention 2/2 (100%), false abstention 0/17 (0%), clarification 0/1 (0%), response type 18/20 (90%), topical relevance and delivered responses 20/20 (100%). The one unnecessary local question is topically related but fails the requested decision. Supported and citation-covered claims each 48/52 (92.31%). Useful citations 20/20 (100%). Structural validity and partial citation support do not guarantee complete advice. Separate offline security replay 12/12 (100%) expected dispositions. No live adversarial testing.
+
+**Timing.** Median / nearest-rank p95 ms for retrieval 37.02 / 48.29 (20), provider generation 1,120.11 / 1,704.53 (19), full turn 1,161.19 / 1,669.40 (20). Excludes startup and deliberate pacing. Different populations explain how the provider p95 can exceed full-turn p95. The original scorer expected a provider duration on every response. The adapter preserves scoring and replaces that timing summary with actual calls only.
+
+**Failure review.** Each item below is a distinct failed decision. No protected identifiers, source quotes or question text are reproduced.
+
+- Direct 3/4 (75%). A target became an absolute deadline despite an exception.
+- Paraphrases 3/4 (75%). The response omitted binding local precedence and inferred that a decision was pending. A separate passing answer gave all required installation safeguards but incompletely described joint exception authority. Counted against faithfulness.
+- Eligibility 0/3 (0%). One answer omitted the age boundary, another gave the right capped amount without the required normal percentage and calculation, and the third missed a prerequisite before payment.
+- Multi-document 2/3 (66.67%). Correct headline decisions omitted the grade tenure test and lack of guaranteed payout.
+- Exceptions 0/2 (0%). One explanation omitted both amount and frequency limits. The local router selected an unrelated notice condition from another retrieved section and asked for a nonessential attribute, preventing an answer.
+- Ambiguous 0/1 (0%). The system selected one schedule route without asking which change applied. The cited time was valid for that route alone.
+- Version 0/1 (0%). Current cap and regular expiry were correct, but the prior transfer boundary was missing.
+- Unsupported 2/2 (100%). Both declined appropriately.
+
+Single-review judgments include distinguishing missing facts from unsupported additions. Neither the model's internal causes nor population-wide performance are established. No tuning followed this review.
