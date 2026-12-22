@@ -26,7 +26,7 @@ To change the backend origin copy [.env.example](.env.example) to `.env.local` h
 
 [React components](src/main.jsx) render suggestions, messages, a native source dialog and a composer. [CSS](src/style.css) adapts the layout. [HTTP adapter](src/api.js) checks liveness and readiness every 30 seconds. Ready reflects configuration. Provider availability and remaining quota are unknown. An unavailable provider and exhausted quota can share a 503 response.
 
-Only the current question or one-use reply goes to FastAPI. Pending choices replace the composer. New chat cancels the browser request and clears memory. Server work may continue. Reload loses history. Requests time out after 90 seconds with no automatic retry. Restart the original question after a failed follow-up.
+Only the current question or one-use reply goes to FastAPI. Pending choices replace the composer. New chat cancels the browser request and clears memory. Server work may continue. Reload loses history. Requests time out after 90 seconds with no automatic retry. Restart the original question after expiration or a non-recoverable follow-up failure.
 
 Markdown supports lists and tables. Raw HTML, remote images and model-provided links are suppressed. The numbered sources use backend metadata and exact PDF paths. View opens a new tab and download uses the attachment route. Page fragment support varies by viewer. Read the excerpt and check the original document.
 
@@ -45,7 +45,7 @@ The final command includes the mocked scenarios and starts a temporary generatio
 
 ## Manual demonstration before deployment
 
-Keep generation off until separate approval, current Free account verification and fresh ledger headroom. Read [operational limits](../API.md#operational-limits). The browser does not enforce cumulative token spend. Use a supervised run with usage checks between requests. Stop if remaining headroom is unknown. Never reset the ledger.
+Keep generation off until separate approval, current Free account verification and fresh ledger headroom. Read [operational limits](../API.md#operational-limits). The server enforces cumulative demo reservations. Use a supervised run with usage checks between requests. Stop if remaining headroom is unknown. Never reset the ledger.
 
 Use fictional questions and New chat between scenarios. These are manual probes, without reference answers.
 
@@ -57,4 +57,4 @@ Use fictional questions and New chat between scenarios. These are manual probes,
 | Unsupported | Does Asteron pay for pet grooming? | Check for abstention and unsupported claims. |
 | Citation | How do I submit a travel expense claim? | Select a numbered source, check its excerpt, version and page, then view and download the PDF. |
 
-Allow at least 61 seconds between generation attempts. A disabled response is an operational check only. Record discrepancies without adjusting the frozen model.
+Ask consecutive questions when capacity permits. A temporary limit preserves your input and shows a countdown. Resubmit manually once it ends. A disabled response is an operational check only. Record discrepancies without adjusting the frozen model.

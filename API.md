@@ -41,15 +41,15 @@ $first
 A first turn accepts only `question` (1–1,000 characters and at most 256 encoder tokens). Send standard JSON with Content-Length up to 8 KiB. Each new question starts a new event.
 
 - `answer` contains plain text and validated citations. Each carries document ID and name, filename, physical page, section ID and heading, policy version, effective date, excerpt, view URL and download URL. Resolve both relative URLs against the API origin. Browser support for PDF page fragments varies.
-- `clarify` returns a random one-use `session_id`. Send `{"session_id":"<returned token>","reply":"domestic"}` to the same route using an offered choice. If choices are empty, send a short text reply (maximum 300 characters). Use the newest token for nested questions. Tokens are consumed even on an invalid choice or subsequent failure. Restart the original question if necessary.
+- `clarify` returns a random one-use `session_id`. Send `{"session_id":"<returned token>","reply":"domestic"}` to the same route using an offered choice. If choices are empty, send a short text reply (maximum 300 characters). Use the newest token for nested questions. Temporary HTTP 429 responses preserve the pending token. Invalid choices and other subsequent failures consume it. Restart the original question if necessary.
 - `insufficient` declines to infer policy without supporting evidence. `refuse` blocks unsafe or unsupported actions. Neither is a provider outage.
 - Errors contain `code`, `message` and `request_id`. Responses also carry `X-Request-ID`. Handle unknown policy (404), expired session (409), body size (413), malformed input or token overflow (422), busy or throttled (429), unexpected failure (500) and unavailable runtime or generation (503). Never render model text as HTML.
 
 ## Operational limits
 
-[Example settings](.env.example) use local environment variables or ignored .env. Keep live mode off without explicit inference approval. Generation requires POLICYLENS_LIVE=true, a server-only GROQ_API_KEY, current GROQ_FREE_CONFIRMED_UTC and GROQ_CALL_BUDGET between 1 and 30 inclusive. The shared UTC ledger counts earlier attempts and reserves before sending, with at least 61 seconds between calls. The budget is a daily total. Confirm actual free headroom and no paid overages separately. No retries or automatic fallback. Disabled mode permits documentation, policy PDFs, local clarification and refusal. Answers needing inference return 503.
+[Example settings](.env.example) use local environment variables or ignored .env. Keep live mode off without explicit inference approval. Generation requires POLICYLENS_LIVE=true, a server-only GROQ_API_KEY, current GROQ_FREE_CONFIRMED_UTC and GROQ_CALL_BUDGET between 1 and 30 inclusive. The shared UTC ledger counts earlier attempts and reserves before sending, using the [rolling quota adapter](app/api/quota.py). The budget is a daily total. Confirm actual free headroom and no paid overages separately. No retries or automatic fallback. Disabled mode permits documentation, policy PDFs, local clarification and refusal. Answers needing inference return 503.
 
-Set POLICYLENS_ORIGINS to a JSON array of explicit origins, e.g. `["http://localhost:5173"]`. Default is empty. No credentialed CORS. Limit valid chat submissions with POLICYLENS_CHAT_RPM (default 10 per client address), two concurrent turns and 60 PDF requests per minute per address. POLICYLENS_SESSION_SECONDS defaults to 600. A maximum of 256 pending events is held in memory. Expired tokens cease working and stale entries are discarded on access or insertion. Restart clears state. Single worker only. Do not expose directly as a public service.
+Set POLICYLENS_ORIGINS to a JSON array of explicit origins, e.g. `["http://localhost:5173"]`. Default is empty. No credentialed CORS. Limit valid chat submissions with POLICYLENS_CHAT_RPM (default 10 per client address), one in-flight chat turn per worker and 60 PDF requests per minute per address. POLICYLENS_SESSION_SECONDS defaults to 600. A maximum of 256 pending events is held in memory. Expired tokens cease working and stale entries are discarded on access or insertion. Restart clears state. Single worker only. Do not expose directly as a public service.
 
 ## Verification
 
@@ -59,3 +59,11 @@ python -B -m unittest discover -s tests/integration
 ```
 
 HTTP tests use mocked provider responses. The retrieval integration check uses real local CPU search against frozen development rankings. No live answer quality is inferred from these tests.
+
+### Chat quota behavior
+
+The API and local demo share SQLite reservations under BEGIN IMMEDIATE. The [published Groq Free limits](https://console.groq.com/docs/rate-limits) for GPT-OSS 120B are 10 requests and 8,000 tokens per minute, 100 requests and 200,000 tokens per day. Check organization-wide headroom separately. This ledger can observe only local activity. The normal 30-attempt UTC guard and the dated demo's separate 59 total, 10 additional and 20,000 additional token caps remain in force. The verified December 22 pre-demo total was 68,951 tokens for 49 attempts.
+
+The API checks rolling 60-second and 24-hour usage. For each request it reserves input bytes plus 512 framing tokens plus the frozen output cap. Reported usage replaces the reservation. Uncertain calls retain the full reservation. Legacy calls without per-request counters use conservative estimates. The frozen evaluation scripts retain their original pacing.
+
+Temporary 429 responses include Retry-After in seconds, exposed through CORS. A busy worker advises checking again in one second. Groq's integer Retry-After takes precedence on upstream throttling, with a 60-second fallback if missing. A subsequent attempt must still fit local limits. A quota_exhausted response has no countdown. Check daily headroom or shorten an oversized question. No automatic retry. Use a single worker sharing the same ledger. Session TTL, eviction, restarts and other organization activity still apply.

@@ -39,6 +39,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 8 | [Choosing a model with identical requests](#choosing-a-model-with-identical-requests) | Partially resolved |
 | 9 | [Complete evidence with incomplete final decisions](#complete-evidence-with-incomplete-final-decisions) | Unresolved |
 | 10 | [Serving the frozen pipeline safely](#serving-the-frozen-pipeline-safely) | Resolved locally |
+| 11 | [Quota-aware chat](#quota-aware-chat) | Resolved locally |
 | 11 | [One-use follow-ups in the browser](#one-use-follow-ups-in-the-browser) | Resolved locally |
 
 **Resolved** means verified within the stated scope. **Partially resolved** means a safeguard works but an issue remains. **Unresolved** means the cause, remedy or effectiveness is still open. **Rejected approach** records a tested alternative that did not meet the selection criterion.
@@ -63,6 +64,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 9 preparation | [Evaluation boundary](#phase-9-evaluation-boundary) | Historical preparation checkpoint |
 | 9 final | 10/20 (50%) correct outcomes | Integrated held-out pass |
 | 10 FastAPI | 30/30 (100%) development rankings matched | Mocked generation only |
+| 11 local demo | 112/112 (100%) Python tests and 4/4 (100%) client tests passed | Mocked throttling only |
 | 11 React | 4/4 (100%) client unit checks and Chrome scenarios passed | Disabled local generation, no rescoring |
 
 ### Cumulative generation results
@@ -1810,3 +1812,47 @@ I reused the existing CPU search and compared each response's four retrieved chu
 I inspected the API contract and found that each clarification token works once, including when generation subsequently fails. I kept the latest token in memory, cleared it on submission and associated each response with its active request. Browser fixtures verified nested replies and reset during a delayed response. A local server then returned a real clarification and the expected disabled-generation error. Both PDF routes worked. These checks establish client behavior while answer quality remains limited by the earlier evaluation.
 
 **15. Evidence** [React](frontend/src/main.jsx) · [Adapter](frontend/src/api.js) · [Browser checks](frontend/tests/browser.js) · [HTTP contract](API.md)
+
+## Quota-aware chat
+
+**1. Phase and challenge** Phase 11 local demonstration · Resolved locally.
+
+**2. Problem** Consecutive questions were blocked even when the account had spare capacity.
+
+**3. Initial approach** Separate generation attempts by 61 seconds.
+
+**4. Observed limitation** A temporary refusal could also consume a pending clarification.
+
+**5. Verified cause** Both launch paths checked the last timestamp. The API removed the session before dispatch and React cleared the input.
+
+**6. Alternatives** A request-only counter misses long contexts. Automatic retries conflict with the approved budget.
+
+**7. Solution** Reserve request and token capacity transactionally, settle actual usage, and restore the pending turn on throttling.
+
+**8. Rationale** The existing ledger survives restarts and lets the browser display a server-supplied retry interval.
+
+**9. Comparison**
+
+| Role | Metric | Before | After |
+|---|---|---|---|
+| Primary | Mandatory spacing with adequate capacity | 61 s | 0 s |
+| Primary | Historical complete evidence | 18/18 (100%) | No retest |
+| Preserved | Historical strict answers and abstention | 8/17 (47.06%), 2/2 (100%) | No retest |
+| Preserved | Demo attempts, tokens, retries | 10, 20,000, 0 | Unchanged |
+| Trade-off | Concurrent chat turns | 2 | 1 |
+
+**10. Change** Removed 61 seconds (100%) of unconditional spacing. No live latency gain measured.
+
+**11. Validation** 83 unit and 29 integration tests passed. Four client checks, production build and mocked Chrome scenarios passed. After 17.3 simulated seconds, a token-constrained request returned a 43-second wait. The next eligible request succeeded without charging the local rejection.
+
+**12. Limitations** Conservative estimates can delay valid requests. External consumers remain invisible until provider feedback. Session state is transient.
+
+**13. Lesson** Reserve before dispatch and distinguish a local rejection from a dispatched attempt.
+
+**14. Interview question and answer**
+
+*How did you make chat more responsive while protecting the free budget?*
+
+I traced a mandatory delay to a timestamp check shared by all questions regardless of size. I replaced it in the application with transactional reservations for both requests and tokens. The browser shows the remaining wait and keeps the pending reply available for manual submission. Mocked tests admitted consecutive requests with sufficient capacity and rejected oversized bursts without spending another slot. This eliminated the fixed delay, while conservative estimates and a single active chat turn still constrain throughput.
+
+**15. Evidence** [Quota adapter](app/api/quota.py) · [Mock ledger](tests/unit/test_manual_demo.py) · [HTTP](tests/integration/test_http.py) · [Chrome](frontend/tests/browser.js)
