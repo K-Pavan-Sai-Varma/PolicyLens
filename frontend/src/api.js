@@ -38,7 +38,7 @@ export function errorMessage(status, code) {
   if (status === 409) return 'This follow-up expired. Please ask your original question again.'
   if (status === 422 || status === 413) return 'Check your input and try a shorter question.'
   if (code === 'quota_exhausted') return 'The generation quota is exhausted. Please try later.'
-  if (status === 429) return 'Too many requests. Wait a minute before trying again.'
+  if (status === 429) return 'Too many requests. Please try again shortly.'
   if (code === 'generation_disabled') return 'Answer generation is disabled. PolicyLens can still ask local clarification questions.'
   if (code === 'generation_unavailable') return 'Generation is unavailable. The service may be offline or its quota may be exhausted.'
   if (status === 503) return 'The policy service is not ready. Please try again later.'
@@ -69,6 +69,10 @@ export async function chat(input, follow, signal) {
       : 'Cannot reach PolicyLens. Check your connection and the API address.' }
   }
   const data = await response.json().catch(() => null)
+  if (response.status === 429 && data?.code !== 'quota_exhausted') {
+    const seconds = Number(response.headers.get('Retry-After'))
+    return { wait: Number.isFinite(seconds) && seconds > 0 ? Math.ceil(seconds) : 1 }
+  }
   if (!response.ok) return { error: errorMessage(response.status, data?.code) }
   try { return parseReply(data) }
   catch { return { error: 'The response could not be verified. Please try again later.' } }

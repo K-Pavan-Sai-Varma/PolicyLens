@@ -74,3 +74,6 @@ blockquote {margin:18px 0;padding:16px;border-left:3px solid #316ce5;background:
  textarea {padding:10px 4px}
  .notice {font-size:11px;margin-top:8px}
 }
+
+.delay {text-align:center;color:#82420d;background:#fff4dc;padding:8px;border-radius:10px;margin-bottom:8px}
+button:disabled {cursor:default;opacity:.65}

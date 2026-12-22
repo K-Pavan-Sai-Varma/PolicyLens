@@ -33,7 +33,7 @@ try {
     if(url.origin===web) return route.continue()
     if(url.origin!==api) return route.abort()
     if(local) return route.continue()
-    const json = (data,status=200)=>route.fulfill({status,json:data,headers:{'Access-Control-Allow-Origin':web}})
+    const json = (data,status=200)=>route.fulfill({status,json:data,headers:{'Access-Control-Allow-Origin':web,'Access-Control-Expose-Headers':'Retry-After','Retry-After':'2'}})
     if(url.pathname==='/health') return json({status:'ok'})
     if(url.pathname==='/ready') return json({status:'ready'})
     payload=request.postDataJSON()
@@ -53,6 +53,10 @@ try {
   await click(/Leave & attendance/)
   await see('one')
   assert.ok(payload.question)
+  reply={status:429,body:{code:'rate_limit'}}
+  await click('one')
+  await see(/Try again in 2 seconds/)
+  assert.ok(await page.getByRole('button',{name:'one',exact:true}).isDisabled())
   reply={body:{...clarification,session_id:'b'.repeat(43),choices:[],answer:'Test detail?'}}
   await click('one')
   await see('Test detail?')
@@ -81,12 +85,18 @@ try {
     await see('Test '+status)
     assert.deepEqual(payload,{question:'test'})
   }
-  for(const [status,code,match] of [[429,'busy',/Too many/],[503,'generation_unavailable',/quota may/],
+  for(const [status,code,match] of [[503,'generation_unavailable',/quota may/],
     [503,'quota_exhausted',/quota is/],[409,'session_expired',/expired/],[0,'',/Cannot reach/]]){
     reply=status?{status,body:{code}}:'network'
     await ask('test')
     await see(match)
   }
+  reply={status:429,body:{code:'rate_limit'}}
+  await ask('preserve draft')
+  await see(/Try again in 2 seconds/)
+  assert.equal(await box.inputValue(),'preserve draft')
+  assert.ok(await page.getByRole('button',{name:'Send message'}).isDisabled())
+  await page.locator('.delay').waitFor({state:'hidden'})
   reply='slow'
   await ask('reset')
   await see('Checking policies…')

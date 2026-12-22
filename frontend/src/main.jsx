@@ -46,13 +46,13 @@ const suggestions = [
   ['plane','Travel & expenses','What is my hotel limit?'],
   ['heart','Health benefits','Who is covered by my health insurance?']
 ]
-function Welcome({send}){
+function Welcome({send,waiting}){
   return <section className="welcome">
     <img src="/policies.svg" className="hero" alt=""/>
     <h1>What would you like to know?</h1>
     <p>Ask about Asteron’s HR policies and check the original sources.</p>
     <div className="grid">{suggestions.map(([icon,title,q])=>
-      <button key={title} onClick={()=>send(q)}>
+      <button disabled={waiting} key={title} onClick={()=>send(q)}>
         <span className="tile"><Icon name={icon}/></span>
         <span><b>{title}</b>{q}</span><Icon name="arrow"/>
       </button>)}</div>
@@ -100,6 +100,17 @@ function App(){
   const [draft,edit] = useState('')
   const [follow,pending] = useState(null)
   const [busy,loading] = useState(false)
+  const [until,block] = useState(0)
+  const [now,tick] = useState(Date.now)
+  const wait = Math.max(0, Math.ceil((until-now)/1000))
+  useEffect(()=>{
+    if (!until) return
+    const timer = setInterval(()=>{
+      tick(Date.now())
+      if(Date.now() >= until) block(0)
+    },250)
+    return ()=>clearInterval(timer)
+  },[until])
   const request = useRef()
   const thread = useRef()
   const input = useRef()
@@ -115,7 +126,7 @@ function App(){
     requestAnimationFrame(()=>input.current?.focus())
   }
   async function send(value){
-    if(!value.trim() || request.current) return
+    if(!value.trim() || request.current || wait) return
     const controller = new AbortController()
     request.current=controller
     loading(true); edit(''); pending(null)
@@ -123,6 +134,16 @@ function App(){
     const result = await chat(value.trim(),follow,AbortSignal.any([controller.signal,AbortSignal.timeout(90000)]))
     if(request.current!==controller) return
     request.current=null
+    if(result.wait){
+      const start = Date.now()
+      tick(start)
+      block(start + result.wait*1000)
+      update(list=>list.slice(0,-1))
+      pending(follow)
+      if(!choices) edit(value)
+      loading(false)
+      return
+    }
     update(list=>[...list,result])
     pending(result.follow); loading(false)
   }
@@ -134,11 +155,14 @@ function App(){
       {items.length ? <section className="thread" role="log" aria-label="Conversation">
         {items.map((item,i)=><Message key={i} item={item}/>)}
         {busy && <p role="status" className="loading">Checking policies…</p>}
-      </section> : <Welcome send={send}/>}
+      </section> : <Welcome send={send} waiting={wait>0}/>}
     </main>
     <footer>
+      {wait>0 && <div role="status" className="delay">
+        Too many requests. Try again in {wait} {wait===1?'second':'seconds'}.
+      </div>}
       {follow && <div className="row">{follow.choices.map(choice=>
-        <button key={choice} onClick={()=>send(choice)}>{choice.replaceAll('_',' ')}</button>)}
+        <button disabled={wait>0} key={choice} onClick={()=>send(choice)}>{choice.replaceAll('_',' ')}</button>)}
         <button onClick={()=>pending(null)}>Cancel follow-up</button></div>}
       {!choices && <form onSubmit={e=>{e.preventDefault(); send(draft)}}>
         <textarea ref={input} disabled={busy} rows="1" aria-label="Message" maxLength={follow?300:1000}
@@ -150,7 +174,7 @@ function App(){
               send(draft)
             }
           }}/>
-        <button disabled={busy||!draft.trim()} aria-label="Send message"><Icon name="send"/></button>
+        <button disabled={busy||wait>0||!draft.trim()} aria-label="Send message"><Icon name="send"/></button>
       </form>}
       <div className="notice"><Icon name="info"/>Demo using synthetic HR policies. Answers may be incomplete or incorrect.</div>
     </footer>
