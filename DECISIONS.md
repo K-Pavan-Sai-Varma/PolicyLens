@@ -39,3 +39,5 @@
 24. Owner accepted GPT-OSS 120B and closed Phase 8. Use selected-120b.json for EX-009. Keep phase9.json as the historical parent. Report the single integrated evaluation separately from development generation and offline safeguards. No tuning on protected outcomes.
 
 25. Close EX-009 after the single approved pass. Retain the selected settings. No rerun or adaptation to protected questions. Preserve private review records locally and use only aggregate metrics and generalized limitations for portfolio reporting.
+
+26. Use one FastAPI process, pinned incremental web dependencies, cached CPU search, memory-only clarification tokens and canonical PDF bytes. Require a separate live opt-in and retain the shared generation ledger. No identity service or new retrieval implementation.

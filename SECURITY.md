@@ -10,3 +10,7 @@
 |Slow or repeated requests exhaust CPU|Limit sizes, concurrency and rates. Set timeouts, bound transient retries within budget, respect retry-after and checkpoint evaluation progress.|
 
 No real HR data is authorized. Residual risks include prompt manipulation, inaccurate reasoning, external retention, quota changes and viewer differences. Block release on credential leakage, arbitrary file access or unsupported paid use.
+
+## Local backend scope
+
+[Phase 10 limits](API.md#operational-limits) are process-local. Treat session tokens as temporary bearer secrets. They authorize no HR action. Serve only startup-verified PDF bytes by exact catalog ID. The application logs request ID, method, route template, HTTP status, outcome and duration. Disable separate access logs as documented. Never log bodies, session tokens or provider payloads. CORS does not authenticate users. Free quota and proxy trust require separate checks before any public demo.

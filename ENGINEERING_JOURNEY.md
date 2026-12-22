@@ -38,6 +38,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 8 | [Passing a clarification back to generation](#passing-a-clarification-back-to-generation) | Resolved in offline integration |
 | 8 | [Choosing a model with identical requests](#choosing-a-model-with-identical-requests) | Partially resolved |
 | 9 | [Complete evidence with incomplete final decisions](#complete-evidence-with-incomplete-final-decisions) | Unresolved |
+| 10 | [Serving the frozen pipeline safely](#serving-the-frozen-pipeline-safely) | Resolved locally |
 
 **Resolved** means verified within the stated scope. **Partially resolved** means a safeguard works but an issue remains. **Unresolved** means the cause, remedy or effectiveness is still open. **Rejected approach** records a tested alternative that did not meet the selection criterion.
 
@@ -60,6 +61,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 8 model only | 17/25 (68%) strict, 21/30 (70%) overall | Select 120B for future evaluation |
 | 9 preparation | [Evaluation boundary](#phase-9-evaluation-boundary) | Historical preparation checkpoint |
 | 9 final | 10/20 (50%) correct outcomes | Integrated held-out pass |
+| 10 FastAPI | 30/30 (100%) development rankings matched | Mocked generation only |
 
 ### Cumulative generation results
 
@@ -1718,3 +1720,47 @@ Preparation only. [Frozen comparison and approval plan](EXPERIMENT_LOG.md#ex-009
 I evaluated twenty reserved questions once after freezing the system. All eighteen evidence-bearing cases retrieved their supporting passages. Strict scoring still required every relevant condition. Some responses stated the correct result but omitted eligibility limits or calculation steps. The router also interrupted an answerable request while the model assumed a missing detail elsewhere. Ten outcomes passed, including two appropriate abstentions. I reported the failures separately and left the configuration unchanged so the evaluation remained independent of subsequent design decisions.
 
 **15. Implementation and evidence** [Run](scripts/final_phase9.py) · [Scoring](scripts/score_final_phase9.py) · [Final aggregate](experiments/results/phase9/final.json) · [Failure review](EXPERIMENT_LOG.md#ex-009-final-integrated-results)
+
+### Serving the frozen pipeline safely
+
+**1. Phase 10 · Resolved for local integration**
+
+**2. Problem** Expose chat and original PDFs without changing measured retrieval or giving a client filesystem access.
+
+**3. Initial approach** Reuse the verified chunk builder, encoder, ranking, clarification and generation flow behind a typed HTTP boundary.
+
+**4. Observed limitation** The evaluation runner built a separate index for each run. A browser also needs stable source URLs and a way to return clarification choices across requests.
+
+**5. Verified cause** The runner used a random storage directory. The selected flow accepts same-event declarations but stores no session state.
+
+**6. Alternatives evaluated** Compared fresh CPU retrieval with recorded development rankings and checked a persistent restart. No alternate model or search strategy was evaluated.
+
+**7. Selected solution** Keep one catalog-bound Chroma collection, scope pending questions to one-use tokens and resolve document IDs from verified bytes.
+
+**8. Selection rationale** This keeps ranking and source validation reusable and limits the amount of employee information stored.
+
+**9. Before and after**
+
+| Role | Measure | Frozen pipeline | FastAPI |
+|---|---|---|---|
+| Primary | Complete retrieval on development | 27/27 (100%) | Preserved through identical hits |
+| Primary | Top-4 results | 30 reference rankings | 30/30 matched (100%) |
+| Preserved | Held-out strict correctness | 8/17 (47.06%) | No retest |
+| Preserved | Held-out abstention | 2/2 (100%) | No retest |
+| Trade-off | Pending clarification | Caller-managed | Bounded single-process memory |
+
+**10. Change** Zero changed development rankings (0%). No new generation measurement.
+
+**11. Validation** All 105 tests passed. The localhost smoke test checked five OpenAPI paths, documentation, local clarification and PDF access. The in-process test completed a mocked turn and verified both PDF dispositions. A network guard initially blocked Windows asyncio's internal socket pair. Permitting loopback restored the test with external sockets blocked.
+
+**12. Limitations** One worker, no identity guarantees and no live availability probe. The previous 10/20 (50%) overall result still limits the claims we can make.
+
+**13. Lesson** Verify the adapter separately from model quality.
+
+**14. Interview question and answer**
+
+*How did you check that serving the model through an API preserved the original behavior?*
+
+I reused the existing CPU search and compared each response's four retrieved chunks with thirty frozen development rankings. All matched, including source metadata. I tested the HTTP layer with a mocked provider so I could exercise invalid citations, outages and clarification replies without using quota. A separate local server check verified the PDF and documentation routes. These checks establish that the adapter preserves retrieval and handles common errors. They do not establish stronger HR advice or multi-worker reliability.
+
+**15. Implementation and evidence** [Contract](API.md) · [Runtime](app/api/runtime.py) · [Ranking check](tests/integration/test_api_runtime.py) · [HTTP tests](tests/integration/test_http.py)

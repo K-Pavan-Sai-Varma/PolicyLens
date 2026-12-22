@@ -41,3 +41,7 @@ Phase 8 closed with owner approval at eea1911. [Development comparison](experime
 ## Phase 9 complete · Await Phase 10 approval
 
 EX-009 ran once with the selected lock. Runner 803f4ba, aggregates abb68ad. Strict 8/17 (47.06%), overall 10/20 (50%), 93 offline tests passed. All live permissions spent or closed. Preserve the protected split and [failure review](EXPERIMENT_LOG.md#ex-009-final-integrated-results). No tuning. Backend development requires separate authorization.
+
+## Phase 10 complete · Milestone 5 review
+
+The owner approved Phase 9 and authorized backend work from 4ec51f0. Commits cbb8022, b80c534 and 5e5ecc7 add locked dependencies, the local runtime and [FastAPI contract](API.md). All 105 tests passed. Verified localhost Uvicorn with generation disabled. No live calls, new evaluation or change to the 120B lock. Await milestone 5 review and explicit Phase 11 approval.
