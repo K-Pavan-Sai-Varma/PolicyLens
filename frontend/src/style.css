@@ -1,0 +1,76 @@
+* {box-sizing:border-box}
+body {margin:0;background:#f8fafd;color:#142341;font:15px/1.55 'Inter Variable',sans-serif}
+#root {height:100dvh;display:flex;flex-direction:column}
+button,a,textarea {font:inherit;color:inherit}
+button,a {display:inline-flex;align-items:center;gap:8px;border:1px solid #dae2ed;background:white;border-radius:10px;padding:9px 14px;cursor:pointer;text-decoration:none;font-weight:550;font-size:14px}
+button:hover,a:hover,[aria-pressed=true] {border-color:#83adff;background:#f0f6ff;color:#144ecc}
+:focus-visible {outline:3px solid #2664df;outline-offset:2px}
+svg {flex:none}
+header,.bar,.brand,.connection,.notice {display:flex;align-items:center}
+header {padding:17px 4%;background:white;border-bottom:1px solid #e3e9f2}
+.brand {gap:10px;font-size:22px;letter-spacing:-.8px}
+.brand img {width:37px}
+.subtitle {border-left:1px solid #dae2ef;padding-left:18px;margin-left:18px;color:#52637c;font-size:14px}
+.connection {margin:0 22px 0 auto;color:#4d5d76;font-size:13px;gap:8px}
+.connection:before {content:'';width:8px;height:8px;border-radius:50%;background:#d28b21}
+.ready:before {background:#169965}
+.offline:before {background:#ce4157}
+main {overflow:auto;display:flex;flex:1}
+section,footer {width:min(800px,92%);margin:auto;min-width:0}
+.welcome {text-align:center;padding:32px 0}
+.hero {width:174px}
+h1 {letter-spacing:-1.6px;font-size:clamp(28px,4vw,40px);line-height:1.2;margin:15px 0 10px}
+.welcome p {margin:0;color:#586981;font-size:16px}
+.grid {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.grid button {text-align:left;padding:20px;gap:14px;align-items:flex-start;font-weight:400;color:#53637a;box-shadow:0 2px 4px #19386c06;border-radius:16px}
+.grid b {display:block;font-weight:630;color:#172846;margin-bottom:4px;font-size:15px}
+.tile {display:grid;place-items:center;flex:none;width:39px;height:39px;background:#edf3ff;color:#215bdb;border-radius:11px}
+.grid button>svg {margin-left:auto;color:#70829d;width:17px}
+.grid button:hover {box-shadow:0 4px 14px #205bc612}
+footer {padding:14px 0 20px}
+form {display:flex;align-items:flex-end;gap:10px;background:white;padding:13px;border-radius:22px;border:1px solid #c7d3e5;box-shadow:0 5px 20px #122b570c}
+form:focus-within {border-color:#5286ed;box-shadow:0 0 0 3px #dbe9ff}
+textarea {border:none;resize:none;flex:1;min-width:0;field-sizing:content;padding:10px;max-height:22dvh;font-size:16px}
+textarea:focus {outline:none}
+textarea::placeholder {color:#677791}
+form button {border:none;border-radius:14px;background:#215dea;color:white;width:44px;height:44px;justify-content:center}
+form button:hover {background:#1649bf;color:white}
+form button:disabled {cursor:default;background:#4779e6}
+.notice {justify-content:center;color:#596984;font-size:12px;margin-top:14px;gap:6px}
+.notice svg {width:15px}
+.thread {margin:0 auto;padding:32px 0;overflow-wrap:anywhere}
+.bubble {border-radius:18px 18px 3px 18px;background:#e4eeff;max-width:85%;width:fit-content;padding:12px 18px;margin:0 0 24px auto;white-space:pre-wrap}
+article {margin-bottom:32px}
+article .brand {display:inline-flex;vertical-align:middle;font-size:17px;letter-spacing:-.3px}
+article img {width:29px!important}
+small,.loading {color:#335795}
+.scroll,pre {overflow:auto}
+table {border-collapse:collapse;background:white}
+th,td {padding:8px;border:1px solid #d2deef}
+[role=alert] {color:#a22b27}
+.row {display:flex;flex-wrap:wrap;gap:8px}
+.row>* {color:#194fb9;font-size:13px;text-align:left}
+.row b {background:#e9f1ff;padding:1px 6px;border-radius:5px}
+footer .row {margin-bottom:10px}
+dialog {width:min(500px,100%);margin:0 0 0 auto;max-width:100%;height:100%;max-height:100%;border:0;color:inherit;padding:24px;overflow-wrap:anywhere}
+dialog::backdrop {background:#0f204547}
+.bar {justify-content:space-between;margin-bottom:24px}
+blockquote {margin:18px 0;padding:16px;border-left:3px solid #316ce5;background:#f1f6ff;white-space:pre-wrap}
+@media(max-width:760px){
+ .subtitle {display:none}
+ .grid {grid-template-columns:1fr;gap:8px;margin-top:18px}
+ .grid button {padding:11px;gap:10px;font-size:13px}
+ .grid b {margin:0;font-size:14px}
+ .hero {width:112px}
+ .welcome {padding:16px 0}
+ h1 {margin:4px 0 8px;letter-spacing:-1px}
+ .welcome p {font-size:14px}
+ header {padding:12px 4%;flex-wrap:wrap;justify-content:space-between}
+ .connection {order:3;width:100%;font-size:12px;margin:6px 0 0}
+ .brand {font-size:19px}
+ .brand img {width:32px}
+ footer {padding:8px 0}
+ form {padding:7px}
+ textarea {padding:10px 4px}
+ .notice {font-size:11px;margin-top:8px}
+}
