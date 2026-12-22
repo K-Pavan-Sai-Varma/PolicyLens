@@ -53,3 +53,7 @@ Milestone 5 approved at 08b0d9b. [React frontend](frontend/README.md) delivered 
 ## Milestone 6 approved at 3ff17b6
 
 Local [manual demo](frontend/README.md#manual-demonstration-before-deployment) prepared. Chrome verified the generation-disabled Vite to FastAPI clarification and both PDF endpoints. The December 22 UTC ledger already counted 49 attempts against the ordinary 30 limit. Wait for a fresh window, owner budget approval and organization-wide quota confirmation. No live demo or deployment yet.
+
+## Manual demonstration exception · December 22 UTC only
+
+The owner confirmed Free without overages and 49 requests using 68,951 tokens across the organization. The approved [local launcher](scripts/manual_demo.py) supersedes the wait above for this demo only. Use the existing frontend and backend setup with POLICYLENS_LIVE=true and GROQ_FREE_CONFIRMED_UTC=2026-12-22 in the backend shell, then run python -B -m scripts.manual_demo instead of uvicorn. Ordinary budget remains 30. The launcher reserves slots 50–59 in the shared ledger and charges a separate 20,000-token pool, with no retries. Allow 61 seconds between requests. Input byte count plus 512 framing tokens and maximum completion are reserved before each call. Framing is a conservative estimate. Missing usage retains the reservation. The pool may close early. Readiness checks configuration only. Stop after testing, close the shell and await owner review before Phase 12.
