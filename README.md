@@ -3,7 +3,7 @@
 
 A local [React chat interface](frontend/README.md) and FastAPI policy assistant for fictional Asteron Global Technologies. [Start the backend and explore Swagger](API.md). Generation is disabled by default. Held-out overall correctness was 10/20 (50%). Verify guidance against the original PDFs.
 
-[Phase 12 deployment guide](DEPLOYMENT.md) · Local release checks passed. No public service is deployed. The measured cold startup exceeds the Render Free memory budget.
+[Phase 12 deployment guide](DEPLOYMENT.md) · Local release checks passed. No public service is deployed. A native Vercel Hobby candidate is staged locally. See [account checks](DEPLOYMENT.md#read-only-account-checks-now) before any cloud work.
 
 ## Windows PowerShell
 

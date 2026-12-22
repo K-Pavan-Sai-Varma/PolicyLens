@@ -69,3 +69,7 @@ The [React client](frontend/README.md) checks availability silently and shows co
 The demo used all ten attempts. Its allowance is closed. Owner approved implementation from 62e1e21 only. [Deployment gate](DEPLOYMENT.md) records isolated PostgreSQL, release packaging, workflow, resource checks and outstanding approvals. GitHub recognizes the manual workflow. No runs, cloud provisioning, deployment, billing changes or additional inference. Do not enable the demo launcher for hosting. The measured Windows peak exceeds Render Free capacity. Keep the application local until free Linux capacity, account safeguards and owner approvals are confirmed. Milestone 7 remains open.
 
 [Vercel Hobby assessment](docs/VERCEL.md) completed offline with published documentation and wheel metadata. Conditional on Large Functions, scratch storage and shared clarification sessions. No Vercel deployment or live requests authorized.
+
+## Vercel implementation complete locally · Cloud approval pending
+
+Owner approved preparation at e44c618. Vercel release work through b4916e8 covers a shared conversation store, native entrypoint and private delivery workflow. [Operator instructions](DEPLOYMENT.md) include preflight checks, dedicated Neon setup and approval boundaries. No resources created or credentials changed. No hosted build, Actions run, production release or generation. Milestone 7 remains open.

@@ -35,3 +35,7 @@ Phase 10 is a single-worker local demo. Readiness checks configuration without v
 ## Phase 12 · Hosting remains unresolved
 
 [Windows startup measurements](ENGINEERING_JOURNEY.md#durable-accounting-and-cold-start-capacity) exceed Render Free capacity. No Docker engine or Linux distribution was available locally. The GitHub usage endpoint returned HTTP 404 with missing user scope. Hosted Actions, Neon account headroom, TLS connection, deployment and provider access remain unverified. Recheck before any authorized cloud work.
+
+## Native Vercel candidate
+
+Local scratch and PostgreSQL tests cannot establish actual Hobby beta enrollment, Linux wheel installation, platform startup duration or Neon pooled connectivity. Confirm these with an approved preview. Page reload loses browser identifiers. Repeated instances can rebuild the temporary index. A bounded usage ledger and session checks provide no authentication.

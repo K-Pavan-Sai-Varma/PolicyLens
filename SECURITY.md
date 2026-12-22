@@ -18,3 +18,7 @@ No real HR data is authorized. Residual risks include prompt manipulation, inacc
 ## Hosted release boundary
 
 Use the [allowlisted deployment process](DEPLOYMENT.md) and restricted PostgreSQL runtime role. The application never provisions a database. TLS certificate and hostname verification and channel binding are mandatory. Browser session identifiers are client-controlled and provide only lightweight throttling. Global reservations are independent of that identifier. Preserve usage history across releases. Do not enable paid fallback, automatic publication or live tests.
+
+## Serverless conversation retention
+
+Only synthetic input belongs in the demo. The dedicated conversation tables contain up to six recent message and response pairs per conversation plus source IDs, page numbers and the active clarification state. IDs are bound by a digest of two random browser UUIDs. Only a digest of the pending token is stored. Expiry is checked on consumption and expired rows are removed on later saves. Idle projects can retain expired rows physically until the next save. Restrict database access, review retention before public use and keep provider usage accounting separate. No transcript retrieval endpoint or identity guarantees.

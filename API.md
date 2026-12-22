@@ -70,4 +70,6 @@ Temporary 429 responses include Retry-After in seconds, exposed through CORS. A 
 
 ## Hosted entrypoint
 
-[Deployment guide](DEPLOYMENT.md) covers the separate single-worker container factory. It serves the built UI and uses the dedicated PostgreSQL ledger. X-PolicyLens-Session carries a transient UUID for a five-attempt rolling minute bucket. Missing or malformed values share a fallback bucket. Authentication and identity verification are out of scope. Demo exceptions apply only to the local demo launcher.
+The [native Vercel release](DEPLOYMENT.md) serves static UI assets and exposes FastAPI routes at the same origin. Vercel chat submissions require X-PolicyLens-Session and X-PolicyLens-Conversation UUIDv4 headers. The former scopes five generation attempts per minute. New chat rotates only the latter. Missing or malformed values return 422. Neither header proves identity. Per-instance busy and address limits supplement the shared PostgreSQL reservations. The local and legacy container paths keep their previous behavior.
+
+Health and PDF routes avoid model initialization. Readiness checks configuration and flags a failed search instance. It does not guarantee a warm encoder or provider capacity. The first chat lazily loads the CPU model. Shared clarifications use a one-use token with a default ten-minute validity, bound to both browser identifiers. Expired tokens are rejected. A temporary throttle restores the token. The UI remains memory-only across page reloads. No endpoint exposes stored transcripts.

@@ -42,6 +42,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 11 | [Quota-aware chat](#quota-aware-chat) | Resolved locally |
 | 11 | [One-use follow-ups in the browser](#one-use-follow-ups-in-the-browser) | Resolved locally |
 | 12 | [Durable accounting and cold start capacity](#durable-accounting-and-cold-start-capacity) | Local verification only |
+| 12 | [Serverless context and initialization](#serverless-context-and-initialization) | Verified locally, hosted checks pending |
 
 **Resolved** means verified within the stated scope. **Partially resolved** means a safeguard works but an issue remains. **Unresolved** means the cause, remedy or effectiveness is still open. **Rejected approach** records a tested alternative that did not meet the selection criterion.
 
@@ -67,6 +68,7 @@ PolicyLens answers questions about fictional Asteron Global Technologies HR poli
 | 10 FastAPI | 30/30 (100%) development rankings matched | Mocked generation only |
 | 11 local demo | 112/112 (100%) Python tests and 4/4 (100%) client tests passed | Mocked throttling only |
 | 11 React | 4/4 (100%) client unit checks and Chrome scenarios passed | Disabled local generation, no rescoring |
+| 12 native Vercel | 119/119 (100%) Python tests, 4/4 (100%) frontend tests | Offline 23.62 s cold and 28 ms warm search |
 | 12 preparation | 117/117 (100%) Python tests · 4/4 (100%) client tests | Windows release cold peak 586.84 MiB, no live generation |
 
 ### Cumulative generation results
@@ -1904,3 +1906,47 @@ I traced a mandatory delay to a timestamp check shared by all questions regardle
 I separated usage accounting from the local vector index. PostgreSQL locks one guard row, checks rolling and daily limits, and commits a conservative token reservation before contacting the provider. A crash leaves that reservation charged. I tested competing requests against a temporary database and restarted it with an unfinished request. The charge survived. I also measured a cold release peak of 586.84 MiB on Windows, so I withheld approval for a 512 MB host. A Linux build and real hosting capacity still need verification.
 
 **15. Evidence** [Ledger](app/api/postgres.py) · [Schema](deploy/schema.sql) · [Restart test](tests/integration/test_postgres.py) · [Smoke](deploy/smoke.py) · [Deployment decisions](DEPLOYMENT.md) · [Workflow](.github/workflows/verify.yml)
+
+## Serverless context and initialization
+
+**1. Phase and challenge** Phase 12 · Local serverless preparation verified. Cloud checks pending.
+
+**2. Problem** A function handling a follow-up can differ from the function that asked for clarification.
+
+**3. Initial approach** The local worker kept pending replies in memory and Chroma in the repository cache.
+
+**4. Limitation** Another worker cannot read that memory. The release directory may be read-only.
+
+**5. Verified cause** The session map belonged to a single app object and the default index used a repository-relative path. This is a design constraint, not an observed cloud incident.
+
+**6. Alternatives** Retain the local adapter for development and evaluate a native function with disposable vectors and shared PostgreSQL state. No additional service or retrieval experiment was needed.
+
+**7. Solution** Serialize the first model load within each instance. Validate the policy snapshot and expose PDFs independently. Consume a hashed pending token with DELETE RETURNING scoped to the chat and browser. Keep the six latest turns separate from the quota journal.
+
+**8. Rationale** Cold workers can rebuild search from immutable assets. The browser can reply through another instance without exposing earlier messages to the generator.
+
+**9. Comparison**
+
+| Role | Check | Prior design | Native candidate |
+|---|---|---|---|
+| Primary | Pending state | Process-local | Two separate app instances passed a shared follow-up |
+| Primary | Cold and repeat lookup | Different prior workload | 23.62 s including load, then 0.028 s |
+| Preserved | Historical complete evidence, strict accuracy and abstention | 18/18 (100%), 8/17 (47.06%), 2/2 (100%) | No retest |
+| Preserved | Retrieval | 44 vectors, Top-4 | 44 vectors, repeat Top-4 matched |
+| Trade-off | Shared conversation | None | PostgreSQL dependency, transient synthetic text retention |
+
+**10. Change** This is a cold-versus-warm observation on one local process. Different workloads preclude a percentage improvement claim.
+
+**11. Validation** 88 unit and 31 integration tests passed, plus four client tests, production builds, mocked Chrome including the staged same-origin site, Ruff and Vercel schema validation. The staged release contained 63 files and 92,539,756 bytes before dependency installation. The Python write guard rejected release-root writes. Three concurrent load attempts shared one instance. All ten PDFs matched their downloads. Disposable PostgreSQL tests covered concurrent consumption, isolation, expiry and temporary rate limits.
+
+**12. Limitations** A local Windows write guard does not reproduce the Linux filesystem or all native writes. No live model, cloud account or hosted function was tested. Browser reload does not restore a conversation. Expired state is cleaned on subsequent saves.
+
+**13. Lesson** Validate durable state independently from rebuildable search and keep a cold model off the PDF path.
+
+**14. Interview question and answer**
+
+*How did you keep a stateless deployment conversational?*
+
+I separated the state needed to answer a follow-up from the search index. Each worker loads a verified MiniLM model and rebuilds its Chroma index in temporary storage. PostgreSQL ties each pending question to the browser and conversation and consumes the reply token atomically. I tested two API instances sharing one temporary database. A reply succeeded across instances, while concurrent consumers could use a token only once. The trade-offs are an initial model load, short-lived database retention and no conversation recovery after browser reload.
+
+**15. Evidence** [Entrypoint](deploy/index.py) · [Conversation](app/api/conversation.py) · [Database tests](tests/integration/test_postgres.py) · [Cold start smoke](deploy/vercel_smoke.py) · [Runbook](DEPLOYMENT.md)

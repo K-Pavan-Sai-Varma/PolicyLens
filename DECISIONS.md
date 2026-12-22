@@ -49,3 +49,7 @@ Use a separate locked Vite project, React state in memory and the existing FastA
 ## Phase 12 · Private delivery and accounting
 
 Use a short PostgreSQL guard-row transaction per reservation and settlement. Local SQLite history stays intact. Hosted inference requires an existing dedicated ledger. Keep Chroma reconstructible from the pinned snapshot and local encoder. Package React and FastAPI in one CPU container with explicit source selection. [Deployment gate](DEPLOYMENT.md) records why Render Free and automatic deployment were withheld. The separate Ubuntu and Windows dependency locks target CPython 3.13 x64.
+
+## Phase 12 · Vercel candidate
+
+Use the [native Python release](DEPLOYMENT.md) instead of a container for this candidate. Keep the static UI on the same origin and the writeable index in temporary storage. Share only the necessary session and quota state through PostgreSQL. Preserve the original generation input contract. No chat history is appended to the model prompt.

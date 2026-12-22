@@ -2,7 +2,7 @@
 
 Phase 12 preparation only. No cloud resources, publication, provider calls or production credentials are required for the following checks. No host is approved. See [measurements](ENGINEERING_JOURNEY.md#durable-accounting-and-cold-start-capacity).
 
-See the [Vercel Hobby feasibility review](docs/VERCEL.md) for the preferred conditional alternative. The container steps below are independent of that option.
+See the [Vercel Hobby feasibility review](docs/VERCEL.md) for the preferred conditional alternative. The active preparation path uses native Python and prebuilt static assets.
 
 ## Capacity decision
 
@@ -39,26 +39,52 @@ Pop-Location
 
 The database suite initializes an isolated temporary cluster with random credentials on loopback and stops it. It never uses the configured database URL. Existing local API and demo launchers are for local use only.
 
-## Private release candidate
+## Vercel release and manual verification
 
-[Workflow](.github/workflows/verify.yml) is manual on private main. Standard Ubuntu only, read-only repository permission, no service credentials. Before dispatch confirm [included Actions minutes and artifact storage](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and effective blocking of paid overages. Do not dispatch on uncertain capacity. The two jobs have 12 and 25 minute timeouts. Checks cover hash-locked lightweight dependencies, Ruff, extraction, mocked provider and browser tests, temporary Postgres and a credential-pattern scan of the release files. Optional delivery builds the image, runs two network-disabled smoke processes on the same container filesystem and retains only the allowlisted source archive for one day. No registry push or auto-deploy. A review is still required for secrets and licensing before any distribution.
+**Approval boundary.** Review account screens and run the local checks below. Stop before creating resources, connecting a repository, linking a project, entering credentials or publishing a preview. No actual deployment or live generation has been approved. The instructions after the gate are for a future authorized operator. No Docker installation is needed.
 
-With a compatible Linux x86-64 Docker engine, use a new context from the reviewed commit. Build needs outbound access to package registries and the pinned encoder revision. No secrets or repository mounts.
+### Read-only account checks now
+
+1. Sign in to the [Vercel dashboard](https://vercel.com/dashboard). Select your personal team. In Settings → Billing confirm **Hobby**, no paid trial or add-ons, and personal non-commercial use under the [Hobby terms](https://vercel.com/legal/terms). Open [Usage](https://vercel.com/docs/pricing/manage-and-optimize-usage) at team scope and select the current period. Check remaining build, transfer, invocation, Active CPU and provisioned memory capacity. Hobby includes 4 CPU hours, 360 GB-hours and 1 million invocations. Stop if usage is paused, a paid plan is requested or headroom is uncertain.
+2. Check the current [Python and Large Functions limits](https://vercel.com/docs/functions/limitations). This release requires the 5 GB beta. The 500 MB standard path cannot accommodate even its CPU PyTorch wheel. New projects are eligible by default under the published rules. No dashboard check on an unrelated project proves eligibility for this project. Verify actual enrollment only on an approved preview. Do not import the private development repository. Import can immediately deploy.
+3. Sign in to the [Neon Console](https://console.neon.tech). Select the intended **Free** organization. Check Billing for the current plan and Projects for project count, usage and organization storage. Check [current allowances](https://neon.com/docs/introduction/plans) and record remaining capacity, never credentials. Confirm room below 100 projects and 20 GB aggregate for a **new** project. Check for suspensions or upgrade requirements. A new project should show 1 GB storage, 100 CU-hours/month and 5 GB monthly public egress. Existing project usage cannot establish new-project balances. Do not open or change MediSphere AI.
+4. Before any workflow run, independently confirm free [GitHub Actions minutes and storage](https://docs.github.com/en/billing/concepts/product-billing/github-actions) with paid overages blocked. The private [workflow](.github/workflows/verify.yml) requires manual dispatch on main, explicit capacity confirmation and a separate release flag. Checks run first. Optional delivery builds the allowlisted Python 3.13 and React package, tests disposable PostgreSQL, Linux scratch initialization and mocked same-origin navigation, then retains the private archive for one day. Neither job publishes to Vercel. No workflow run is claimed.
+
+### Local release preparation
+
+Use the existing Windows environment and approved snapshot. The following commands need local encoder assets and locked frontend dependencies. Run the offline verification section first. Use the repository root.
 
 ```powershell
-$context = python -m deploy.package
-docker build -f "$context/deploy/Dockerfile" -t policylens:check $context
-docker run --network none --name lens-check policylens:check python -m deploy.smoke
-docker start -a lens-check
-docker run --rm -p 127.0.0.1:8080:8000 policylens:check
+. .\.venv\Scripts\Activate.ps1
+$env:POLICYLENS_LIVE='false'
+$env:HF_HUB_OFFLINE='1'
+python -B -m scripts.check_extraction
+$site = python -B -m deploy.vercel_release
+if ($LASTEXITCODE) { throw 'Release assembly failed' }
+python -B deploy/vercel_smoke.py $site
+$env:POLICYLENS_STATIC = Join-Path $site 'public'
+npm.cmd --prefix frontend run test:browser
+Remove-Item Env:POLICYLENS_STATIC
 ```
 
-Open http://127.0.0.1:8080 locally. Only use loopback without live mode. Confirm /health returns 200 and /ready returns generation_disabled. The Docker context contains 46 explicitly named files plus checksums. No Git history, environments, evaluation datasets, benchmarks or generated indexes. React is served by the same FastAPI origin. The image builds the verified extraction snapshot and caches the pinned MiniLM encoder. On an empty disk startup reconstructs 44 vectors in Chroma and checks the catalog, original PDF hashes and snapshot. A retained index is reopened. Recheck cold and warm peak memory including container overhead before accepting a host. Use one worker, TLS, a restricted origin and only a trusted proxy for client address forwarding.
+The [packager](deploy/vercel_release.py) exports only named tracked runtime sources, two frozen configurations, ten PDFs, the hash-checked snapshot, ten pinned encoder files, the runtime dependency lock, Vercel settings and prebuilt same-origin assets. It verifies hashes before delivery. The ignored release folder contains model weights. Do not commit it or share the repository root. Review it for credentials, protected content and distribution rights before any transfer. No SQL files or database URLs belong in the web release. See [local evidence](ENGINEERING_JOURNEY.md#serverless-context-and-initialization).
 
-## After separate approval only
+### After separate approval for Neon provisioning
 
-1. Confirm available free capacity and ownership. Create a new dedicated PolicyLens Free project and empty database named `policylens`. Never reuse another application's project, branch, database, URL or roles. Use an owner to create a LOGIN role `policylens_app` without administrative, schema ownership or database creation privileges. Use a unique password via a secure console. Check the database identity and run [schema.sql](deploy/schema.sql) once as owner. Never rerun bootstrap as a recovery step.
-2. Store the restricted pooled URL only in the backend secret `POLICYLENS_DATABASE_URL`. Use a standard Neon host and port 5432. The client requires verified TLS and channel binding. Verify direct and pooled connectivity on the approved project before serving users. The runtime cannot create or clear the ledger. Missing storage, bad credentials and inconsistent counters block dispatch. Restore the original ledger after an outage. Do not switch to a blank database.
-3. Keep live mode disabled for deployment smoke tests. Before a separate live cutover, stop all other organization consumers and wait a full rolling 24 hours since their last calls or defer activation. Preserve the historical local ledger unchanged. Do not run local inference alongside hosted inference. Use one shared production ledger for all restarts and releases. Confirm zero outstanding provider restrictions and no other usage.
-4. Only with explicit live authorization set server-only GROQ_API_KEY, GROQ_CALL_BUDGET (1–30), GROQ_FREE_CONFIRMED_UTC (current UTC date) and POLICYLENS_LIVE=true. Never copy temporary demo settings. Start via the image entrypoint. UTC midnight automatically opens a new accounting day without clearing rolling events. Fresh authorization is still mandatory. Readiness checks configuration, not current provider balance. A live startup checks the database and each dispatch reserves independently.
-5. Check [quota semantics](API.md#chat-quota-behavior). A random browser-session UUID limits generation to five attempts per rolling minute, with a shared fallback for missing or invalid IDs. It is an abuse deterrent, not identity. Reloading cannot refresh global capacity. No prompts or IP addresses go into the ledger. Session identifiers are pseudonymous. Restrict ledger access to authorized operators. All attempts reserve before dispatch, failures remain charged, 429 backoff survives restart, and no automatic retries occur. For rollback disable live traffic first, retain the database and revert only to a previously verified image using the same schema. If no compatible image exists, remain offline.
+1. In the selected Free organization choose [New Project](https://neon.com/docs/manage/projects) → PolicyLens → PostgreSQL 16 → a free region close to the function. Verify Free before creating. Leave five-minute idle suspension on. Select 0.25 CU where offered. Recheck actual compute, egress and storage limits on the new project. Do not use a branch of another application.
+2. In **PolicyLens only** select the default branch → Postgres database → [Databases](https://neon.com/docs/manage/databases) → Add database. Set name to `policylens`, choose that project's owner and create it. In the SQL editor select that exact project, branch and database. Check `SELECT current_database(), current_user;` and stop if the database or project differs.
+3. As that owner execute `CREATE ROLE policylens_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT;` once. Use SQL because roles made by the [Neon Console](https://neon.com/docs/manage/roles) can inherit elevated privileges. Set a unique password through an owner psql session using the interactive `\password policylens_app` prompt. Never put a password in a command, repository or chat. Verify no elevated role membership.
+4. Run [schema.sql](deploy/schema.sql) and then [sessions.sql](deploy/sessions.sql) as owner once. Never rerun bootstrap on an existing database. Check `SELECT last_id FROM policylens.guard;` and the usage count agree. Test the restricted role in this project. Missing accounting state must block dispatch. Keep the old local ledger intact. Never recreate a lost journal as an empty one.
+5. In [Connect](https://neon.com/docs/connect/connect-from-any-app) select this branch, database and restricted role. Enable pooling and use the standard Neon hostname on port 5432. Store the pooled URI only as the server-side sensitive variable `POLICYLENS_DATABASE_URL`. Use only host, port, user, password, database, sslmode and channel_binding. The driver requires verified TLS and channel binding. Stop on TLS or permission failure. Never substitute an owner URI.
+
+### After separate approval for a private Vercel preview
+
+1. Use only the reviewed release directory as the project root, with no Git integration to the original repository. From that directory use the official [Vercel CLI link command](https://vercel.com/docs/cli/link) under the personal Hobby team. Create or select only PolicyLens. Decline any paid feature or automatic Git connection. Do not run a production deployment.
+2. Confirm the FastAPI preset and Python 3.13. The [native entrypoint](deploy/index.py) exports `app`. Do not override install, build or output paths. The prebuilt React site lives in [public/](https://vercel.com/docs/frameworks/backend/fastapi), served at the same origin. Ensure [Settings → Functions → Fluid Compute](https://vercel.com/docs/fluid-compute) is on and Active CPU is available. Leave memory at the Hobby default. [vercel.json](deploy/vercel.json) requests 300 seconds and the model, snapshot, source and policy paths.
+3. In Settings → Environment Variables select **Preview** only. Set `VERCEL_SUPPORT_LARGE_FUNCTIONS=1`, `POLICYLENS_LIVE=false`, and the dedicated sensitive Neon URL. Do not set Groq credentials, confirmation or any VITE_ secrets. Check preview protection before sending any synthetic test input. No approval for live inference is implied.
+4. Only with the separate preview approval, run `vercel deploy` from the staged directory, without the production flag. Check Deployments → preview → build logs and function details. Confirm [Large Functions](https://vercel.com/changelog/vercel-functions-can-now-be-up-to-5-gb-in-package-size) is actually used, the bundle fits, the team remains Hobby and no paid prompt appears. Stop on a size, beta, billing or capacity error. Record cold memory, CPU, startup and actual usage.
+5. Check the UI, /health, expected disabled /ready, PDF viewing and download, same-origin routes and session expiry. Only test clarification with synthetic input after confirming disabled mode. Never use evaluation questions. Disable the preview if any privacy, capacity or session check fails. No public promotion without a new decision.
+
+### Separate future inference gate
+
+Confirm Groq Free status, no overages, organization-wide headroom and explicit owner approval. Do not use an empty hosted database to refresh prior spending. Ensure prior provider reservations are accounted for or have cleared all applicable windows before first activation. Use only one active shared ledger. Keep the normal 30-attempt UTC maximum, conservative reservations, rolling request and token limits, zero automatic retries and five attempts per session per minute. The dated manual exception is excluded. Configure server-only GROQ_API_KEY, GROQ_CALL_BUDGET and current GROQ_FREE_CONFIRMED_UTC only after approval. A new UTC accounting day does not renew authorization. Disable traffic on accounting failure and preserve the original database through rollback.
