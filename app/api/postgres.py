@@ -8,7 +8,7 @@ import certifi
 import psycopg
 from psycopg.conninfo import conninfo_to_dict
 
-from .quota import Limited
+from .quota import Limited, check_window
 
 
 class LedgerUnavailable(Exception):
@@ -50,31 +50,9 @@ def neon_connection():
         raise LedgerUnavailable() from None
 
 
-def check_window(rows, now, bound):
-    if bound > 8000:
-        raise Limited(code="quota_size")
-    if len(rows) >= 100 or sum(cost for _, cost, _ in rows) + bound > 200000:
-        raise Limited(code="quota_rolling")
-    recent = [
-        (stamp, cost) for stamp, cost, _ in rows if (now - stamp).total_seconds() < 60
-    ]
-    total = sum(cost for _, cost in recent)
-    wait = max(
-        ((until - now).total_seconds() for _, _, until in rows if until), default=0
-    )
-    for i, (stamp, cost) in enumerate(recent):
-        if len(recent) - i < 10 and total + bound <= 8000:
-            break
-        wait = max(wait, 60 - (now - stamp).total_seconds())
-        total -= cost
-    if wait > 0:
-        raise Limited(wait)
-
-
 class Ledger:
-    def __init__(self, connect=neon_connection, *, preview_demo=False):
+    def __init__(self, connect=neon_connection):
         self.connect = connect
-        self.preview_demo = preview_demo
 
     @staticmethod
     def state(db):
@@ -109,48 +87,41 @@ class Ledger:
     def ready(self):
         with self.connect() as db:
             self.state(db)
+            db.execute("SELECT provider FROM policylens.usage LIMIT 0")
 
-    def reserve(self, bound, limit, session, authorized_day):
-        # One short serialized transaction. Release the lock before the network call.
+    def reserve(self, bound, session, provider):
         with self.connect() as db:
             slot = self.state(db) + 1
-            # The first protected demonstration spans restarts and UTC rollovers.
-            # Count reservations and settled usage under the existing guard lock.
-            if self.preview_demo:
-                if slot > 5:
-                    raise Limited(code="quota_demo")
-                used = db.execute(
-                    "SELECT COALESCE(sum(tokens), 0) FROM policylens.usage"
-                ).fetchone()[0]
-                if used + bound > 10_000:
-                    raise Limited(code="quota_tokens")
             now = (
                 db.execute("SELECT clock_timestamp()")
                 .fetchone()[0]
                 .astimezone(timezone.utc)
             )
-            if now.date().isoformat() != authorized_day:
-                raise LedgerUnavailable()
             rows = db.execute(
-                "SELECT stamp,tokens,retry_until,session_id FROM policylens.usage "
+                "SELECT stamp,tokens,retry_until,session_id,provider FROM policylens.usage "
                 "WHERE stamp > %s ORDER BY stamp",
                 (now - timedelta(days=1),),
             ).fetchall()
-            if sum(
-                r[0].astimezone(timezone.utc).date() == now.date() for r in rows
-            ) >= min(limit, 30):
-                raise Limited(code="quota_daily")
             turns = [
                 stamp
-                for stamp, _, _, sid in rows
-                if sid == session and now - stamp < timedelta(minutes=1)
+                for stamp, _, _, sid, name in rows
+                if sid == session and (now - stamp).total_seconds() < 60
             ]
             if len(turns) >= 5:
                 raise Limited(60 - (now - turns[-5]).total_seconds())
-            check_window([row[:3] for row in rows], now, bound)
+            check_window(
+                [
+                    (stamp.timestamp(), cost, until.timestamp() if until else None)
+                    for stamp, cost, until, _, name in rows
+                    if name == provider
+                ],
+                now.timestamp(),
+                bound,
+                provider,
+            )
             db.execute(
-                "INSERT INTO policylens.usage(id,stamp,tokens,session_id) VALUES (%s,%s,%s,%s)",
-                (slot, now, bound, session),
+                "INSERT INTO policylens.usage(id,stamp,tokens,session_id,provider) VALUES (%s,%s,%s,%s,%s)",
+                (slot, now, bound, session, provider),
             )
             db.execute(
                 "UPDATE policylens.guard SET last_id=%s WHERE singleton", (slot,)

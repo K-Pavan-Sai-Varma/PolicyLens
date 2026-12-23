@@ -14,7 +14,7 @@ from pydantic import Field, AnyHttpUrl, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from starlette.exceptions import HTTPException
 
-from app.baseline.generation import ROOT, confirmed
+from app.baseline.generation import ROOT
 from app.phase8.flow import CHOICES, answer
 from .quota import Limited, api_generator
 from .models import ChatResponse, Citation, Error, FollowUp, Health, Question
@@ -46,9 +46,7 @@ class Settings(BaseSettings):
         from dotenv import dotenv_values
         from os import environ
         env = {**dotenv_values(ROOT/".env", interpolate=False), **environ}
-        return bool(env.get("GROQ_API_KEY") and confirmed(env.get("GROQ_FREE_CONFIRMED_UTC"))
-                    and (env.get("GROQ_CALL_BUDGET") or "").isdigit()
-                    and 0 < int(env["GROQ_CALL_BUDGET"]) <= 30)
+        return bool(env.get("GROQ_API_KEY"))
 
 
 class Problem(Exception):

@@ -13,7 +13,7 @@ def build():
     if settings.policylens_live:
         if not settings.enabled():
             raise RuntimeError(
-                "Fresh free authorization and a bounded request budget required"
+                "Missing primary provider configuration"
             )
         try:
             ledger.ready()

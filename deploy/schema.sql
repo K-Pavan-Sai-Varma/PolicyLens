@@ -14,6 +14,7 @@ CREATE TABLE policylens.guard (
 INSERT INTO policylens.guard VALUES (true, 0);
 CREATE TABLE policylens.usage (
     id bigint PRIMARY KEY,
+    provider text NOT NULL DEFAULT 'groq' CHECK (provider IN ('groq','gemini')),
     stamp timestamptz NOT NULL,
     tokens integer NOT NULL CHECK (tokens > 0),
     session_id uuid NOT NULL,

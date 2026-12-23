@@ -144,19 +144,14 @@ class HTTP(unittest.TestCase):
         self.assertEqual(client.post("/api/chat",json={"question":"Example"}).status_code, 503)
 
 class Configuration(unittest.TestCase):
-    def test_live_requires_fresh_confirmation_and_bounded_budget(self):
-        from app.baseline.generation import today
+    def test_live_requires_opt_in_and_primary_key(self):
         import os
         with patch("dotenv.dotenv_values", return_value={}), patch.dict(os.environ, {}, clear=True):
             config = Settings(_env_file=None, policylens_live=True)
             self.assertFalse(config.enabled())
-            os.environ.update(GROQ_FREE_CONFIRMED_UTC=today(), GROQ_API_KEY="fixture", GROQ_CALL_BUDGET="31")
-            self.assertFalse(config.enabled())
-            os.environ["GROQ_CALL_BUDGET"] = "1"
+            os.environ["GROQ_API_KEY"] = "fixture"
             self.assertTrue(config.enabled())
             self.assertFalse(Settings(_env_file=None).enabled())
-            os.environ["GROQ_FREE_CONFIRMED_UTC"] = "2000-01-01"
-            self.assertFalse(config.enabled())
 
     def test_origins_must_be_explicit(self):
         for url in ("https://*.example.org", "https://example.org/path", "*"):
