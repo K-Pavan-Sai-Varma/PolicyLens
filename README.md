@@ -1,176 +1,374 @@
+<div align="center">
+
 # PolicyLens
+
+### Evidence-grounded HR policy intelligence
+
 **Your Policies. Clear Answers. Verified Sources.**
 
-A local [React chat interface](frontend/README.md) and FastAPI policy assistant for fictional Asteron Global Technologies. [Start the backend and explore Swagger](API.md). Generation is disabled by default. Held-out overall correctness was 10/20 (50%). Verify guidance against the original PDFs.
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white) ![React](https://img.shields.io/badge/React-19-20232A?logo=react) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql&logoColor=white) ![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?logo=vercel) ![RAG](https://img.shields.io/badge/AI-Retrieval_Augmented_Generation-6366F1)
 
-[Public demo](https://policy-lens-xi.vercel.app) · [Deployment and limits](DEPLOYMENT.md#phase-12-hosted-acceptance). Use fictional questions only. Generation depends on daily Free authorization and a shared, capped demo budget.
+[Explore the demo](https://policy-lens-xi.vercel.app) · [Architecture](#system-architecture) · [Evaluation](#evaluation-and-benchmarks) · [Getting started](#getting-started)
 
-## Windows PowerShell
+</div>
 
-Run from the checkout. Use 64-bit CPython 3.13.5 to reproduce the initial environment. Skip creation when the environment exists.
+PolicyLens is a full-stack Retrieval-Augmented Generation (RAG) application that helps employees navigate HR policies through natural-language questions, contextual clarification and traceable source citations. Built around a fictional organization's policy library, it combines layout-aware document processing, CPU-based semantic retrieval, controlled LLM inference and a quota-aware serverless deployment.
+
+The project treats **evidence retrieval, answer correctness and operational reliability as separate engineering problems**. Rather than assuming a larger model or a more complex retrieval pipeline is better, it uses controlled experiments to select a reproducible configuration within a free-tier infrastructure budget.
+
+> **Demo status:** Deployed on Vercel; public HTTP endpoints verified and protected live demonstration completed. Public production inference has not been independently validated in the recorded release. Generation is subject to shared free-tier quotas and operator authorization. Use fictional questions only and verify answers against the original policy PDFs.
+
+## Engineering highlights
+
+| 10 policy documents | 100% evidence coverage | 20.38% less context | 120 Python tests |
+| :---: | :---: | :---: | :---: |
+| 40 reproducible PDF pages | 27/27 evidence-bearing development cases | Top-5 to Top-4 optimization | Recorded offline release checkpoint |
+
+## Business problem
+
+HR policies are frequently distributed across lengthy documents covering eligibility, exceptions, approval procedures and reimbursement limits. Employees must locate the relevant rule, determine whether it applies to their circumstances and verify that it is current. Conventional keyword search may miss paraphrased questions, while an unconstrained LLM can produce plausible but unsupported guidance.
+
+PolicyLens explores a document-grounded alternative:
+
+| Business challenge | Engineering response |
+| --- | --- |
+| Fragmented policy information | Unified natural-language interface over a curated policy corpus |
+| Rules embedded in tables | Coordinate-based extraction preserving row and column relationships |
+| Ambiguous eligibility or travel scenarios | Focused clarification with bounded conversation state |
+| Unverifiable generated answers | Canonical citations with original PDF page links and excerpts |
+| Questions outside documented scope | Insufficient-evidence and refusal paths |
+| Limited compute and API budgets | CPU embeddings, bounded context and durable usage accounting |
+
+The intended business value is faster policy discovery and easier evidence review. Reduced HR workload is a hypothesis, not a measured business outcome. The application does not access employee records, execute HR transactions or make binding employment decisions.
+
+## Core capabilities
+
+- **Policy-grounded chat:** semantic search across ten synthetic HR policy documents.
+- **Table-aware ingestion:** preserves headings, table cells, numbered procedures, source locations and policy metadata.
+- **Contextual clarification:** requests missing scenario details before answering supported ambiguous questions.
+- **Traceable evidence:** displays numbered citations, excerpts, document versions, page numbers and original PDF view/download actions.
+- **Controlled generation:** validates structured responses and evidence identifiers; unsupported or unsafe requests can be declined.
+- **Quota-aware inference:** Groq as primary provider, with a configured Gemini fallback on quota exhaustion; no unrestricted retries.
+- **Responsive web client:** React chat, suggested questions, source dialogs and explicit unavailable states.
+- **Reproducible evaluation:** frozen development and held-out splits, configuration locks, aggregate benchmarks and regression checks.
+
+## System architecture
+
+The system follows a modular-monolith design with a separate offline document preparation pipeline and an online serving path. The hosted release packages the approved corpus and retrieval assets with the application.
+
+```mermaid
+flowchart TB
+    U[Employee / reviewer] --> UI[React + Vite web client]
+    subgraph V[Vercel deployment]
+        UI --> API[FastAPI serverless entrypoint]
+        API --> G[Request validation and policy boundary]
+        G --> C{Clarification needed?}
+        C -->|Yes| S[Pending clarification]
+        C -->|No| R[CPU MiniLM semantic retrieval]
+        R <--> DB[(ChromaDB index)]
+        R --> E[Top-4 evidence assembly]
+        E --> Q[Quota-aware generation adapter]
+        Q --> A[Response and citation validation]
+        A --> API
+        S --> API
+        API --> PDF[Original policy PDF endpoints]
+    end
+    S <--> PG[(Neon PostgreSQL)]
+    Q <--> PG
+    Q --> GR[Groq GPT-OSS 120B]
+    Q -. Quota exhaustion / configured fallback .-> GM[Google Gemini]
+    GR --> A
+    GM --> A
+    API --> UI
+    UI --> U
+```
+
+PostgreSQL holds hosted usage reservations and clarification state, not the vector index. The local runtime uses SQLite accounting and bounded in-memory clarification state. The hosted vector index can be initialized in temporary storage on a cold instance. The fallback is implemented in the uploaded source; its live production behavior is not established by the recorded acceptance tests.
+
+## Document ingestion and knowledge base
+
+The knowledge base models **Asteron Global Technologies**, a fictional organization. All ten policy documents are synthetic, version 2.0, effective 1 January 2026. Markdown originals and reproducible PDFs provide a controlled source of truth.
+
+```mermaid
+flowchart LR
+    M[Editable Markdown] --> P[Reproducible PDFs]
+    P --> X[PyMuPDF layout extraction]
+    X --> T[Table reconstruction and reading order]
+    T --> J[Verified structured snapshot]
+    J --> K[Tokenizer-aware chunks]
+    K --> B[MiniLM CPU embeddings]
+    B --> I[(ChromaDB)]
+    P --> L[Canonical PDF citations]
+    J --> L
+```
+
+The extraction pipeline preserves document identity, physical page numbers, section IDs, bounding boxes, table headers, row values, procedures, policy version and source hashes. Validation compares extracted content against the editable originals before accepting a snapshot. The approved parser targets the project's born-digital policy template; arbitrary scanned or differently structured PDFs are outside the validated scope.
+
+| Policy domain | Pages |
+| --- | ---: |
+| Handbook and conduct | 5 |
+| Leave and attendance | 5 |
+| Hybrid work | 4 |
+| Compensation and benefits | 4 |
+| Travel and expenses | 4 |
+| Health and wellness | 4 |
+| Performance and promotion | 4 |
+| Information security | 4 |
+| Onboarding and confirmation | 3 |
+| Resignation and exit | 3 |
+| **Total** | **40** |
+
+## RAG pipeline
+
+```mermaid
+flowchart TD
+    Q[Question or clarification reply] --> V[Validate request and resolve scenario]
+    V --> B{Supported request?}
+    B -->|No| F[Refusal or insufficient evidence]
+    B -->|Needs detail| C[Focused clarification]
+    B -->|Proceed| E[Encode question with MiniLM]
+    E --> R[Dense cosine ranking]
+    R --> K[Select four evidence chunks]
+    K --> P[Construct bounded grounded prompt]
+    P --> L[Reserve quota and generate]
+    L --> S[Validate response schema and evidence IDs]
+    S -->|Valid| A[Answer with canonical citations]
+    S -->|Invalid or unavailable| X[Controlled failure response]
+```
+
+### Selected retrieval configuration
+
+| Parameter | Selected value |
+| --- | --- |
+| Embedding model | `sentence-transformers/all-MiniLM-L6-v2` |
+| Execution | CPU |
+| Chunk size / overlap | 256 encoder tokens / 0 overlap |
+| Vector collection | 44 chunks in the evaluated release |
+| Ranking | Dense cosine similarity |
+| Candidate depth / final context | 20 / 4 |
+| Reranking | Disabled in selected configuration |
+| Primary generation model | `openai/gpt-oss-120b` via Groq |
+| Fallback adapter | `gemini-3.1-flash-lite` via Google Gemini |
+
+BM25, reciprocal rank fusion (RRF), metadata scope and cross-encoder reranking were evaluated as alternatives, not represented as active production features. The selected configuration is documented in [the experiment locks](experiments/configs/) and [decision log](DECISIONS.md).
+
+## Technology stack
+
+| Layer | Technologies |
+| --- | --- |
+| Languages | Python 3.13, JavaScript, SQL, HTML, CSS |
+| Frontend | React 19, Vite, React Markdown, remark-gfm |
+| Backend | FastAPI, Uvicorn, HTTPX |
+| Document processing | PyMuPDF, structured JSON snapshots |
+| Semantic retrieval | Sentence Transformers, MiniLM, ChromaDB, cosine similarity |
+| Retrieval research | BM25, RRF, cross-encoder reranking |
+| Generation | Groq API, GPT-OSS 120B, Gemini fallback adapter |
+| Persistence | Neon PostgreSQL (hosted), SQLite (local usage ledger) |
+| Verification | Python unittest, Node test runner, Playwright browser checks |
+| Delivery | Vercel Hobby, GitHub Actions workflow configuration, Git, pinned dependency locks |
+
+## Engineering decisions and trade-offs
+
+| Challenge | Decision and measured outcome |
+| --- | --- |
+| Incorrect table detection | Coordinate-aware reconstruction recovered exact matrices on 40/40 pages; median corpus extraction fell from 8,663.81 ms to 166.05 ms in the recorded comparison. |
+| Page recall concealed incomplete evidence | Evaluate required excerpts as well as page hits; chunking changes improved complete development evidence from 22/27 to 27/27. |
+| Excess context | Select Top-4 instead of Top-5, retaining all required development excerpts while reducing mean context by 20.38%. |
+| More complex ranking | Retain dense retrieval: the tested cross-encoder configuration lost one complete evidence case and incurred approximately 1.87 s median retrieval latency. |
+| Missing answer qualifications | Compare prompt and model alternatives with explicit correctness, faithfulness and clarification scoring; retain the 120B model for the frozen final evaluation. |
+| Serverless memory and state | Package a CPU retrieval runtime for Vercel Large Functions; move shared accounting and pending clarification state to Neon PostgreSQL. |
+| Free-tier constraints | Reserve usage before dispatch, settle reported tokens, honor provider throttling and enforce shared budgets. |
+
+## Evaluation and benchmarks
+
+Evaluation uses a frozen synthetic release with **30 development questions, 20 held-out questions and 12 separate security cases**. The development split guided configuration selection; the held-out split was evaluated once under the selected lock. The following are historical recorded measurements, not new test executions.
+
+### Retrieval optimization — development split
+
+| Metric | Dense Top-5 | Selected dense Top-4 |
+| --- | ---: | ---: |
+| Hit rate | 100% | 100% |
+| Recall | 100% | 100% |
+| Precision | 22.96% | **28.70%** |
+| Complete evidence | 27/27 | **27/27** |
+| MRR | 0.9321 | 0.9321 |
+| nDCG | 0.9418 | 0.9418 |
+| Mean context tokens | 1,178.17 | **938.03** |
+| P95 context tokens | 1,242 | **997** |
+
+The selected Phase 6 configuration recorded approximately 36.71 ms median local retrieval latency. The corpus is small; this is not a database scalability benchmark or hosted end-to-end latency claim.
+
+<p align="center"><img src="experiments/results/phase6/context.svg" alt="Measured context consumption across retrieval configurations" width="760"></p>
+
+### Final integrated evaluation — held-out split
+
+| Metric | Recorded result |
+| --- | ---: |
+| Hit@4 / Recall@4 | 100% / 100% |
+| Complete evidence | 18/18 (100%) |
+| Required excerpts retrieved | 31/31 (100%) |
+| MRR / nDCG@4 | 0.9722 / 0.9785 |
+| Strict answer correctness | 8/17 (47.06%) |
+| Overall correct outcomes | 10/20 (50%) |
+| Claim faithfulness | 48/52 (92.31%) |
+| Useful citations | 20/20 (100%) |
+| Appropriate abstention | 2/2 (100%) |
+| Correct clarification | 0/1 (0%) |
+| Median full-turn latency | 1.16 s (local, excluding startup and pacing) |
+
+<p align="center"><img src="experiments/results/phase9/final.svg" alt="Final held-out aggregate evaluation results" width="760"></p>
+
+**Key finding:** complete evidence retrieval did not translate into complete answer correctness. Missing qualifications, policy interpretation errors and clarification failures remain material limitations. A useful citation establishes partial support, not the correctness of every claim. These results motivate future work on generation and decision logic rather than adding retrieval complexity without evidence.
+
+See [evaluation methodology](EVALUATION.md), [experiment log](EXPERIMENT_LOG.md) and [engineering journey](ENGINEERING_JOURNEY.md) for the full experimental context. Raw protected cases are not required to understand the reported aggregates.
+
+## Engineering lifecycle
+
+| Phase | Focus |
+| --- | --- |
+| 0–2 | Environment isolation, business requirements, synthetic policy corpus and frozen evaluation |
+| 3–4 | Layout-aware extraction, dense baseline and initial live generation scoring |
+| 5–7 | Chunking, embedding, retrieval and reranking comparisons |
+| 8–9 | Grounding, clarification, model selection and final held-out evaluation |
+| 10–11 | FastAPI contracts, local runtime, React client and integration testing |
+| 12 | Release packaging, PostgreSQL accounting, protected preview and Vercel deployment |
+
+## API design
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/health` | Process liveness |
+| GET | `/ready` | Runtime/configuration readiness |
+| POST | `/api/chat` | Question or clarification reply |
+| GET | `/api/policies/{document_id}` | View original PDF |
+| GET | `/api/policies/{document_id}/download` | Download original PDF |
+
+Chat responses distinguish `answer`, `clarify`, `insufficient` and `refuse` outcomes. Errors carry structured codes and request identifiers. Clarification uses bounded, single-use session tokens. Citation URLs are constructed from approved backend metadata rather than arbitrary model-generated links. See [API.md](API.md) for schemas, limits and examples.
+
+## Deployment and operational reliability
+
+```mermaid
+flowchart LR
+    DEV[Private development repository] --> PKG[Reviewed standalone release]
+    PKG --> PRE[Protected Vercel Preview]
+    PRE --> PROD[Vercel production deployment]
+    PROD --> PG[(Neon pooled PostgreSQL)]
+    PRE --> PG
+    PROD --> LLM[Quota-controlled LLM APIs]
+    PRE --> LLM
+```
+
+The recorded production release was deployed manually using Vercel CLI after protected-preview acceptance. A GitHub Actions verification and release-candidate workflow exists, but was not run for that release. Preview and production share durable quota accounting, so redeployment does not reset capacity. Hosted cold-index initialization and retrieval took approximately 8.2–8.4 seconds in protected diagnostics; this excludes platform startup and is not full request latency.
+
+Security and operational controls include server-side secrets, restricted PostgreSQL runtime permissions, explicit origin configuration, bounded request sizes, rate limits, single-use clarification tokens, structured response validation and suppression of raw model HTML. Twelve known offline security scenarios passed their expected dispositions; this does not establish live adversarial resistance or production-grade authentication.
+
+See [deployment guide](DEPLOYMENT.md) and [security design](SECURITY.md).
+
+## Repository structure
+
+```text
+PolicyLens/
+├── app/
+│   ├── api/           # HTTP, runtime, sessions, quotas and hosted adapters
+│   ├── ingestion/     # Layout-aware document processing
+│   ├── baseline/      # Encoder, dense retrieval and generation adapters
+│   └── phase5–8/      # Experimental and selected pipeline components
+├── frontend/         # React application and client tests
+├── data/
+│   ├── source/       # Editable synthetic policy documents
+│   └── policies/     # Reproducible policy PDFs
+├── experiments/      # Configuration locks and reviewed aggregate results
+├── deploy/           # Packaging, SQL schemas and release verification
+├── scripts/          # Preparation, evaluation and verification utilities
+├── tests/            # Python unit and integration tests
+├── docs/             # Additional technical documentation
+└── .github/          # Verification workflow configuration
+```
+
+Generated caches, secrets and protected evaluation cases are not intended for public distribution. The tree shows the principal components, not every directory.
+
+## Getting started
+
+The documented local environment uses Windows x64, CPython 3.13.5, Node 25.3.0 and npm 11.6.2. A fresh setup downloads pinned dependencies and encoder assets; no inference key is required for disabled-mode verification.
+
+### 1. Prepare and run the backend
+
+From the repository root in PowerShell:
 
 ```powershell
-Set-Location D:\PolicyLens
-python --version
-if (!(Test-Path .venv)) { python -m venv .venv }
+python -m venv .venv
 . .\.venv\Scripts\Activate.ps1
-$env:PIP_REQUIRE_VIRTUALENV = "true"
-$env:HF_HOME = "$PWD\.cache\huggingface"
-python -c "import sys, pathlib, site; print(sys.executable); assert pathlib.Path(sys.prefix)==pathlib.Path('.venv').resolve() and sys.prefix!=sys.base_prefix and not site.ENABLE_USER_SITE"
-.\.venv\Scripts\python.exe -m pip list --disable-pip-version-check
-.\.venv\Scripts\python.exe -m pip check
-```
-
-If activation is blocked, use .\.venv\Scripts\python.exe directly for every Python command. Initial environment contains only bundled pip 25.1.1. Phase 0 has zero project dependencies. See [decisions](DECISIONS.md) for future locks.
-
-Start with [project state](PROJECT_STATE.md), [business needs](BRD.md), [requirements](SRS.md), [architecture](HLD.md), [contracts](LLD.md), [evaluation](EVALUATION.md), [tests](TEST_PLAN.md), [security](SECURITY.md) and [gates](TASKS.md).
-
-## Fictional Asteron library
-
-All policies are synthetic, version 2.0, effective 01 January 2026. Each numbered section occupies one physical page. Historical examples in leave, hybrid work and travel are explicitly marked.
-
-| Policy PDF | Editable Markdown | Pages |
-|---|---|---:|
-| [Handbook and conduct](data/policies/AGT-01.pdf) | [AGT-01](data/source/AGT-01.md) | 5 |
-| [Leave and attendance](data/policies/AGT-02.pdf) | [AGT-02](data/source/AGT-02.md) | 5 |
-| [Hybrid work](data/policies/AGT-03.pdf) | [AGT-03](data/source/AGT-03.md) | 4 |
-| [Compensation and benefits](data/policies/AGT-04.pdf) | [AGT-04](data/source/AGT-04.md) | 4 |
-| [Travel and expenses](data/policies/AGT-05.pdf) | [AGT-05](data/source/AGT-05.md) | 4 |
-| [Health and wellness](data/policies/AGT-06.pdf) | [AGT-06](data/source/AGT-06.md) | 4 |
-| [Performance and promotion](data/policies/AGT-07.pdf) | [AGT-07](data/source/AGT-07.md) | 4 |
-| [Information security](data/policies/AGT-08.pdf) | [AGT-08](data/source/AGT-08.md) | 4 |
-| [Onboarding and confirmation](data/policies/AGT-09.pdf) | [AGT-09](data/source/AGT-09.md) | 3 |
-| [Resignation and exit](data/policies/AGT-10.pdf) | [AGT-10](data/source/AGT-10.md) | 3 |
-
-### Build on Windows x64 with Python 3.13.5
-
-```powershell
-.\.venv\Scripts\python.exe -m pip --require-virtualenv install --only-binary=:all: --require-hashes -r requirements-pdf.lock
-.\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe scripts/build_policies.py
-.\.venv\Scripts\python.exe scripts/build_policies.py --check
-```
-
-Edit the sources, never the PDFs. Preserve blank-line blocks, plain ASCII text and the existing template per section (numbered heading, introductory paragraph, table heading, three-column table, procedure heading, three numbered steps and a quoted note). Use AGT-02 p.5 style references. The builder checks page counts, dimensions of text blocks, reference ranges and text fidelity. Run --check alone to compare existing PDF bytes without overwriting them. Review rendered layouts and the meaning of cross-references after edits.
-
-See [evaluation data and access rules](EVALUATION.md) for the frozen Phase 2 release and offline validation commands.
-
-## Phase 3 extraction on Windows x64
-
-From the repository root with the existing Python 3.13.5 environment:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip --require-virtualenv install --only-binary=:all: --require-hashes -r requirements-ingestion.lock
-.\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m unittest discover -s tests/unit -p test_layout.py -v
-.\.venv\Scripts\python.exe -m unittest discover -s tests/integration -p test_ingestion.py -v
-.\.venv\Scripts\python.exe -m scripts.check_extraction
-```
-
-The final command builds a verified local snapshot at data/processed/asteron-v2.json. The extraction module reads only the approved data/policies filenames. The validation command separately compares typed content and metadata with the editable originals. It writes no reference text into the extracted data. Validation errors leave the prior snapshot in place. Rebuild after any authorized policy change and check source hashes before using an older snapshot.
-
-The JSON stores engine and profile, document identity, filename, PDF SHA-256, owner, ISO effective date and version. Within each document, one-based physical pages have stable section IDs, headings, dimensions and ordered body blocks. Bounding boxes are PDF points from top left in x0, y0, x1, y1 order. Table headers and row arrays share column indices. Pair each row with its headers and preserve the first cell as the row label. Numbered steps retain separate numeric ordinals. The original PDF remains authoritative.
-
-See [extraction results](EXPERIMENT_LOG.md). To repeat the benchmark from a clean checkout use the environment Python with `-m scripts.benchmark_extraction`. This replaces the local measurement JSON. Generated snapshots remain Git-ignored and reproducible from the approved inputs.
-
-## Phase 4 baseline
-
-Use the existing Windows x64 .venv. The baseline lock includes the earlier PDF and extraction locks. Rebuild the verified extraction first if absent. Its digest must match the [baseline configuration](experiments/configs/baseline.json).
-
-```powershell
-.\.venv\Scripts\python.exe -m pip --require-virtualenv install --only-binary=:all: --require-hashes -r requirements-baseline.lock
-.\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m scripts.prepare_encoder
-.\.venv\Scripts\python.exe -m app.baseline "How should I report a missing laptop?"
-.\.venv\Scripts\python.exe -m scripts.evaluate_baseline
-.\.venv\Scripts\python.exe -m scripts.check_support
-.\.venv\Scripts\python.exe -m unittest discover -s tests/unit
-.\.venv\Scripts\python.exe -m unittest discover -s tests/integration
-```
-
-Only preparation downloads the pinned encoder. CPU inference then runs offline. The first query persists a versioned local cosine index in .cache/phase4/chroma. Retrieval returns five source records. Repeated benchmarks write .cache/phase4/repeat.json to preserve the first run. See [measured results](EXPERIMENT_LOG.md). CLI citation URLs are relative to this checkout and require a local PDF viewer supporting page fragments.
-
-### Optional live generation
-
-Use only synthetic queries. Check [Groq account limits](https://console.groq.com/settings/organization/limits), [free limits](https://console.groq.com/docs/rate-limits) and [the model](https://console.groq.com/docs/model/openai/gpt-oss-20b) before enabling access. The published free table at review listed 10 RPM, 100 RPD, 8K TPM and 200K TPD. Organization availability may differ. Only enable for a confirmed free account without billing or overages, with enough remaining requests and tokens. A key cannot establish plan eligibility. Do not share it in chat or commit it.
-
-Populate the ignored .env locally using .env.example names or use process environment variables. Set GROQ_API_KEY, GROQ_FREE_CONFIRMED_UTC to today's UTC date (YYYY-MM-DD) or a timezone-aware ISO timestamp on that UTC date and GROQ_CALL_BUDGET to a positive count within remaining free quota. Zero disables calls. Use --live groq after the CLI question for one answer. The completed development run used scripts.live_phase4 with a verified free account. Do not rerun live calls for a score review. It waits 62 seconds between calls. The local SQLite ledger reserves attempts before sending, caps at 30 daily across providers and spaces attempts 61 seconds apart. The output cap is 512 tokens. The ledger cannot observe other clients or verify account balances. No automatic retries. Recheck actual remaining quota after errors.
-
-The Gemini adapter is inactive by default. Only after explicit approval and [free eligibility verification](https://ai.google.dev/gemini-api/docs/pricing), use the corresponding GEMINI settings and ALLOW_GEMINI_FALLBACK=yes with --live gemini. Separate provider checkpoints under .cache/phase4 retain synthetic responses and source excerpts for review. Network failures stop the run. The response cache is limited to a generator instance. The CLI validates returned evidence IDs, constructs source paths from approved metadata and refuses malformed results. Factual support still requires review.
-
-### Reviewing the completed development run
-
-Use the [live results](experiments/results/EX-004-01-generation.json) and [claim judgments](experiments/results/EX-004-01-judgments.json) with the [scoring rules](EVALUATION.md#phase-4-live-scoring-protocol). The original local checkpoint and ledger remain ignored. Keep credentials exclusively in the local .env file or process environment. Never place credentials in the tracked .env.example template.
-
-From the original environment, run `.\.venv\Scripts\python.exe -m scripts.verify_phase4` to check the checkpoint against the saved context, then `.\.venv\Scripts\python.exe -m scripts.score_generation` to reproduce the scored JSON. Neither command invokes a provider. Both need the original private checkpoint. A fresh checkout can audit the published scores from the synthetic answers and annotations without regenerating answers. Do not delete checkpoints to repeat calls.
-
-## Phase 5 offline development benchmark
-
-Start from the Phase 4 Windows environment and verified extraction above. Keep the original results in place. The preparation command fetches missing pinned CPU assets from Hugging Face and verifies weight hashes. Remaining commands run locally. Use fresh processes and allow disk space for a new ignored Chroma directory per run. No provider configuration is required.
-
-```powershell
-. .\.venv\Scripts\Activate.ps1
+python -m pip --require-virtualenv install --only-binary=:all: --require-hashes -r requirements-api.lock
 python -m pip check
-python -m scripts.prepare_phase5
-$plan = Get-Content -Raw experiments/configs/phase5.json | ConvertFrom-Json
-foreach ($case in $plan.PSObject.Properties.Name) {
-    python -m scripts.run_phase5 $case --repeat
-    if ($LASTEXITCODE) { throw "Benchmark failed for $case" }
-}
-python -m scripts.chart_phase5 --folder .cache/phase5/repeat
-python -m unittest tests.unit.test_baseline tests.unit.test_live_review tests.unit.test_phase5 tests.integration.test_phase5
+python -m scripts.check_extraction
+python -m scripts.prepare_encoder
+$env:POLICYLENS_LIVE = 'false'
+$env:POLICYLENS_ORIGINS = '["http://127.0.0.1:5173"]'
+python -m uvicorn app.api.main:app --host 127.0.0.1 --port 8000 --workers 1 --no-access-log --no-proxy-headers
 ```
 
-Repeats go to .cache/phase5/repeat. Omitting --repeat writes the named benchmark artifact. The tests audit committed observations. See [experiment log](EXPERIMENT_LOG.md) for denominators, timings and trade-offs. Each plan entry gives method, total token cap, target overlap percent, encoder and parent expansion flag. [Model definitions](scripts/prepare_phase5.py) pin preprocessing and weights. To retrace a result, look up the ranked ID in chunks, then match its section ID to the snapshot and slice the canonical page body at the saved half-open character offsets. The source document contains the filename, original digest, version and effective date. The section identifies a single physical page in this corpus.
+API documentation: <http://127.0.0.1:8000/docs>.
 
-## Phase 6 retrieval benchmark
+### 2. Run the frontend
 
-From the same activated Windows environment, use the Phase 5 validated snapshot and cached MiniLM-L6. No new packages or credentials. To regenerate rankings and timings use `python -m scripts.run_phase6`. To reuse committed search measurements instead use `python -m scripts.run_phase6 --replay`. Both replace comparison.json and measure selection overhead again. Run `python -m scripts.chart_phase6` to regenerate both SVGs. For the complete suite run both commands below.
+In a second PowerShell terminal from the repository root:
 
 ```powershell
-python -m unittest discover -s tests/unit
-python -m unittest discover -s tests/integration
+Set-Location frontend
+npm.cmd ci --ignore-scripts
+npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-[Results](EXPERIMENT_LOG.md#ex-006--retrieval-under-a-fixed-evidence-budget) use the same ordered key and metadata arrays in search.json. Ranked integers are zero-based positions in those arrays. Each search stores index/score pairs followed by elapsed milliseconds. Parameters in comparison.json give method, candidate depth per source, final K, RRF constant, scope enabled, zero-based BM25 parameter index and optional dense weight (default one). Dense-4 is the development choice. The frozen application still runs its original baseline.
+Open <http://127.0.0.1:5173>. In disabled mode, local clarification and policy browsing work; questions requiring generation return an unavailable response. This is intentional, not a sample-answer fallback.
 
-## Phase 7 offline reranking benchmark
+### 3. Configuration
 
-Use the same activated Windows .venv, pinned baseline lock, validated snapshot and cached L6 encoder. The first preparation downloads only missing or mismatched pinned cross-encoder assets. No credentials are needed. The remaining steps run locally.
+Use the checked-in `.env.example` templates and keep actual credentials in ignored local environment files or deployment secrets. Never expose keys in `VITE_` variables. Live inference requires explicit authorization, current free-tier confirmation and remaining quota; follow [API.md](API.md) and [DEPLOYMENT.md](DEPLOYMENT.md) rather than enabling it by default.
+
+### 4. Verification
 
 ```powershell
-python -m pip check
-python -m scripts.prepare_phase7
-python -m scripts.run_phase7
-python -m scripts.report_phase7
-python -m unittest discover -s tests/unit
-python -m unittest discover -s tests/integration
+python -B -m unittest discover -s tests/unit
+python -B -m unittest discover -s tests/integration
+Set-Location frontend
+npm.cmd test
+npm.cmd run build
 ```
 
-The runner rebuilds an ignored local index and replaces Phase 7 run.json. To replay saved measurements without new inference, skip preparation and the runner. The report regenerates comparison.json and both SVGs. See [measurements](EXPERIMENT_LOG.md#ex-007--cpu-cross-encoder-ablation) and the [optional reranker](app/phase7/rerank.py). Pass no scorer to preserve dense ordering. The development selection remains dense 20/4. Earlier experiments and the frozen application are unchanged.
+The recorded release checkpoint passed 120 Python tests (88 unit and 32 integration); a later frontend connectivity checkpoint passed five client tests and the production build. Browser scenarios and protected hosted smoke checks were also documented. Some internal evaluation-integrity tests may require protected fixtures unavailable in a sanitized public checkout. Do not publish those fixtures merely to make the full internal suite runnable.
 
-## Phase 8 offline review
+## Technical documentation
 
-With the activated Windows environment, verified extraction and frozen results, run `python -m scripts.control_phase8`, `python -m scripts.history_phase8` and `python -m scripts.security_phase8`. These regenerate only Phase 8 offline artifacts. The first captures serialization using mocked transport. The others reproduce the historical review chart and deterministic boundary checks. Do not run live generation without current organization-wide free quota confirmation. Never share credentials. No alternative model or optimized prompt is enabled.
+| Document | Scope |
+| --- | --- |
+| [BRD](BRD.md) / [SRS](SRS.md) | Business and software requirements |
+| [HLD](HLD.md) / [LLD](LLD.md) | Architecture and component contracts |
+| [API](API.md) | HTTP interface and operational limits |
+| [Engineering journey](ENGINEERING_JOURNEY.md) | Challenges, solutions and phase evidence |
+| [Decisions](DECISIONS.md) | Architectural trade-offs |
+| [Evaluation](EVALUATION.md) / [Experiments](EXPERIMENT_LOG.md) | Scoring and reproducible comparisons |
+| [Test plan](TEST_PLAN.md) | Verification strategy |
+| [Security](SECURITY.md) / [Deployment](DEPLOYMENT.md) | Trust boundaries and release operations |
+| [Known issues](KNOWN_ISSUES.md) | Open limitations |
 
-The [completed Phase 8 control](experiments/results/phase8/generation.json) uses the private local checkpoint and [reviewed labels](experiments/results/phase8/judgments.json). With that checkpoint, reproduce the comparison offline using `python -B -m scripts.score_phase8`. This writes generation.json and generation.svg only. The control allowance is spent. No live calls are required to inspect the saved results.
+## Limitations and future direction
 
-[Phase 8 prompt comparison](experiments/results/phase8/prompt-b.svg) · [Results](experiments/results/phase8/prompt-b.json). Prompt B was rejected. With both the local checkpoint and reviewed annotations, run `python -B -m scripts.score_prompt_phase8` in the activated environment to regenerate only the B comparison offline. Both live allowances are spent.
+- Improve strict answer correctness and scenario-specific clarification using a new independent evaluation set for any tuning informed by the existing held-out results.
+- Validate additional PDF layouts and scanned documents before extending ingestion beyond the approved synthetic template.
+- Measure cold-start behavior, concurrency and retrieval scaling on larger corpora.
+- Verify live Gemini fallback and public production inference within authorized budgets.
+- Add appropriate authentication, authorization and operational controls before considering real organizational records.
 
-### Selected portfolio flow
+PolicyLens is a portfolio and research demonstration, not a substitute for HR professionals or authoritative policy interpretation.
 
-[Phase 8 integration](app/phase8/flow.py) uses the control prompt and existing clarification router. To inspect the behavior offline in PowerShell, activate with `. .\.venv\Scripts\Activate.ps1` and run `python -B -m unittest tests.unit.test_demo_flow`. This uses recorded and mocked responses. See [results and limitations](ENGINEERING_JOURNEY.md#passing-a-clarification-back-to-generation). The React client is available locally. Public deployment remains planned.
+## Author
 
-[Selected 120B development comparison](experiments/results/phase8/model-120b.svg) · [Selection and limitations](ENGINEERING_JOURNEY.md#choosing-a-model-with-identical-requests). The portfolio flow now takes the session-local generator from [selected_generator](app/phase8/selected.py). This keeps the original prompt and adds no local generative model. See the integrated results below.
+**Konduru Pavan Sai Varma** — Software development and applied AI portfolio project.
 
-### Development benchmarks
+[GitHub](https://github.com/K-Pavan-Sai-Varma) · [LinkedIn](https://www.linkedin.com/in/konduru-pavan-sai-varma-919161322)
 
-[Retrieval comparison](experiments/results/phase9/retrieval.svg) · [Live development generation](experiments/results/phase9/generation.svg) · [Machine-readable results](experiments/results/phase9/development.json)
+---
 
-The selected retrieval supplied complete evidence for 27/27 (100%) development questions with labeled support. Before local clarification, GPT-OSS 120B answered 17/25 (68%) answerable questions correctly and achieved 21/30 (70%) correct outcomes overall. These development figures informed model selection. See the separate integrated results below.
-
-### Final integrated evaluation
-
-[Held-out chart](experiments/results/phase9/final.svg) · [Aggregate JSON](experiments/results/phase9/final.json) · [Failure analysis](EXPERIMENT_LOG.md#ex-009-final-integrated-results)
-
-The frozen workflow returned correct first-turn outcomes on 10/20 (50%) reserved synthetic questions. It met all required facts on 8/17 (47.06%) answerable cases, abstained correctly on 2/2 (100%) unsupported cases and missed the sole required clarification. Complete retrieval on 18/18 (100%) evidence-bearing cases did not prevent omitted conditions or incorrect routing. Median full-turn latency was 1.16 seconds. This is a portfolio demonstration with a small, manually scored evaluation.
+<div align="center">
+  <strong>Designed around evidence. Evaluated through experiments. Built for transparent policy discovery.</strong>
+</div>
