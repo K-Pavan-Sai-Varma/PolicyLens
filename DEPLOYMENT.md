@@ -1,6 +1,6 @@
 # PolicyLens deployment gate
 
-Phase 12 protected Vercel Preview only. Production and live inference remain unauthorized. See [measurements](ENGINEERING_JOURNEY.md#durable-accounting-and-cold-start-capacity).
+[Public demo](https://policy-lens-xi.vercel.app) deployed on Vercel Hobby. See [hosted acceptance](#phase-12-hosted-acceptance) for the approved release and current restrictions. The Preview setup below describes initial staging. See [measurements](ENGINEERING_JOURNEY.md#durable-accounting-and-cold-start-capacity).
 
 See the [Vercel Hobby feasibility review](docs/VERCEL.md) for the preferred conditional alternative. The active preparation path uses native Python and prebuilt static assets.
 
@@ -112,3 +112,12 @@ Use the release built from 3afb167 or a reviewed successor. Never redeploy the e
 - In [Preview variables](https://vercel.com/ksai22704-7505/policy-lens/settings/environment-variables), follow steps 2–3 above. Use [Groq API Keys](https://console.groq.com/keys) and paste only into Secret. Set GROQ_CALL_BUDGET=30, GROQ_FREE_CONFIRMED_UTC to the verified UTC date and POLICYLENS_LIVE=true last. Never share the key. Decline automatic redeployment. Use only the newly reviewed release for the approved CLI Preview.
 - The Preview has an additional one-time ceiling of five Neon reservations and 10,000 tokens across all sessions and days. It counts the entire dedicated ledger, including prior rows. Permanent UTC and rolling limits still apply. The conservative estimate includes full completion capacity and can stop early. Unknown usage stays reserved. No retries. Do not clear the ledger. Lifting this stricter Preview cap requires separate review.
 - Verify anonymous access is blocked, authenticated health and readiness return 200 and /api/preview/check returns 404 on the live build. The route is omitted when live. No chat requests until separately authorized. Stop on provider limits, billing changes or accounting errors.
+
+## Phase 12 hosted acceptance
+
+The owner tested the protected Preview on 23 December 2026. Asking for the hotel limit triggered a destination clarification. Selecting Domestic retained the original question and produced $140 per room per night before mandatory taxes. This matches [AGT-05 v2.0, page 2, section 2](data/policies/AGT-05.pdf#page=2). The owner opened the numbered citation, viewed the PDF and downloaded it. The unrelated Peru capital question returned insufficient evidence and directed the user to HR. Vercel logged three successful chat POSTs and both PDF GETs. Chat POST counts include clarification and do not measure provider calls. These are smoke checks, excluded from historical scoring.
+
+Production uses the same Neon ledger and one-time demo guard as the protected Preview. The two environments share five attempts and 10,000 reserved or settled tokens across restarts and UTC boundaries, with zero retries. The normal 30-attempt UTC maximum and rolling limits remain in force. A new deployment does not create fresh capacity. For this release the six settings were scoped to Preview and Production, with the API key and pooled database URL stored as Secrets. Only the deployment operator may refresh the daily Free confirmation after rechecking shared usage and authorization. Never reset accounting to restore service.
+
+
+Release 18f7f07 was deployed from the reviewed standalone directory with the Vercel CLI production flag. GitHub remains private and disconnected from Vercel. Anonymous GET checks on the public domain returned 200 for the homepage, JavaScript, health, readiness, favicon and AGT-05 viewing and download. All checked file bytes matched the staged release. The Preview diagnostic returned 404. No production inference was tested. The current authorization expires at 00:00 UTC on 24 December 2026 or earlier on budget exhaustion. Treat readiness as a configuration and startup check, not proof of remaining tokens. GitHub Actions was not run for this manual release.
