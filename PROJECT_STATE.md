@@ -99,3 +99,9 @@ The final reported sample also used a cold index (8,253 ms, 756 MiB, read_only_o
 ### Groq preparation only
 
 On 2026-12-22 the local ledger recorded 59 GPT-OSS 120B attempts, exceeding the normal 30 daily ceiling under prior exceptions. The initial 49 accounted for 68,951 tokens. Ten demo entries added 14,183 (83,134 combined). Three overlapping api_usage entries were not counted twice. Owner confirmed Free, unchanged limits and no additional use. Do not activate before 2026-12-23 13:20 UTC, after the last local call at 13:19:10 UTC has aged out by 24 hours. Recheck both ledgers, account usage and approvals before activation. The first-demo cap in 3afb167 passed 120 offline Python tests and the local packaged smoke check. The hosted Preview remains disabled. See [activation steps](DEPLOYMENT.md#first-protected-groq-demonstration).
+
+### Protected live Preview activation, 23 December 2026 UTC
+
+The owner canceled the scheduled continuation and superseded the initial wait with a one-time exception for up to five additional calls within 10,000 tokens, zero retries. The 59 prior local attempts and 83,134 tokens were preserved. The owner reconfirmed Free without overages, unchanged limits, no additional usage and Hobby capacity. The inferred rolling headroom before the new demo was 41 requests and 116,866 tokens. Only the hosted client was authorized to use the exception.
+
+The first live build reached Preview Ready but the December 22 confirmation expired during an interruption. The same release from 3afb167 was deployed with the fresh December 23 UTC confirmation. Standard Protection and the 30-attempt UTC budget remained enabled. No production aliases. Anonymous health redirected (302). Authenticated health and readiness returned 200, which required the startup Neon ledger check. The temporary diagnostic returned 404. Confirmation expires at the next UTC midnight. Do not refresh the date automatically or reset either ledger.
