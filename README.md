@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/readme/banner.svg" alt="PolicyLens — evidence-grounded HR policy intelligence" width="100%">
+
 # PolicyLens
 
 ### Evidence-grounded HR policy intelligence
@@ -19,6 +21,8 @@ The project treats **evidence retrieval, answer correctness and operational reli
 > **Demo status:** Deployed on Vercel; public HTTP endpoints verified and protected live demonstration completed. Public production inference has not been independently validated in the recorded release. Generation is subject to shared free-tier quotas and operator authorization. Use fictional questions only and verify answers against the original policy PDFs.
 
 ## Engineering highlights
+
+<p align="center"><img src="docs/assets/readme/engineering-metrics.svg" alt="Recorded development metrics and test checkpoint" width="100%"></p>
 
 | 10 policy documents | 100% evidence coverage | 20.38% less context | 120 Python tests |
 | :---: | :---: | :---: | :---: |
@@ -81,6 +85,14 @@ flowchart TB
     GM --> A
     API --> UI
     UI --> U
+    classDef blue fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:2px;
+    class U,UI,API,PDF,PG blue;
+    classDef teal fill:#ccfbf1,stroke:#0f766e,color:#0f172a,stroke-width:2px;
+    class G,C,S,R,DB,E teal;
+    classDef violet fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:2px;
+    class Q,GR,GM violet;
+    classDef green fill:#dcfce7,stroke:#15803d,color:#0f172a,stroke-width:2px;
+    class A green;
 ```
 
 PostgreSQL holds hosted usage reservations and clarification state, not the vector index. The local runtime uses SQLite accounting and bounded in-memory clarification state. The hosted vector index can be initialized in temporary storage on a cold instance. The fallback is implemented in the uploaded source; its live production behavior is not established by the recorded acceptance tests.
@@ -100,6 +112,12 @@ flowchart LR
     B --> I[(ChromaDB)]
     P --> L[Canonical PDF citations]
     J --> L
+    classDef blue fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:2px;
+    class M,P,X blue;
+    classDef teal fill:#ccfbf1,stroke:#0f766e,color:#0f172a,stroke-width:2px;
+    class T,J,K,B,I teal;
+    classDef green fill:#dcfce7,stroke:#15803d,color:#0f172a,stroke-width:2px;
+    class L green;
 ```
 
 The extraction pipeline preserves document identity, physical page numbers, section IDs, bounding boxes, table headers, row values, procedures, policy version and source hashes. Validation compares extracted content against the editable originals before accepting a snapshot. The approved parser targets the project's born-digital policy template; arbitrary scanned or differently structured PDFs are outside the validated scope.
@@ -134,6 +152,16 @@ flowchart TD
     L --> S[Validate response schema and evidence IDs]
     S -->|Valid| A[Answer with canonical citations]
     S -->|Invalid or unavailable| X[Controlled failure response]
+    classDef blue fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:2px;
+    class Q,V blue;
+    classDef teal fill:#ccfbf1,stroke:#0f766e,color:#0f172a,stroke-width:2px;
+    class B,E,R,K,P teal;
+    classDef violet fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:2px;
+    class L,S violet;
+    classDef green fill:#dcfce7,stroke:#15803d,color:#0f172a,stroke-width:2px;
+    class A green;
+    classDef amber fill:#fef3c7,stroke:#b45309,color:#0f172a,stroke-width:2px;
+    class F,C,X amber;
 ```
 
 ### Selected retrieval configuration
@@ -224,6 +252,8 @@ See [evaluation methodology](EVALUATION.md), [experiment log](EXPERIMENT_LOG.md)
 
 ## Engineering lifecycle
 
+<p align="center"><img src="docs/assets/readme/development-timeline.svg" alt="Engineering phases zero through twelve" width="100%"></p>
+
 | Phase | Focus |
 | --- | --- |
 | 0–2 | Environment isolation, business requirements, synthetic policy corpus and frozen evaluation |
@@ -256,6 +286,10 @@ flowchart LR
     PRE --> PG
     PROD --> LLM[Quota-controlled LLM APIs]
     PRE --> LLM
+    classDef blue fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:2px;
+    class DEV,PKG,PRE,PROD,PG blue;
+    classDef violet fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:2px;
+    class LLM violet;
 ```
 
 The recorded production release was deployed manually using Vercel CLI after protected-preview acceptance. A GitHub Actions verification and release-candidate workflow exists, but was not run for that release. Preview and production share durable quota accounting, so redeployment does not reset capacity. Hosted cold-index initialization and retrieval took approximately 8.2–8.4 seconds in protected diagnostics; this excludes platform startup and is not full request latency.
@@ -290,6 +324,9 @@ Generated caches, secrets and protected evaluation cases are not intended for pu
 ## Getting started
 
 The documented local environment uses Windows x64, CPython 3.13.5, Node 25.3.0 and npm 11.6.2. A fresh setup downloads pinned dependencies and encoder assets; no inference key is required for disabled-mode verification.
+
+<details>
+<summary><strong>Local setup, configuration and verification</strong></summary>
 
 ### 1. Prepare and run the backend
 
@@ -336,6 +373,8 @@ npm.cmd run build
 ```
 
 The recorded release checkpoint passed 120 Python tests (88 unit and 32 integration); a later frontend connectivity checkpoint passed five client tests and the production build. Browser scenarios and protected hosted smoke checks were also documented. Some internal evaluation-integrity tests may require protected fixtures unavailable in a sanitized public checkout. Do not publish those fixtures merely to make the full internal suite runnable.
+
+</details>
 
 ## Technical documentation
 
