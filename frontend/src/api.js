@@ -1,4 +1,4 @@
-// Vite exposes only a public API origin. Do not forward cookies or follow redirects.
+// Vite exposes only a public API origin. Allow same-origin Preview authentication only. Reject redirects.
 export function apiOrigin(value) {
   const url = new URL(value)
   if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password ||
@@ -53,7 +53,7 @@ export function errorMessage(status, code) {
   return 'The request failed. Please try again later.'
 }
 
-const options = { credentials: 'omit', redirect: 'error', cache: 'no-store' }
+const options = { credentials: 'same-origin', redirect: 'error', cache: 'no-store' }
 
 export async function connection(signal) {
   try {

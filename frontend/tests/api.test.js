@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {apiOrigin, sourceLinks, parseReply, errorMessage} from '../src/api.js'
+import {connection, chat, apiOrigin, sourceLinks, parseReply, errorMessage} from '../src/api.js'
 
 test('only API origins without embedded credentials or paths', () => {
   assert.equal(apiOrigin('https://local.test/'), 'https://local.test')
@@ -31,4 +31,21 @@ test('explain service limits without claiming a specific outage cause', () => {
   assert.match(errorMessage(503,'not_ready'),/still starting/)
   assert.match(errorMessage(503),/temporarily unavailable/)
   assert.match(errorMessage(409),/expired/)
+})
+
+test('protected API uses same-origin credentials and rejects redirects on every request', async t => {
+  const paths = []
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    const path = new URL(url).pathname
+    paths.push(path)
+    assert.equal(options.credentials, 'same-origin')
+    assert.equal(options.redirect, 'error')
+    assert.equal(options.cache, 'no-store')
+    if (path === '/health') return Response.json({status:'ok'})
+    if (path === '/ready') return Response.json({status:'ready'})
+    return Response.json({status:'insufficient', answer:'Test', citations:[]})
+  })
+  assert.equal(await connection(), 'ready')
+  assert.equal((await chat('Test', null)).status, 'insufficient')
+  assert.deepEqual(paths, ['/health', '/ready', '/api/chat'])
 })
