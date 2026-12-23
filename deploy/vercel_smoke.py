@@ -72,6 +72,11 @@ def main():
         elapsed = perf_counter() - start
         then = perf_counter()
         assert first == worker.search(question) and len(first) == 4
+        with patch.dict(os.environ, VERCEL_ENV="production"):
+            with patch("app.api.serverless.Ledger") as factory:
+                with TestClient(build(instance=worker)) as production:
+                    factory.assert_called_once_with(preview_demo=True)
+                    assert production.get("/api/preview/check").status_code == 404
         with patch.dict(os.environ, VERCEL_ENV="preview"):
             ledger = Mock()
             with TestClient(build(ledger=ledger, instance=worker)) as preview:
