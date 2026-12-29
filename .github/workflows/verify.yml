@@ -1,4 +1,4 @@
-name: PolicyLens private checks and delivery
+name: PolicyLens offline checks and release validation
 on:
   workflow_dispatch:
     inputs:
@@ -9,12 +9,12 @@ on:
         default: false
       release:
         type: boolean
-        description: Build and smoke test a private Vercel release candidate after checks
+        description: Build and smoke test a Vercel release candidate after checks
         default: false
 permissions:
   contents: read
 concurrency:
-  group: policylens-private
+  group: policylens-verification
   cancel-in-progress: false
 env:
   POLICYLENS_LIVE: "false"
@@ -22,7 +22,7 @@ env:
   PYTHONDONTWRITEBYTECODE: "1"
 jobs:
   checks:
-    if: inputs.free_capacity && github.ref == 'refs/heads/main' && github.event.repository.private
+    if: inputs.free_capacity && github.ref == 'refs/heads/main' && github.repository == 'K-Pavan-Sai-Varma/PolicyLens'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -75,7 +75,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "24"
-      - name: Prepare pinned CPU assets for the private Vercel package
+      - name: Prepare pinned CPU assets for the Vercel package
         run: |
           python -m venv .venv
           . .venv/bin/activate
@@ -90,8 +90,11 @@ jobs:
           context=$(python -B -m deploy.vercel_release)
           python -B deploy/vercel_smoke.py "$context"
           POLICYLENS_STATIC="$context/public" CHROME_PATH="$(command -v google-chrome)" npm --prefix frontend run test:browser
-          tar -C "$context" -czf policylens.tar.gz .
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          if [ "${{ github.event.repository.private }}" = true ]; then
+            tar -C "$context" -czf policylens.tar.gz .
+          fi
+      - if: github.event.repository.private
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: private-vercel-${{ github.sha }}
           path: policylens.tar.gz
