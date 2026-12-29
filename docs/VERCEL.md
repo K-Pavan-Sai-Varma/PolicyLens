@@ -1,6 +1,6 @@
 # PolicyLens on Vercel Hobby
 
-**Selected for preparation.** The [implementation and operator guide](../DEPLOYMENT.md#vercel-release-and-manual-verification) supersedes the original feasibility review. No cloud deployment or live generation has occurred. Account eligibility and the final hosted bundle remain unverified.
+**Historical feasibility assessment.** The estimates and approval gates below predate deployment. See the [current operator guide](../DEPLOYMENT.md) for the deployed system and verified checks.
 
 ## Eligibility
 

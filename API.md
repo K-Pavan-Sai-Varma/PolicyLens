@@ -24,7 +24,7 @@ Open [Swagger UI](http://127.0.0.1:8000/docs) or [OpenAPI JSON](http://127.0.0.1
 | Method | Path | Behavior |
 |---|---|---|
 | GET | `/health` | Process liveness |
-| GET | `/ready` | 200 when the runtime is loaded and generation settings are present for today. Otherwise 503. Does not probe provider availability or remaining quota |
+| GET | `/ready` | 200 when startup and generation configuration checks pass, otherwise 503. Does not check provider quota or guarantee a warm index |
 | POST | `/api/chat` | JSON question or clarification reply |
 | GET | `/api/policies/{document_id}` | Inline verified original, for example [AGT-01 page 2](http://127.0.0.1:8000/api/policies/AGT-01#page=2) |
 | GET | `/api/policies/{document_id}/download` | The same PDF as an attachment |
@@ -47,9 +47,9 @@ A first turn accepts only `question` (1–1,000 characters and at most 256 encod
 
 ## Operational limits
 
-[Example settings](.env.example) use local environment variables or ignored .env. Keep live mode off without explicit inference approval. Generation requires POLICYLENS_LIVE=true, a server-only GROQ_API_KEY, current GROQ_FREE_CONFIRMED_UTC and GROQ_CALL_BUDGET between 1 and 30 inclusive. The shared UTC ledger counts earlier attempts and reserves before sending, using the [rolling quota adapter](app/api/quota.py). The budget is a daily total. Confirm actual free headroom and no paid overages separately. No retries or automatic fallback. Disabled mode permits documentation, policy PDFs, local clarification and refusal. Answers needing inference return 503.
+[Local settings](.env.example) default to disabled inference. For authorized use set POLICYLENS_LIVE=true and server-only GROQ_API_KEY. GEMINI_API_KEY enables quota-only fallback. Keep both accounts free with paid billing disabled. The dated budget variables belong to historical evaluation tools only. Disabled mode still supports PDFs, local clarification and refusal. Requests requiring inference return 503.
 
-Set POLICYLENS_ORIGINS to a JSON array of explicit origins, e.g. `["http://localhost:5173"]`. Default is empty. No credentialed CORS. Limit valid chat submissions with POLICYLENS_CHAT_RPM (default 10 per client address), one in-flight chat turn per worker and 60 PDF requests per minute per address. POLICYLENS_SESSION_SECONDS defaults to 600. A maximum of 256 pending events is held in memory. Expired tokens cease working and stale entries are discarded on access or insertion. Restart clears state. Single worker only. Do not expose directly as a public service.
+For local single-worker operation set POLICYLENS_ORIGINS to a JSON array of explicit origins, e.g. `["http://localhost:5173"]`. Default is empty. No credentialed CORS. Limit valid chat submissions with POLICYLENS_CHAT_RPM (default 10 per client address), one in-flight chat turn per worker and 60 PDF requests per minute per address. POLICYLENS_SESSION_SECONDS defaults to 600. A maximum of 256 pending events is held in memory. Expired tokens cease working and stale entries are discarded on access or insertion. Restart clears state. Single worker only. Do not expose directly as a public service.
 
 ## Verification
 
@@ -62,11 +62,11 @@ HTTP tests use mocked provider responses. The retrieval integration check uses r
 
 ### Chat quota behavior
 
-The API and local demo share SQLite reservations under BEGIN IMMEDIATE. The [published Groq Free limits](https://console.groq.com/docs/rate-limits) for GPT-OSS 120B are 10 requests and 8,000 tokens per minute, 100 requests and 200,000 tokens per day. Check organization-wide headroom separately. This ledger can observe only local activity. The normal 30-attempt UTC guard and the dated demo's separate 59 total, 10 additional and 20,000 additional token caps remain in force. The verified December 22 pre-demo total was 68,951 tokens for 49 attempts.
+The [adapter](app/api/quota.py) reserves each attempt before sending. Local SQLite and hosted [PostgreSQL](app/api/postgres.py) are separate ledgers. Each checks its own provider history. The Groq windows are 10 requests and 8,000 tokens over 60 seconds, 100 requests and 200,000 tokens over 24 hours. Account-wide activity elsewhere can reduce available capacity. No daily confirmation, 30-call cap or temporary allowance applies to chat.
 
-The API checks rolling 60-second and 24-hour usage. For each request it reserves input bytes plus 512 framing tokens plus the frozen output cap. Reported usage replaces the reservation. Uncertain calls retain the full reservation. Legacy calls without per-request counters use conservative estimates. The frozen evaluation scripts retain their original pacing.
+The estimate uses input bytes plus 512 framing tokens and the full output cap. Reported usage replaces it. Unknown usage stays reserved. An oversized request or insufficient estimated token room blocks locally. Session limits, timeouts, invalid responses and authentication errors never trigger fallback.
 
-Temporary 429 responses include Retry-After in seconds, exposed through CORS. A busy worker advises checking again in one second. Groq's integer Retry-After takes precedence on upstream throttling, with a 60-second fallback if missing. A subsequent attempt must still fit local limits. Non-temporary quota codes have no countdown. quota_daily resets at 00:00 UTC subject to current authorization. quota_demo needs renewed approval. quota_tokens and quota_size permit a shorter request. quota_rolling can take up to 24 hours to clear. quota_exhausted requires operator review. No automatic retry. Use a single worker sharing the same ledger. Session TTL, eviction, restarts and other organization activity still apply.
+Groq request exhaustion, HTTP 429 or active provider backoff permits one Gemini 3.1 Flash-Lite attempt with the same evidence and validation. Gemini enforces project-specific limits remotely. A provider 429 records integer Retry-After seconds or 60 seconds by default. Both unavailable through quota exhaustion return 429 `quota_exhausted` with a friendly message. Temporary waits can carry Retry-After. No automatic retries. Rolling windows expire without deleting usage.
 
 ## Hosted entrypoint
 

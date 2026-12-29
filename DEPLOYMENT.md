@@ -1,8 +1,8 @@
-# PolicyLens deployment gate
+# PolicyLens deployment guide
 
 [Public demo](https://policy-lens-xi.vercel.app) deployed on Vercel Hobby. See [hosted acceptance](#phase-12-hosted-acceptance) for the approved release and current restrictions. The Preview setup below describes initial staging. See [measurements](ENGINEERING_JOURNEY.md#durable-accounting-and-cold-start-capacity).
 
-See the [Vercel Hobby feasibility review](docs/VERCEL.md) for the preferred conditional alternative. The active preparation path uses native Python and prebuilt static assets.
+The [initial feasibility review](docs/VERCEL.md) is historical. The deployed application uses native Python and prebuilt static assets.
 
 ## Capacity decision
 
@@ -14,7 +14,7 @@ See the [Vercel Hobby feasibility review](docs/VERCEL.md) for the preferred cond
 | [Hugging Face Spaces](https://huggingface.co/docs/hub/spaces-overview) | CPU Basic lists 16 GB RAM. Current documentation requires a paid plan to create a compute Space. | Excluded. Keep local operation until a genuinely free, sufficiently large CPU host is verified. |
 | [Groq Free](https://console.groq.com/docs/rate-limits) | GPT-OSS 120B, 10 RPM, 8,000 TPM, 100 RPD and 200,000 TPD | Recheck actual organization-wide limits, other usage and free status without overages before any separate live approval. |
 
-Eligibility is based on published terms. No account-level Neon capacity or billing state was verified. No MediSphere connection is required.
+These are planning values. The owner subsequently confirmed Free accounts. Recheck capacity before another release. Keep the dedicated PolicyLens project isolated.
 
 ## Windows offline verification
 
@@ -41,14 +41,14 @@ The database suite initializes an isolated temporary cluster with random credent
 
 ## Vercel release and manual verification
 
-**Approval boundary.** Review account screens and run the local checks below. Stop before creating resources, connecting a repository, linking a project, entering credentials or publishing a preview. No actual deployment or live generation has been approved. The instructions after the gate are for a future authorized operator. No Docker installation is needed.
+**Release boundary.** The initial deployment is complete. The steps below describe staging a future release. Obtain separate authorization before publishing or enabling new live tests. No local Docker installation is needed.
 
 ### Read-only account checks now
 
 1. Sign in to the [Vercel dashboard](https://vercel.com/dashboard). Select your personal team. In Settings → Billing confirm **Hobby**, no paid trial or add-ons, and personal non-commercial use under the [Hobby terms](https://vercel.com/legal/terms). Open [Usage](https://vercel.com/docs/pricing/manage-and-optimize-usage) at team scope and select the current period. Check remaining build, transfer, invocation, Active CPU and provisioned memory capacity. Hobby includes 4 CPU hours, 360 GB-hours and 1 million invocations. Stop if usage is paused, a paid plan is requested or headroom is uncertain.
 2. Check the current [Python and Large Functions limits](https://vercel.com/docs/functions/limitations). This release requires the 5 GB beta. The 500 MB standard path cannot accommodate even its CPU PyTorch wheel. New projects are eligible by default under the published rules. No dashboard check on an unrelated project proves eligibility for this project. Verify actual enrollment only on an approved preview. Do not import the private development repository. Import can immediately deploy.
 3. Sign in to the [Neon Console](https://console.neon.tech). Select the intended **Free** organization. Check Billing for the current plan and Projects for project count, usage and organization storage. Check [current allowances](https://neon.com/docs/introduction/plans) and record remaining capacity, never credentials. Confirm room below 100 projects and 20 GB aggregate for a **new** project. Check for suspensions or upgrade requirements. A new project should show 1 GB storage, 100 CU-hours/month and 5 GB monthly public egress. Existing project usage cannot establish new-project balances. Do not open or change MediSphere AI.
-4. Before any workflow run, independently confirm free [GitHub Actions minutes and storage](https://docs.github.com/en/billing/concepts/product-billing/github-actions) with paid overages blocked. The private [workflow](.github/workflows/verify.yml) requires manual dispatch on main, explicit capacity confirmation and a separate release flag. Checks run first. Optional delivery builds the allowlisted Python 3.13 and React package, tests disposable PostgreSQL, Linux scratch initialization and mocked same-origin navigation, then retains the private archive for one day. Neither job publishes to Vercel. No workflow run is claimed.
+4. Run the manual [workflow](.github/workflows/verify.yml) on main with free_capacity confirmed. Standard [public Linux runners](https://docs.github.com/en/billing/concepts/product-billing/github-actions) are free. Set release=true for package validation after checks. The public workflow skips archive creation and upload. Neither job deploys to Vercel.
 
 ### Local release preparation
 
@@ -95,29 +95,18 @@ Use the specific protected Preview URL from the approved release. Keep Standard 
 
 Record `cold_index`, `retrieval_ms` and Linux process peak RSS in MiB. The timer covers index loading and search, excluding imports, platform startup and database access. Process RSS is not the complete function memory charge. Record unavailable platform metrics explicitly.
 
-### Separate future inference gate
+### Production configuration
 
-Confirm Groq Free status, no overages, organization-wide headroom and explicit owner approval. Do not use an empty hosted database to refresh prior spending. Ensure prior provider reservations are accounted for or have cleared all applicable windows before first activation. Use only one active shared ledger. Keep the normal 30-attempt UTC maximum, conservative reservations, rolling request and token limits, zero automatic retries and five attempts per session per minute. The dated manual exception is excluded. Configure server-only GROQ_API_KEY, GROQ_CALL_BUDGET and current GROQ_FREE_CONFIRMED_UTC only after approval. A new UTC accounting day does not renew authorization. Disable traffic on accounting failure and preserve the original database through rollback.
+Use the reviewed CLI release directory and approved Hobby project. Keep Preview protected. For Production use VERCEL_SUPPORT_LARGE_FUNCTIONS=1 and POLICYLENS_LIVE=true with sensitive server variables POLICYLENS_DATABASE_URL, GROQ_API_KEY and GEMINI_API_KEY. Never copy keys into frontend builds or logs. Verify Free accounts without paid overages, provider headroom and Hobby capacity. Changes to hosted variables require a new deployment. For an approved production release use `vercel deploy --prod` from the reviewed linked directory and verify the target and alias. Keep the last working release available for rollback.
 
-1. Only after hosted checks and separate live approval, review the Groq console plan, organization-wide usage across keys and projects, and [current model limits](https://console.groq.com/docs/rate-limits). Confirm Free with no paid overages. Stop if remaining capacity or authorization is uncertain. Disable competing clients and account for outstanding local usage.
-2. In the Groq console create a dedicated key for the approved test. In Vercel open the personal Hobby workspace → policy-lens → Settings → Environment Variables. Select Preview only, all branches. Add `GROQ_API_KEY` as [Secret (formerly Sensitive)](https://vercel.com/docs/environment-variables/sensitive-environment-variables) via the masked field. Clear the clipboard. Never paste credentials into Git, chat, command lines or VITE_ variables. Preserve the sensitive pooled database URL and large-function flag.
-3. Set `GROQ_CALL_BUDGET` to the approved total for the UTC day (1–30, including consumed attempts). Set `GROQ_FREE_CONFIRMED_UTC` to the freshly confirmed UTC date in YYYY-MM-DD format. Set `POLICYLENS_LIVE=true` last. Keep all three Preview-only. The persistent ledger enforces a UTC ceiling, five attempts per session per minute, rolling organization safeguards within this app and pre-dispatch token reservations. No retries. The daily counter rolls over automatically but authorization expires at UTC midnight. Never automate the confirmation.
-4. After separate approval, deploy a fresh protected Preview from reviewed files using the procedure above. Existing deployments retain their environment. Check authenticated health and readiness before any authorized question. Keep diagnostics absent in live mode. To stop access immediately revoke the dedicated Groq key, disable any live deployment, restore `POLICYLENS_LIVE=false` and remove the three Groq settings. Preserve the ledger and canceled deployment history.
+The existing Neon usage table was migrated once to identify providers, retaining earlier Groq rows. Fresh installations use [schema.sql](deploy/schema.sql). Preserve the ledger across deployments. No daily operator renewal or demo caps remain. See [provider limits and fallback](API.md#chat-quota-behavior). Disable inference and redeploy if free eligibility changes.
 
 ### First protected Groq demonstration
 
-Use the release built from 3afb167 or a reviewed successor. Never redeploy the earlier diagnostic build with live credentials. [Environment changes require a new deployment](https://vercel.com/docs/environment-variables). Get separate deployment and inference approval before activating. Keep Standard Protection and system environment variables enabled. Verify VERCEL_ENV is preview. Leave the older disabled deployments protected.
-
-- Check [Groq limits](https://console.groq.com/settings/organization/limits), organization billing and usage across every key and project, including pending activity. Compare local and Neon reservations by time and model. Never add overlapping provider and application counts twice. If the local ledger has spent the UTC allowance or external usage is uncertain, stop. The first migration waits until all prior local reservations leave the 24-hour window, then reconfirms capacity. No automatic cross-ledger synchronization exists.
-- In [Preview variables](https://vercel.com/ksai22704-7505/policy-lens/settings/environment-variables), follow steps 2–3 above. Use [Groq API Keys](https://console.groq.com/keys) and paste only into Secret. Set GROQ_CALL_BUDGET=30, GROQ_FREE_CONFIRMED_UTC to the verified UTC date and POLICYLENS_LIVE=true last. Never share the key. Decline automatic redeployment. Use only the newly reviewed release for the approved CLI Preview.
-- The Preview has an additional one-time ceiling of five Neon reservations and 10,000 tokens across all sessions and days. It counts the entire dedicated ledger, including prior rows. Permanent UTC and rolling limits still apply. The conservative estimate includes full completion capacity and can stop early. Unknown usage stays reserved. No retries. Do not clear the ledger. Lifting this stricter Preview cap requires separate review.
-- Verify anonymous access is blocked, authenticated health and readiness return 200 and /api/preview/check returns 404 on the live build. The route is omitted when live. No chat requests until separately authorized. Stop on provider limits, billing changes or accounting errors.
+The dated Preview allowance was temporary. The following checks are historical and do not grant new inference authorization.
 
 ## Phase 12 hosted acceptance
 
 The owner tested the protected Preview on 23 December 2026. Asking for the hotel limit triggered a destination clarification. Selecting Domestic retained the original question and produced $140 per room per night before mandatory taxes. This matches [AGT-05 v2.0, page 2, section 2](data/policies/AGT-05.pdf#page=2). The owner opened the numbered citation, viewed the PDF and downloaded it. The unrelated Peru capital question returned insufficient evidence and directed the user to HR. Vercel logged three successful chat POSTs and both PDF GETs. Chat POST counts include clarification and do not measure provider calls. These are smoke checks, excluded from historical scoring.
 
-Production uses the same Neon ledger and one-time demo guard as the protected Preview. The two environments share five attempts and 10,000 reserved or settled tokens across restarts and UTC boundaries, with zero retries. The normal 30-attempt UTC maximum and rolling limits remain in force. A new deployment does not create fresh capacity. For this release the six settings were scoped to Preview and Production, with the API key and pooled database URL stored as Secrets. Only the deployment operator may refresh the daily Free confirmation after rechecking shared usage and authorization. Never reset accounting to restore service.
-
-
-Release 18f7f07 was deployed from the reviewed standalone directory with the Vercel CLI production flag. GitHub remains private and disconnected from Vercel. Anonymous GET checks on the public domain returned 200 for the homepage, JavaScript, health, readiness, favicon and AGT-05 viewing and download. All checked file bytes matched the staged release. The Preview diagnostic returned 404. No production inference was tested. The current authorization expires at 00:00 UTC on 24 December 2026 or earlier on budget exhaustion. Treat readiness as a configuration and startup check, not proof of remaining tokens. GitHub Actions was not run for this manual release.
+The initial release 18f7f07 used a temporary shared allowance. The production update from 57baaf2 replaced it with provider accounting. The public repository remains disconnected from automatic Vercel deployment. The manually deployed [public site](https://policy-lens-xi.vercel.app) returned HTTP 200 for the homepage, referenced JavaScript and CSS, health, readiness, favicon and AGT-05 viewing and download. Checked assets matched the release. The private diagnostic returned 404. These checks establish HTTP availability only. Production generation and live Gemini fallback remain untested.
