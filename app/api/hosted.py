@@ -12,9 +12,7 @@ def build():
     ledger = Ledger()
     if settings.policylens_live:
         if not settings.enabled():
-            raise RuntimeError(
-                "Missing primary provider configuration"
-            )
+            raise RuntimeError("Missing primary provider configuration")
         try:
             ledger.ready()
         except (LedgerUnavailable, psycopg.Error):
