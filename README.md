@@ -15,13 +15,25 @@
 ![Neon PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-0f766e?logo=postgresql&logoColor=white)
 ![Vercel Hobby](https://img.shields.io/badge/Vercel-Hobby-172554?logo=vercel&logoColor=white)
 
-**[Open live demo](https://policy-lens-xi.vercel.app)** · [Architecture](#system-architecture) · [Benchmarks](#evaluation-and-benchmarks) · [Run locally](#getting-started) · [Interview guide](docs/PORTFOLIO.md)
+**[Open live demo](https://policy-lens-xi.vercel.app)** · [Showcase](#application-showcase) · [Architecture](#system-architecture) · [Benchmarks](#evaluation-and-benchmarks) · [Run locally](#getting-started) · [Interview guide](docs/PORTFOLIO.md)
 
 </div>
 
 A hotel reimbursement limit can depend on the destination, a table row and a tax exception. PolicyLens helps employees find the applicable rule across **10 synthetic HR policies and 40 PDF pages**. It can ask for missing details and link each numbered citation to the original page, version and excerpt.
 
-This retrieval-augmented generation (RAG) project measures two questions separately. Did search find every required passage? Did the answer apply every condition?
+PolicyLens evaluates retrieval-augmented generation (RAG) in two steps. Did search find every required passage? Did the answer apply every condition?
+
+## Application Showcase
+
+These screenshots come from the [deployed application](https://policy-lens-xi.vercel.app). Select an image to inspect it at full size.
+
+| 01 · Welcome | 02 · Contextual clarification |
+| :--- | :--- |
+| [![Welcome page with four suggested HR questions and a message box](docs/assets/readme/welcome.png)](docs/assets/readme/welcome.png) | [![PolicyLens asks for the employment category before answering a leave question](docs/assets/readme/clarification.png)](docs/assets/readme/clarification.png) |
+| Start with a suggested question or type your own. | The leave rule depends on employment category. The follow-up supplies the missing detail. |
+| **03 · Cited answer and PDF source** | **04 · Out-of-scope request** |
+| [![Intern leave answer beside the policy excerpt, page number, version and PDF controls](docs/assets/readme/policy-source.png)](docs/assets/readme/policy-source.png) | [![PolicyLens declines a request to approve a travel expense claim](docs/assets/readme/out-of-scope.png)](docs/assets/readme/out-of-scope.png) |
+| Citation 1 shows the intern allowance and links to [page 1 of the leave policy](data/policies/AGT-02.pdf#page=1). | PolicyLens can explain how to claim expenses. It cannot approve a claim. |
 
 ## Engineering highlights
 
@@ -43,10 +55,10 @@ Use fictional details only. The free service can take time to start or reach its
 | --- | --- |
 | What is my hotel limit? | Choose Domestic if prompted and compare the answer with [the travel policy, page 2](data/policies/AGT-05.pdf#page=2). |
 | How do I report a lost laptop? | Check the reporting steps against the cited security policy. |
-| How do I submit a travel expense claim? | Open the source panel, inspect the excerpt and download the PDF. |
+| How much annual leave do interns get? | Compare the answer with the intern row in the source panel. |
 | Does Asteron pay for pet grooming? | Check whether the assistant declines to invent a benefit. |
 
-The responsive chat supports follow-ups and unavailable states. It cannot access employee records, execute transactions or make HR decisions. Workload savings remain unmeasured.
+The responsive demo handles service interruptions, has no access to employee records and cannot make binding HR decisions. Workload savings remain unmeasured.
 
 ## System architecture
 
@@ -315,9 +327,9 @@ See [deployment guide](DEPLOYMENT.md) and [security design](SECURITY.md).
 | --- | --- | --- |
 | [Latest hosted CI](https://github.com/K-Pavan-Sai-Varma/PolicyLens/actions/runs/52466374605) · `3abe69b` | Manually dispatched GitHub Actions on Linux | 43 Python tests and 5 frontend tests passed, plus mocked browser and release package checks |
 | Historical local release | Broader Python suite on Windows | 120 tests passed (88 unit and 32 integration) |
-| [Hosted acceptance](DEPLOYMENT.md#phase-12-hosted-acceptance) | Protected live Preview and public HTTP checks | Clarification, PDF access and abstention verified in Preview. Public production inference remains unverified. |
+| [Hosted acceptance](DEPLOYMENT.md#phase-12-hosted-acceptance) | Protected live Preview and public HTTP checks | Clarification, PDF access and abstention verified in Preview. The screenshots illustrate the UI. End-to-end production inference remains independently unverified. |
 
-The badge tracks the latest manual run on main. Suite sizes differ.
+The status badge tracks manual runs on `main`.
 
 <details>
 <summary>Repository structure and release boundaries</summary>
@@ -422,7 +434,7 @@ npm.cmd run build
 - Improve strict answer correctness and scenario-specific clarification using a new independent evaluation set for any tuning informed by the existing held-out results.
 - Validate additional PDF layouts and scanned documents before extending ingestion beyond the approved synthetic template.
 - Measure cold-start behavior, concurrency and retrieval scaling on larger corpora.
-- Verify live Gemini fallback and public production inference within authorized budgets.
+- Verify live Gemini fallback and end-to-end production inference separately with an authorized budget.
 - Add appropriate authentication, authorization and operational controls before considering real organizational records.
 
 PolicyLens is a portfolio and research demonstration, not a substitute for HR professionals or authoritative policy interpretation.
