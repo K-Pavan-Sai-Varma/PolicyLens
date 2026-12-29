@@ -7,18 +7,10 @@ Phases 0–7 and milestones 1–4 are complete. Preserve their history. The Phas
 - [x] EX-009 · Single approved final pass and protected review complete. Phase 9 approved.
 - [x] Phase 10 · FastAPI backend verified. Milestone 5 approved.
 - [x] Phase 11 · Responsive React chat and PDF navigation verified locally. Milestone 6 approved. Local live demonstration completed. Phase 12 preparation approved.
-- [x] Phase 12 · [Public Hobby deployment and hosted smoke checks](DEPLOYMENT.md#phase-12-hosted-acceptance) completed by CLI. Hosted Actions execution remains unverified. Milestone 7 awaits review.
-  - [x] Use permanent application limits for deployment. Keep the ordinary ceiling of 30 attempts per UTC day or a lower configured limit. Exclude the dated demo launcher and temporary allowances. Apply conservative token limits and preserve all provider windows, including across UTC midnight.
-  - [x] Implement the dedicated PostgreSQL ledger and verify it across local database restarts.
-  - [ ] Provision verified durable free storage with approval. Reserve attempts and tokens atomically before sending, retain uncertain charges and reconcile reported usage. Never initialize an empty replacement on restart. Block inference if accounting or Free-plan eligibility cannot be verified.
-  - [x] Automatically start a new UTC application day without clearing history, rolling usage or outstanding reservations. Daily rollover grants no live authorization. Add lightweight per-session throttling alongside the global cap. A fresh session cannot increase shared headroom.
-  - [x] Explain temporary waits, daily reset time, oversized requests and unavailable service separately. Preserve pending replies on temporary limits. Respect provider backoff without automatic retries.
-  - [x] Prove these controls offline with mocked responses, concurrent submissions, process restarts, interrupted requests, missing storage, session changes and UTC rollover. Keep expenditure at ₹0. Obtain separate explicit approvals before live inference and deployment.
-  - [x] Prepare manual private CI and release packaging. See [deployment gate](DEPLOYMENT.md).
-  - [x] Prepare Vercel Hobby release, scratch storage, shared clarifications, offline validation and account guide.
-  - [x] Verify Hobby capacity, Neon, protected Preview and public production. Check Actions billing before any future workflow run.
-- [ ] Phase 13 · Deliver portfolio evidence, walkthrough, resume and interview materials. Review milestone 8.
+- [x] Phase 12 · Milestone 7 closed under owner authorization. [Hosted acceptance](DEPLOYMENT.md#phase-12-hosted-acceptance) covers Preview and production.
+  - [x] Deploy the reviewed Vercel package with Neon sessions and durable atomic reservations. Preserve prior accounting through the provider migration.
+  - [x] Replace temporary and daily chat gates with [provider limits](API.md#chat-quota-behavior). Check retry handling, per-session protection and mocked quota-only fallback.
+  - [x] Verify public CI, database tests, browser scenarios and Linux package checks. [Verified GitHub Actions run](https://github.com/K-Pavan-Sai-Varma/PolicyLens/actions/runs/52466374605).
+- [x] Phase 13 · Milestone 8 closed under owner authorization. [Public audit](SECURITY.md#public-repository-review), [README](README.md), [walkthrough, resume and interview guide](docs/PORTFOLIO.md) delivered.
 
-Each phase needs separate approval. Live inference requires separate approval even within an approved phase. Keep GitHub private pending authorized publication review. Follow AGENTS.md sections 31, 37 and 39.
-
-- [x] EX-008E · Selected and locked 120B. Phase 9 preparation approved.
+Optional follow-ups are application screenshots and a separately authorized live Gemini fallback check. No live test, new evaluation or history rewrite is authorized by closure. Preserve historical measurements. Use a new protected split for independent claims.

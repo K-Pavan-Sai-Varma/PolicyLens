@@ -1950,3 +1950,41 @@ I separated usage accounting from the local vector index. PostgreSQL locks one g
 I separated the state needed to answer a follow-up from the search index. Each worker loads a verified MiniLM model and rebuilds its Chroma index in temporary storage. PostgreSQL ties each pending question to the browser and conversation and consumes the reply token atomically. I tested two API instances sharing one temporary database. A reply succeeded across instances, while concurrent consumers could use a token only once. The trade-offs are an initial model load, short-lived database retention and no conversation recovery after browser reload.
 
 **15. Evidence** [Entrypoint](deploy/index.py) · [Conversation](app/api/conversation.py) · [Database tests](tests/integration/test_postgres.py) · [Cold start smoke](deploy/vercel_smoke.py) · [Runbook](DEPLOYMENT.md)
+
+## Phase 13 · Public workflow verification — resolved
+
+**2. Problem.** The public checkout needed verifiable CI without releasing build archives.
+
+**3. Initial approach.** The manual workflow checked main, free capacity and private visibility.
+
+**4. Observed limitation.** No hosted runs were recorded at audit. After enabling public checks the first run stopped at Ruff.
+
+**5. Verified cause.** The private-only condition excluded public runs. Ruff identified a multiline startup exception in hosted.py.
+
+**6. Alternatives.** Local verification alone left Linux compatibility uncertain. Publishing an archive was unnecessary.
+
+**7. Solution.** Restrict dispatch to the canonical repository and main, retain the capacity gate, limit upload to private repositories and format the error without changing behavior.
+
+**8. Rationale.** The workflow can validate the packaged release without Vercel credentials or provider access.
+
+**9. Before and after**
+
+| Measure | Initial public audit | Verified state |
+|---|---|---|
+| Primary hosted verification | No recorded run | Checks and delivery validation passed |
+| Preserved controls | Read-only contents, manual dispatch, live off | Unchanged |
+| Trade-off | Private artifact path | Public run discards package |
+
+**10. Change.** Both jobs verified. No meaningful relative success rate exists against zero runs.
+
+**11. Validation.** 43 Python and five client tests passed, with mocked browser checks and Linux startup smoke testing.
+
+**12. Limits.** Manual dispatch does not continuously verify every documentation commit or provider availability.
+
+**13. Lesson.** Recheck repository conditions and archive visibility together after publication.
+
+**14. Interview question. How did you validate a public release safely?**
+
+I reviewed the workflow before enabling it on the public repository. Its visibility check would skip the tests, and removing that condition alone could publish a release archive. I kept manual dispatch, restricted the branch and repository, and made artifact upload private-only. The first run caught a formatting error. After correcting it, both jobs passed, including mocked browser tests and a serverless startup check. This demonstrated offline packaging compatibility without granting the runner deployment access.
+
+**15. Evidence.** [Workflow](.github/workflows/verify.yml) · [Initial run](https://github.com/K-Pavan-Sai-Varma/PolicyLens/actions/runs/52466199569) · [Verified GitHub Actions run](https://github.com/K-Pavan-Sai-Varma/PolicyLens/actions/runs/52466374605)

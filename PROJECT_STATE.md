@@ -1,6 +1,16 @@
 # PolicyLens — AI-Powered Enterprise HR Policy Assistant
 
-Read AGENTS.md and TASKS.md. Milestone 3 approved. Phase 5 integrity review approved. Phase 7 approved. Milestone 4 approved. Phase 8 completed offline. See the current checkpoint below. Phase 9 complete. See latest checkpoint.
+## Current state · Portfolio complete
+
+The owner authorized closure of Milestones 7 and 8 and Phase 13. [Public demo](https://policy-lens-xi.vercel.app) · [Portfolio](docs/PORTFOLIO.md) · [Checklist](TASKS.md)
+
+Production uses the provider-aware release from 57baaf2. Groq is primary. Gemini is a quota-only fallback. The durable Neon ledger and rolling limits replace temporary chat allowances. No daily authorization is required. The frozen Groq benchmark remains unchanged at 10/20 overall. Its public split is [regression-only](SECURITY.md#evaluation-exposure).
+
+[Verified GitHub Actions run](https://github.com/K-Pavan-Sai-Varma/PolicyLens/actions/runs/52466374605) passed both jobs at 3abe69b. The repository is public. No deployment, live generation or new evaluation was performed during closure. Screenshots and live fallback testing are optional.
+
+## Historical checkpoints
+
+Earlier approvals, private repository references, budget gates and next steps below describe their original dates only. Use [current operations](DEPLOYMENT.md#production-configuration) for the running service.
 
 The approved Asteron corpus, v1.0.0 evaluation files, baseline configuration and original Top-5 results are unchanged. Keep held-out data closed. The owner approved development comparisons. No new independent split review is claimed. The [baseline](EXPERIMENT_LOG.md) uses 80 MiniLM vectors from the validated 40-page snapshot. All 30 development rankings matched the frozen run.
 

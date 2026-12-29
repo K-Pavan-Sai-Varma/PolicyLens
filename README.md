@@ -18,7 +18,7 @@ PolicyLens is a full-stack Retrieval-Augmented Generation (RAG) application that
 
 The project treats **evidence retrieval, answer correctness and operational reliability as separate engineering problems**. Rather than assuming a larger model or a more complex retrieval pipeline is better, it uses controlled experiments to select a reproducible configuration within a free-tier infrastructure budget.
 
-> **Demo status:** Deployed on Vercel; public HTTP endpoints verified and protected live demonstration completed. Public production inference has not been independently validated in the recorded release. Generation is subject to shared free-tier quotas and operator authorization. Use fictional questions only and verify answers against the original policy PDFs.
+> **[Open the live demo](https://policy-lens-xi.vercel.app)** · [Interview walkthrough and resume material](docs/PORTFOLIO.md). Public HTTP checks and a protected live demonstration passed. Only use fictional questions. Free quotas and cold starts affect availability. Verify answers against the original PDF.
 
 ## Engineering highlights
 
@@ -248,7 +248,7 @@ The selected Phase 6 configuration recorded approximately 36.71 ms median local 
 
 **Key finding:** complete evidence retrieval did not translate into complete answer correctness. Missing qualifications, policy interpretation errors and clarification failures remain material limitations. A useful citation establishes partial support, not the correctness of every claim. These results motivate future work on generation and decision logic rather than adding retrieval complexity without evidence.
 
-See [evaluation methodology](EVALUATION.md), [experiment log](EXPERIMENT_LOG.md) and [engineering journey](ENGINEERING_JOURNEY.md) for the full experimental context. Raw protected cases are not required to understand the reported aggregates.
+See [evaluation methodology](EVALUATION.md), [experiments](EXPERIMENT_LOG.md) and [engineering evidence](ENGINEERING_JOURNEY.md). The v1.0.0 held-out split became public after evaluation. Treat it as a regression fixture. Future independent claims require a fresh protected split. See the [publication review](SECURITY.md#evaluation-exposure).
 
 ## Engineering lifecycle
 
@@ -262,6 +262,7 @@ See [evaluation methodology](EVALUATION.md), [experiment log](EXPERIMENT_LOG.md)
 | 8–9 | Grounding, clarification, model selection and final held-out evaluation |
 | 10–11 | FastAPI contracts, local runtime, React client and integration testing |
 | 12 | Release packaging, PostgreSQL accounting, protected preview and Vercel deployment |
+| 13 | Public repository audit, hosted workflow verification and [portfolio guide](docs/PORTFOLIO.md) |
 
 ## API design
 
@@ -279,7 +280,9 @@ Chat responses distinguish `answer`, `clarify`, `insufficient` and `refuse` outc
 
 ```mermaid
 flowchart LR
-    DEV[Private development repository] --> PKG[Reviewed standalone release]
+    DEV[Public GitHub repository] --> PKG[Reviewed standalone release]
+    DEV --> CI[Manual offline CI]
+    CI --> CHECK[Optional package smoke test]
     PKG --> PRE[Protected Vercel Preview]
     PRE --> PROD[Vercel production deployment]
     PROD --> PG[(Neon pooled PostgreSQL)]
@@ -292,7 +295,7 @@ flowchart LR
     class LLM violet;
 ```
 
-The recorded production release was deployed manually using Vercel CLI after protected-preview acceptance. A GitHub Actions verification and release-candidate workflow exists, but was not run for that release. Preview and production share durable quota accounting, so redeployment does not reset capacity. Hosted cold-index initialization and retrieval took approximately 8.2–8.4 seconds in protected diagnostics; this excludes platform startup and is not full request latency.
+Production used a manual Vercel CLI release after protected Preview acceptance. The separate GitHub workflow validates packages without deploying. Preview and production share durable Neon accounting. Cold-index initialization and retrieval took about 8.2–8.4 seconds in protected diagnostics, excluding platform startup. This is separate from the local evaluation timings.
 
 Security and operational controls include server-side secrets, restricted PostgreSQL runtime permissions, explicit origin configuration, bounded request sizes, rate limits, single-use clarification tokens, structured response validation and suppression of raw model HTML. Twelve known offline security scenarios passed their expected dispositions; this does not establish live adversarial resistance or production-grade authentication.
 
@@ -319,7 +322,7 @@ PolicyLens/
 └── .github/          # Verification workflow configuration
 ```
 
-Generated caches, secrets and protected evaluation cases are not intended for public distribution. The tree shows the principal components, not every directory.
+The public repository includes synthetic evaluation fixtures. Deployment packaging excludes them along with credentials, caches and usage records.
 
 ## Getting started
 
@@ -360,7 +363,7 @@ Open <http://127.0.0.1:5173>. In disabled mode, local clarification and policy b
 
 ### 3. Configuration
 
-Use the checked-in `.env.example` templates and keep actual credentials in ignored local environment files or deployment secrets. Never expose keys in `VITE_` variables. Live inference requires explicit authorization, current free-tier confirmation and remaining quota; follow [API.md](API.md) and [DEPLOYMENT.md](DEPLOYMENT.md) rather than enabling it by default.
+Use the tracked .env.example templates. Keep credentials server-side and out of VITE_ variables. Live operation uses provider windows and persisted reservations with no daily manual authorization. Gemini is eligible only after Groq quota exhaustion. See [API limits](API.md#chat-quota-behavior) and [operator instructions](DEPLOYMENT.md#production-configuration).
 
 ### 4. Verification
 
@@ -372,7 +375,7 @@ npm.cmd test
 npm.cmd run build
 ```
 
-The recorded release checkpoint passed 120 Python tests (88 unit and 32 integration); a later frontend connectivity checkpoint passed five client tests and the production build. Browser scenarios and protected hosted smoke checks were also documented. Some internal evaluation-integrity tests may require protected fixtures unavailable in a sanitized public checkout. Do not publish those fixtures merely to make the full internal suite runnable.
+[Verified GitHub Actions run](https://github.com/K-Pavan-Sai-Varma/PolicyLens/actions/runs/52466374605) on 3abe69b passed 43 Python tests, five frontend tests, mocked browser scenarios and offline Linux release checks. The earlier 120-test local run is historical. Neither run establishes live model performance.
 
 </details>
 

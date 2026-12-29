@@ -1,4 +1,6 @@
-# Evaluation protocol | No runs yet
+# Evaluation protocol and historical scope
+
+EX-009 is complete. See the [recorded results](EXPERIMENT_LOG.md#ex-009-final-integrated-results) and [public split limitations](SECURITY.md#evaluation-exposure). Earlier planning language below describes the original protocol.
 
 Phase 1 targets ten explicitly fictional policies and about 40 pages. Check identifiers, effective dates, references and category-specific exceptions against editable sources. Phase 2 records ID, question, category, expected behaviour, answerability, answer, required facts, clarification and verified document/version/page/section/excerpt evidence. Manually verify against rendered PDFs. Group paraphrases before splitting and check for leakage.
 

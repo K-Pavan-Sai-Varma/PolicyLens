@@ -1,8 +1,8 @@
 # Open items
 
 - Python launcher reported no registered interpreters. Use the verified python command. Future Windows CPU wheel availability remains untested.
-- Private GitHub origin verified for Phase 5. Recheck before each push. Keep the repository private while the history includes evaluation material.
-- Resolve PDF renderer, licensing, hardware budget, quality targets, provider models and quotas at their respective gates. Free hosting and persistent storage remain unverified.
+- The evaluation set is public. Follow the [reuse restrictions](SECURITY.md#evaluation-exposure).
+- Hosting and quota availability depend on current free allowances. Review costs and licensing before any reuse.
 - The sandbox created Git metadata under a different account. If Git reports dubious ownership, verify this checkout and use git -c safe.directory=D:/PolicyLens status for a single command.
 - Sandbox startup failed during the reporting update. Workspace checks ran with reviewed permissions. The underlying startup problem remains unresolved.
 - Poppler warned about missing Symbol and ArialUnicode fallback fonts. The corpus uses Helvetica with ASCII text. Preview review and page text checks showed no missing content. Recheck fonts if adding other scripts.
@@ -32,10 +32,6 @@ EX-009 exposed missing qualifications and both unnecessary and missed clarificat
 
 Phase 10 is a single-worker local demo. Readiness checks configuration without validating provider capacity. Address limits are approximate behind proxies. Clarification tokens expire, are single-use and do not survive restarts. The API inherits the frozen evaluation limitations. TestClient currently emits an httpx deprecation warning. See [API notes](API.md).
 
-## Phase 12 · Hosting remains unresolved
+## Hosted limitations
 
-[Windows startup measurements](ENGINEERING_JOURNEY.md#durable-accounting-and-cold-start-capacity) exceed Render Free capacity. No Docker engine or Linux distribution was available locally. The GitHub usage endpoint returned HTTP 404 with missing user scope. Hosted Actions, Neon account headroom, TLS connection, deployment and provider access remain unverified. Recheck before any authorized cloud work.
-
-## Native Vercel candidate
-
-Local scratch and PostgreSQL tests cannot establish actual Hobby beta enrollment, Linux wheel installation, platform startup duration or Neon pooled connectivity. Confirm these with an approved preview. Page reload loses browser identifiers. Repeated instances can rebuild the temporary index. A bounded usage ledger and session checks provide no authentication.
+Vercel and Neon were verified during Phase 12. A new instance may rebuild the index. Platform startup varies, and a page reload loses browser identifiers. Session checks provide no authentication. Provider limits outside this ledger can change independently. Live fallback behavior remains unverified. See [deployment evidence](DEPLOYMENT.md#phase-12-hosted-acceptance).
