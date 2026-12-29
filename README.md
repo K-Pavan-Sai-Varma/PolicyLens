@@ -29,10 +29,10 @@ These screenshots come from the [deployed application](https://policy-lens-xi.ve
 
 | 01 · Welcome | 02 · Contextual clarification |
 | :--- | :--- |
-| [![Welcome page with four suggested HR questions and a message box](docs/assets/readme/welcome.png)](docs/assets/readme/welcome.png) | [![PolicyLens asks for the employment category before answering a leave question](docs/assets/readme/clarification.png)](docs/assets/readme/clarification.png) |
+| [![Welcome page with four suggested HR questions and a message box](docs/assets/readme/welcome.png)](docs/assets/readme/welcome.png) | [![PolicyLens asks for the employment category before answering a leave question](docs/assets/readme/clarification-v2.png)](docs/assets/readme/clarification-v2.png) |
 | Start with a suggested question or type your own. | The leave rule depends on employment category. The follow-up supplies the missing detail. |
 | **03 · Cited answer and PDF source** | **04 · Out-of-scope request** |
-| [![Intern leave answer beside the policy excerpt, page number, version and PDF controls](docs/assets/readme/policy-source.png)](docs/assets/readme/policy-source.png) | [![PolicyLens declines a request to approve a travel expense claim](docs/assets/readme/out-of-scope.png)](docs/assets/readme/out-of-scope.png) |
+| [![Intern leave answer beside the policy excerpt, page number, version and PDF controls](docs/assets/readme/policy-source-v2.png)](docs/assets/readme/policy-source-v2.png) | [![PolicyLens declines a request to approve a travel expense claim](docs/assets/readme/out-of-scope.png)](docs/assets/readme/out-of-scope.png) |
 | Citation 1 shows the intern allowance and links to [page 1 of the leave policy](data/policies/AGT-02.pdf#page=1). | PolicyLens can explain how to claim expenses. It cannot approve a claim. |
 
 ## Engineering highlights
